@@ -360,7 +360,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         if (app.dataset.view === 'project') return;
         const useStatic = visibleCount() <= 4;
         bento.classList.toggle('is-static', useStatic);
-        if (useStatic) bento.scrollTop = 0;
+        if (useStatic) resetScroll();
       }
       function applyFilter(cat: string) {
         currentFilter = cat;
@@ -375,7 +375,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
             t.classList.toggle('tile-hidden', cat !== 'all' && t.dataset.category !== cat);
           });
           evaluateStatic();
-          bento.scrollTop = 0;
+          resetScroll();
           measureLoop();
           bento.classList.remove('is-filtering');
         }, 180);
@@ -397,15 +397,31 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
       let loopHeight = 0;
       let hovering = false;
       let focused = false;
-      let lastManual = 0;
+      let lastManual = -3000;
       let lastTime = performance.now();
+      /* Posizione float accumulata: assegnare scrollTop += 0,3px/frame
+         non basta, perché il browser arrotonda scrollTop a intero a ogni
+         assegnazione e l'incremento frazionario si perde (auto-scroll
+         fermo). Qui la frazione vive in `pos` e scrollTop la segue. */
+      let pos = bento.scrollTop;
+      let lastAutoSet = 0;
       function measureLoop() {
         const set = bento.querySelector<HTMLElement>('.bento-set:not(.is-clone)');
         loopHeight = set ? set.offsetHeight : 0;
+        if (loopHeight && pos >= loopHeight) pos %= loopHeight;
       }
-      function wrap() {
+      function setScroll() {
+        lastAutoSet = performance.now();
+        bento.scrollTop = pos;
+      }
+      function wrapPos() {
         if (!loopHeight || bento.classList.contains('is-static')) return;
-        if (bento.scrollTop >= loopHeight) bento.scrollTop -= loopHeight;
+        if (pos >= loopHeight) pos -= loopHeight;
+        else if (pos < 0) pos += loopHeight;
+      }
+      function resetScroll() {
+        pos = 0;
+        setScroll();
       }
       function tick(now: number) {
         const dt = Math.min(now - lastTime, 100) / 1000;
@@ -418,8 +434,9 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           bento.classList.contains('is-static') || bento.hidden ||
           app.dataset.view === 'project' || reducedMotion.matches;
         if (!paused) {
-          bento.scrollTop += SPEED * dt;
-          wrap();
+          pos += SPEED * dt;
+          wrapPos();
+          setScroll();
         }
         requestAnimationFrame(tick);
       }
@@ -429,13 +446,25 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         // Scroll manuale verso l'alto dal primo set: salta al secondo
         // per poter continuare a salire senza sbattere sul bordo.
         if (e.deltaY < 0 && bento.scrollTop <= 0 && loopHeight && !bento.classList.contains('is-static')) {
-          bento.scrollTop = loopHeight;
+          pos = loopHeight;
+          setScroll();
         }
       }, { passive: true });
       bento.addEventListener('touchstart', markManual, { passive: true });
       bento.addEventListener('touchmove', markManual, { passive: true });
-      bento.addEventListener('scroll', () => { wrap(); }, { passive: true });
+      bento.addEventListener('scroll', () => {
+        // Ignora gli eventi generati dalle nostre assegnazioni auto;
+        // per lo scroll nativo dell'utente sincronizza pos, così
+        // l'auto-scroll riprende da dove l'utente ha lasciato.
+        if (performance.now() - lastAutoSet < 80 && Math.abs(bento.scrollTop - pos) < 2) return;
+        pos = bento.scrollTop;
+        if (!bento.classList.contains('is-static') && loopHeight && pos >= loopHeight) {
+          pos -= loopHeight;
+          setScroll();
+        }
+      }, { passive: true });
       bento.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+      bento.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') hovering = true; });
       bento.addEventListener('pointerleave', () => { hovering = false; });
       bento.addEventListener('focusin', () => { focused = true; });
       bento.addEventListener('focusout', () => { focused = false; });
@@ -445,7 +474,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
       bento.addEventListener('pointerdown', (e) => {
         if (e.pointerType !== 'mouse' || e.button !== 0) return;
         dragging = true; dragMoved = false;
-        dragStartY = e.clientY; dragStartScroll = bento.scrollTop;
+        dragStartY = e.clientY; dragStartScroll = pos;
       });
       window.addEventListener('pointermove', (e) => {
         if (!dragging) return;
@@ -454,8 +483,9 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           dragMoved = true;
           markManual();
           bento.classList.add('is-dragging');
-          bento.scrollTop = dragStartScroll - dy;
-          wrap();
+          pos = dragStartScroll - dy;
+          wrapPos();
+          setScroll();
         }
       });
       window.addEventListener('pointerup', () => {

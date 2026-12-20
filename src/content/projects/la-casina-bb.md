@@ -13,7 +13,10 @@ size: "m"
 cover: { from: "#fefae0", to: "#dda15e", motif: "arch", ink: "#3f2a12" }
 coverImage: "/images/la-casina-bb/cover.jpg"
 gallery:
-  - { src: "/images/la-casina-bb/01.jpg", caption_en: "Full case-study board", caption_it: "Tavola completa del case study" }
+  - { src: "/images/la-casina-bb/01.jpg", caption_en: "Logo versions — pictogram, negative and colour", caption_it: "Versioni del logo — pittogramma, negativo e colore" }
+  - { src: "/images/la-casina-bb/02-palette.jpg", caption_en: "Colour palette", caption_it: "Palette colori" }
+  - { src: "/images/la-casina-bb/03-welcome-poster.jpg", caption_en: "Welcome poster", caption_it: "Poster di benvenuto" }
+  - { src: "/images/la-casina-bb/04-merch.jpg", caption_en: "Flag and tote bag", caption_it: "Bandiera e tote bag" }
 link: "https://www.behance.net/gallery/257577487"
 linkLabel_en: "View on Behance"
 linkLabel_it: "Vedi su Behance"
