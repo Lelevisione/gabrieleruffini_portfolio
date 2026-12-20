@@ -1,0 +1,457 @@
+---
+import { getCollection } from 'astro:content';
+import CoverArt from './CoverArt.astro';
+import '../styles/global.css';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+
+interface Props {
+  activeSlug?: string;
+}
+const { activeSlug = '' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+// Pillole filtro generate dalle categorie presenti nei file progetto,
+// nell'ordine deciso da Gabriele; eventuali categorie nuove vanno in coda.
+const CATEGORY_ORDER = ['branding', 'graphic', 'uiux', 'xr', 'social'];
+const categories = [...new Map(projects.map((p) => [p.data.category.id, p.data.category])).values()].sort(
+  (a, b) =>
+    (CATEGORY_ORDER.indexOf(a.id) === -1 ? 99 : CATEGORY_ORDER.indexOf(a.id)) -
+    (CATEGORY_ORDER.indexOf(b.id) === -1 ? 99 : CATEGORY_ORDER.indexOf(b.id)),
+);
+
+// Distribuzione bilanciata nelle colonne della bento (per altezza stimata).
+const weight = { s: 1, m: 1.25, l: 1.45, xl: 1.7 } as const;
+function distribute(cols: number) {
+  const columns: (typeof projects)[] = Array.from({ length: cols }, () => []);
+  const heights = Array(cols).fill(0);
+  for (const p of projects) {
+    const i = heights.indexOf(Math.min(...heights));
+    columns[i].push(p);
+    heights[i] += weight[p.data.size];
+  }
+  return columns;
+}
+const colsDesktop = distribute(3);
+const colsMobile = distribute(2);
+
+const socials = [
+  { label: 'Email', href: 'mailto:gabrieleruffini@icloud.com' },
+  { label: 'Instagram', href: 'https://www.instagram.com/lelevisione' },
+  { label: 'Behance', href: 'https://www.behance.net/gabrieleruffini' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/gabrieleruffini' },
+  { label: 'GitHub', href: 'https://github.com/lelevisione' },
+  { label: 'Substack — Realtà Giustificata', href: 'https://realtagiustificata.substack.com' },
+];
+
+const active = projects.find((p) => p.id === activeSlug);
+const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriele Ruffini — XR Developer & Graphic Designer';
+---
+
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta
+      name="description"
+      content="Portfolio of Gabriele Ruffini, XR developer and graphic designer working where art history meets digital technology."
+    />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <script is:inline>
+      // Lingua prima del paint: scelta salvata > lingua del browser > EN.
+      try {
+        var saved = localStorage.getItem('portfolio-lang');
+        var lang = saved || ((navigator.language || 'en').toLowerCase().startsWith('it') ? 'it' : 'en');
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="app" id="app" data-view={active ? 'project' : 'home'} data-active={activeSlug} data-base={base}>
+      <!-- ══════════ COLONNA SINISTRA ══════════ -->
+      <aside class="left">
+        <div class="left-scroll" id="left-scroll">
+          <!-- Vista home -->
+          <section class="home-view" id="home-view" hidden={!!active}>
+            <header class="left-top">
+              <p class="wordmark">
+                <span class="mark" aria-hidden="true">✳</span> lelevisione
+              </p>
+              <div class="lang-toggle" role="group" aria-label="Language / Lingua">
+                <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+                <span aria-hidden="true">/</span>
+                <button type="button" data-set-lang="it" aria-pressed="false">IT</button>
+              </div>
+            </header>
+
+            <h1 class="name">Gabriele<br />Ruffini</h1>
+            <p class="role">
+              XR Developer <span class="amp">&amp;</span> Graphic Designer
+            </p>
+
+            <p class="about">
+              <span class="t-en">
+                Graphic designer and XR developer based in Tuscany, between Carrara and Pisa. With a
+                background in art history and a master’s in Digital Humanities, I design brand
+                identities, social media and interfaces — and build immersive AR/VR experiences
+                where images, archives and stories become places to step into.
+              </span>
+              <span class="t-it">
+                Graphic designer e XR developer in Toscana, tra Carrara e Pisa. Con una formazione
+                in storia dell’arte e una magistrale in Informatica Umanistica, progetto identità
+                visive, social media e interfacce — e costruisco esperienze immersive AR/VR in cui
+                immagini, archivi e storie diventano luoghi da attraversare.
+              </span>
+            </p>
+
+            <nav class="socials" aria-label="Social links">
+              {
+                socials.map((s) => (
+                  <a href={s.href} target="_blank" rel="noopener">
+                    {s.label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))
+              }
+            </nav>
+            <p class="colophon">© 2026 Gabriele Ruffini — Toscana, Italia</p>
+          </section>
+
+          <!-- Vista insight progetto (una per progetto, mostrata quella attiva) -->
+          {
+            projects.map((p) => (
+              <section
+                class="insight"
+                data-insight={p.id}
+                hidden={p.id !== activeSlug}
+                aria-label={p.data.title_en}
+              >
+                <header class="left-top">
+                  <button type="button" class="close-btn" data-close>
+                    <span aria-hidden="true">←</span>
+                    <span class="t-en">All projects</span>
+                    <span class="t-it">Tutti i progetti</span>
+                  </button>
+                  <div class="lang-toggle" role="group" aria-label="Language / Lingua">
+                    <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+                    <span aria-hidden="true">/</span>
+                    <button type="button" data-set-lang="it" aria-pressed="false">IT</button>
+                  </div>
+                </header>
+
+                <p class="insight-cat">
+                  <span class="t-en">{p.data.category.en}</span>
+                  <span class="t-it">{p.data.category.it}</span>
+                  {p.data.year && (
+                    <>
+                      <span class="dot" aria-hidden="true"> · </span>
+                      {p.data.year}
+                    </>
+                  )}
+                </p>
+                <h2 class="insight-title">
+                  <span class="t-en">{p.data.title_en}</span>
+                  <span class="t-it">{p.data.title_it}</span>
+                </h2>
+
+                <dl class="meta">
+                  <div>
+                    <dt><span class="t-en">Role</span><span class="t-it">Ruolo</span></dt>
+                    <dd>
+                      <span class="t-en">{p.data.role_en}</span>
+                      <span class="t-it">{p.data.role_it}</span>
+                    </dd>
+                  </div>
+                  {p.data.year && (
+                    <div>
+                      <dt><span class="t-en">Year</span><span class="t-it">Anno</span></dt>
+                      <dd>{p.data.year}</dd>
+                    </div>
+                  )}
+                  {p.data.tags.length > 0 && (
+                    <div>
+                      <dt>Tags</dt>
+                      <dd class="tags">
+                        {p.data.tags.map((t) => (
+                          <span class="tag">{t}</span>
+                        ))}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+
+                <p class="insight-desc">
+                  <span class="t-en">{p.data.description_en}</span>
+                  <span class="t-it">{p.data.description_it}</span>
+                </p>
+
+                {p.data.link && (
+                  <a class="ext-link" href={p.data.link} target="_blank" rel="noopener">
+                    <span class="t-en">{p.data.linkLabel_en}</span>
+                    <span class="t-it">{p.data.linkLabel_it}</span>
+                    <span aria-hidden="true"> ↗</span>
+                  </a>
+                )}
+              </section>
+            ))
+          }
+        </div>
+      </aside>
+
+      <!-- ══════════ SEZIONE DESTRA: BENTO / GALLERIA ══════════ -->
+      <main class="right">
+        <!-- Pillole filtro: barra glass matte fluttuante sopra la bento -->
+        <div class="filter-bar" role="group" aria-label="Filter projects / Filtra i progetti">
+          <button type="button" class="pill is-active" data-filter="all" aria-pressed="true">
+            <span class="t-en">All</span><span class="t-it">Tutti</span>
+          </button>
+          {
+            categories.map((c) => (
+              <button type="button" class="pill" data-filter={c.id} aria-pressed="false">
+                <span class="t-en">{c.en}</span>
+                <span class="t-it">{c.it}</span>
+              </button>
+            ))
+          }
+        </div>
+
+        <!-- Bento auto-scorrevole -->
+        <div class="bento" id="bento" hidden={!!active}>
+          {
+            [
+              { cols: colsDesktop, cls: 'bento-3', name: 'd' },
+              { cols: colsMobile, cls: 'bento-2', name: 'm' },
+            ].map(({ cols, cls, name }) => (
+              <div class={`bento-cols ${cls}`}>
+                {cols.map((col, ci) => (
+                  <div class="bento-col">
+                    <div class="track" style={`--dur:${44 + ci * 7}s;--dir:${ci % 2 ? 'reverse' : 'normal'}`}>
+                      {[false, true].map((clone) =>
+                        col.map((p) => (
+                          <a
+                            class={`tile size-${p.data.size}${clone ? ' tile-clone' : ''}`}
+                            href={`${base}projects/${p.id}/`}
+                            data-tile={p.id}
+                            data-category={p.data.category.id}
+                            aria-hidden={clone ? 'true' : undefined}
+                            tabindex={clone ? -1 : undefined}
+                          >
+                            <span class="tile-cover">
+                              {p.data.coverImage ? (
+                                <img src={`${base}${p.data.coverImage.replace(/^\//, '')}`} alt="" loading="lazy" />
+                              ) : (
+                                <CoverArt
+                                  {...p.data.cover}
+                                  letter={p.data.title_en.charAt(0)}
+                                  uid={`${name}${ci}-${p.id}-${clone ? 'c' : 'o'}`}
+                                />
+                              )}
+                            </span>
+                            <span class="tile-meta">
+                              <span class="tile-title">
+                                <span class="t-en">{p.data.title_en}</span>
+                                <span class="t-it">{p.data.title_it}</span>
+                              </span>
+                              <span class="tile-cat">
+                                <span class="t-en">{p.data.category.en}</span>
+                                <span class="t-it">{p.data.category.it}</span>
+                                {p.data.year && <span aria-hidden="true"> · {p.data.year}</span>}
+                              </span>
+                            </span>
+                          </a>
+                        )),
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ))
+          }
+          <!-- Griglia statica per filtri con pochi progetti (riempita via JS) -->
+          <div class="static-grid" id="static-grid" hidden></div>
+        </div>
+
+        <!-- Gallerie progetto -->
+        {
+          projects.map((p) => (
+            <section class="gallery" data-gallery={p.id} hidden={p.id !== activeSlug}>
+              <figure class="gallery-hero">
+                {p.data.coverImage ? (
+                  <img src={`${base}${p.data.coverImage.replace(/^\//, '')}`} alt="" />
+                ) : (
+                  <CoverArt {...p.data.cover} letter={p.data.title_en.charAt(0)} uid={`hero-${p.id}`} />
+                )}
+              </figure>
+              {p.data.gallery.map((g, i) => (
+                <figure class="gallery-item">
+                  {g.src ? (
+                    <img src={`${base}${g.src.replace(/^\//, '')}`} alt="" loading="lazy" />
+                  ) : (
+                    <CoverArt from={g.from} to={g.to} motif={g.motif} ink={g.ink} uid={`gal-${p.id}-${i}`} />
+                  )}
+                  {(g.caption_en || g.caption_it) && (
+                    <figcaption>
+                      <span class="t-en">{g.caption_en}</span>
+                      <span class="t-it">{g.caption_it}</span>
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </section>
+          ))
+        }
+      </main>
+    </div>
+
+    <script>
+      const app = document.getElementById('app')!;
+      const base = app.dataset.base || '/';
+      const bento = document.getElementById('bento')!;
+      const staticGrid = document.getElementById('static-grid')!;
+      const homeView = document.getElementById('home-view')!;
+      let currentFilter = 'all';
+
+      /* ── Lingua ─────────────────────────────── */
+      function setLang(lang: string) {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang;
+        try { localStorage.setItem('portfolio-lang', lang); } catch {}
+        document.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b.dataset.setLang === lang)),
+        );
+      }
+      setLang(document.documentElement.dataset.lang || 'en');
+      document.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((b) =>
+        b.addEventListener('click', () => setLang(b.dataset.setLang!)),
+      );
+
+      /* ── Vista progetto / griglia ───────────── */
+      function show(slug: string) {
+        const isProject = !!slug;
+        app.dataset.view = isProject ? 'project' : 'home';
+        app.dataset.active = slug;
+        homeView.hidden = isProject;
+        bento.hidden = isProject;
+        document.querySelectorAll<HTMLElement>('[data-insight]').forEach((el) => {
+          el.hidden = el.dataset.insight !== slug;
+        });
+        document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((el) => {
+          el.hidden = el.dataset.gallery !== slug;
+          if (!el.hidden) el.scrollTop = 0;
+        });
+        document.getElementById('left-scroll')!.scrollTop = 0;
+        // Riavvia l'animazione di transizione
+        app.classList.remove('is-switching');
+        void app.offsetWidth;
+        app.classList.add('is-switching');
+        if (!isProject) evaluateStatic();
+      }
+      function openProject(slug: string, push = true) {
+        show(slug);
+        if (push) history.pushState({ slug }, '', `${base}projects/${slug}/`);
+      }
+      function closeProject(push = true) {
+        show('');
+        if (push) history.pushState({ slug: '' }, '', base);
+      }
+      document.addEventListener('click', (e) => {
+        const tile = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-tile]');
+        if (tile) {
+          e.preventDefault();
+          openProject(tile.dataset.tile!);
+        }
+      });
+      document.querySelectorAll('[data-close]').forEach((b) =>
+        b.addEventListener('click', () => closeProject()),
+      );
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && app.dataset.view === 'project') closeProject();
+      });
+      window.addEventListener('popstate', () => {
+        const m = location.pathname.match(/\/projects\/([^/]+)\/?$/);
+        show(m ? m[1] : '');
+      });
+
+      /* ── Filtro categorie ───────────────────── */
+      function visibleCount() {
+        return document.querySelectorAll(
+          `.bento-3 [data-tile]:not(.tile-clone):not(.tile-hidden)`,
+        ).length;
+      }
+      function evaluateStatic() {
+        if (app.dataset.view === 'project') return;
+        // Variante attualmente visibile (3 colonne desktop / 2 mobile)
+        const variant = [...document.querySelectorAll<HTMLElement>('.bento-cols')].find(
+          (v) => getComputedStyle(v).display !== 'none',
+        );
+        let useStatic = visibleCount() <= 4;
+        if (!useStatic && variant) {
+          // Se una colonna filtrata è più bassa della schermata, il loop
+          // mostrerebbe duplicazioni/vuoti: meglio la griglia statica.
+          const h = bento.clientHeight;
+          useStatic = [...variant.querySelectorAll<HTMLElement>('.track')].some(
+            (t) => t.scrollHeight / 2 < h * 0.95,
+          );
+        }
+        if (useStatic) {
+          staticGrid.innerHTML = '';
+          document
+            .querySelectorAll<HTMLElement>('.bento-3 [data-tile]:not(.tile-clone):not(.tile-hidden)')
+            .forEach((t) => staticGrid.appendChild(t.cloneNode(true)));
+          staticGrid.hidden = false;
+          document.querySelectorAll<HTMLElement>('.bento-cols').forEach((v) => (v.style.visibility = 'hidden'));
+        } else {
+          staticGrid.hidden = true;
+          document.querySelectorAll<HTMLElement>('.bento-cols').forEach((v) => (v.style.visibility = ''));
+        }
+        bento.classList.toggle('is-static', useStatic);
+      }
+      function applyFilter(cat: string) {
+        currentFilter = cat;
+        document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
+          const on = b.dataset.filter === cat;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        bento.classList.add('is-filtering');
+        setTimeout(() => {
+          document.querySelectorAll<HTMLElement>('[data-tile]').forEach((t) => {
+            t.classList.toggle('tile-hidden', cat !== 'all' && t.dataset.category !== cat);
+          });
+          evaluateStatic();
+          bento.classList.remove('is-filtering');
+        }, 180);
+      }
+      document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) =>
+        b.addEventListener('click', () => {
+          // Dalla vista progetto: chiudi l'insight e torna alla griglia filtrata.
+          if (app.dataset.view === 'project') closeProject();
+          applyFilter(b.dataset.filter!);
+        }),
+      );
+      let resizeTimer: ReturnType<typeof setTimeout>;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(evaluateStatic, 200);
+      });
+
+      /* ── Pausa auto-scroll al tocco ─────────── */
+      let touchTimer: ReturnType<typeof setTimeout>;
+      bento.addEventListener('touchstart', () => {
+        bento.classList.add('is-touched');
+        clearTimeout(touchTimer);
+      }, { passive: true });
+      bento.addEventListener('touchend', () => {
+        touchTimer = setTimeout(() => bento.classList.remove('is-touched'), 2500);
+      }, { passive: true });
+
+      evaluateStatic();
+    </script>
+  </body>
+</html>
