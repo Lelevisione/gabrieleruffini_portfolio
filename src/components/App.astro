@@ -438,7 +438,6 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           wrapPos();
           setScroll();
         }
-        requestAnimationFrame(tick);
       }
       const markManual = () => { lastManual = performance.now(); };
       bento.addEventListener('wheel', (e) => {
@@ -507,7 +506,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
 
       evaluateStatic();
       measureLoop();
-      requestAnimationFrame(tick);
+      setInterval(() => tick(performance.now()), 50);
     </script>
   </body>
 </html>
