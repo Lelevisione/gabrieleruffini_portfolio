@@ -285,60 +285,59 @@ html[data-lang='it'] .t-en { display: none; }
   box-shadow: 0 4px 14px rgba(109, 40, 217, 0.35);
 }
 
-/* ── Bento auto-scorrevole ────────────────── */
+/* ── Bento: unico contenitore scorribile ────
+   Auto-scroll lento via JS (scrollTop) + scroll manuale
+   (rotella, touch, drag). Due set identici impilati: il loop
+   resetta di un set. Tile in flusso (masonry a colonne CSS):
+   nessuna sovrapposizione possibile, anche su mobile. */
 .bento {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  transition: opacity 0.18s ease;
-}
-.bento.is-filtering { opacity: 0; }
-.bento-cols {
-  display: grid;
-  gap: var(--gap);
-  height: 100%;
-  padding: var(--gap);
-}
-.bento-3 { grid-template-columns: repeat(3, 1fr); }
-.bento-2 { grid-template-columns: repeat(2, 1fr); display: none; }
-.bento-col { overflow: hidden; min-height: 0; }
-.track {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap);
-  padding-bottom: var(--gap);
-  animation: bento-scroll var(--dur, 48s) linear infinite;
-  animation-direction: var(--dir, normal);
-  will-change: transform;
-}
-@keyframes bento-scroll {
-  from { transform: translateY(0); }
-  to { transform: translateY(-50%); }
-}
-/* Pausa: hover, focus da tastiera, tocco */
-.bento:hover .track,
-.bento:focus-within .track,
-.bento.is-touched .track { animation-play-state: paused; }
-
-/* Griglia statica (pochi progetti filtrati) */
-.static-grid {
-  position: absolute;
-  inset: 0;
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 239, 227, 0.35) transparent;
+  transition: opacity 0.18s ease;
+  cursor: grab;
+}
+.bento::-webkit-scrollbar { width: 6px; }
+.bento::-webkit-scrollbar-thumb { background: rgba(244, 239, 227, 0.35); border-radius: 999px; }
+.bento.is-dragging { cursor: grabbing; }
+.bento.is-dragging .tile { pointer-events: none; }
+.bento.is-filtering { opacity: 0; }
+.bento-set {
+  columns: 3;
+  column-gap: var(--gap);
+  padding: var(--gap);
+  padding-bottom: 0;
+}
+.bento-set:first-child { padding-top: 84px; } /* spazio per la barra glass */
+.bento-set .tile {
+  break-inside: avoid;
+  margin-bottom: var(--gap);
+  width: 100%;
+}
+/* Filtro con pochi progetti: griglia statica centrata, niente cloni */
+.bento.is-static { cursor: default; }
+.bento.is-static .bento-set.is-clone { display: none; }
+.bento.is-static .bento-set {
+  columns: auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 320px));
   gap: var(--gap);
   justify-content: center;
   align-content: center;
-  padding: 96px var(--gap) var(--gap);
+  min-height: 100%;
+  padding-top: 96px;
+  padding-bottom: var(--gap);
 }
-.static-grid .tile { aspect-ratio: 4 / 5 !important; }
+.bento.is-static .tile { aspect-ratio: 4 / 5; margin-bottom: 0; }
 
 /* ── Tile progetto ────────────────────────── */
 .tile {
   position: relative;
   display: block;
-  flex: none;
   border-radius: var(--radius);
   overflow: hidden;
   text-decoration: none;
@@ -414,8 +413,7 @@ html[data-lang='it'] .t-en { display: none; }
 
 /* ── Tablet ───────────────────────────────── */
 @media (max-width: 1150px) {
-  .bento-3 { display: none; }
-  .bento-2 { display: grid; }
+  .bento-set { columns: 2; }
   .name { font-size: clamp(3rem, 7vw, 4.4rem); }
 }
 
@@ -452,17 +450,21 @@ html[data-lang='it'] .t-en { display: none; }
     max-width: calc(100% - 20px);
   }
   .app[data-view='project'] .filter-bar { transform: translateX(-50%) scale(0.94); }
-  .static-grid { padding: var(--gap) var(--gap) 96px; align-content: start; }
+  .bento-set:first-child { padding-top: var(--gap); }
+  .bento-set.is-clone { padding-bottom: 96px; } /* spazio per la dock glass */
+  .bento.is-static .bento-set {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    padding-top: var(--gap);
+    padding-bottom: 96px;
+  }
   .tile-title { font-size: 1rem; }
 }
 
 /* ── Movimento ridotto ────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .track { animation: none; }
-  .tile-clone { display: none; }
-  .bento { overflow-y: auto; }
-  .bento-cols { height: auto; }
-  .bento-col { overflow: visible; }
+  .bento-set.is-clone { display: none; }
+  .bento { cursor: default; }
   .app.is-switching .left-scroll > :not([hidden]),
   .app.is-switching .right > .bento:not([hidden]),
   .app.is-switching .right > .gallery:not([hidden]) { animation: none; }

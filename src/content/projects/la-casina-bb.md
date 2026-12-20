@@ -1,6 +1,6 @@
 ---
 # PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
-# Cover/galleria generate in attesa delle immagini vere.
+# Immagini vere da Behance (20/12/2026).
 # Nota inventario: Anche su Behance.
 title_en: "La Casina B&B — Branding"
 title_it: "La Casina B&B — Branding"
@@ -11,10 +11,9 @@ tags: ["hospitality", "logo", "identity"]
 order: 10
 size: "m"
 cover: { from: "#fefae0", to: "#dda15e", motif: "arch", ink: "#3f2a12" }
+coverImage: "/images/la-casina-bb/cover.jpg"
 gallery:
-  - { from: "#fefae0", to: "#dda15e", motif: "rings", ink: "#3f2a12", caption_en: "Key visual", caption_it: "Visual principale" }
-  - { from: "#fefae0", to: "#dda15e", motif: "arch", ink: "#3f2a12", caption_en: "Details", caption_it: "Dettagli" }
-  - { from: "#fefae0", to: "#dda15e", motif: "grid", ink: "#3f2a12", caption_en: "Applications", caption_it: "Applicazioni" }
+  - { src: "/images/la-casina-bb/01.jpg", caption_en: "Full case-study board", caption_it: "Tavola completa del case study" }
 link: "https://www.behance.net/gallery/257577487"
 linkLabel_en: "View on Behance"
 linkLabel_it: "Vedi su Behance"

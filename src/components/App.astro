@@ -24,20 +24,6 @@ const categories = [...new Map(projects.map((p) => [p.data.category.id, p.data.c
     (CATEGORY_ORDER.indexOf(b.id) === -1 ? 99 : CATEGORY_ORDER.indexOf(b.id)),
 );
 
-// Distribuzione bilanciata nelle colonne della bento (per altezza stimata).
-const weight = { s: 1, m: 1.25, l: 1.45, xl: 1.7 } as const;
-function distribute(cols: number) {
-  const columns: (typeof projects)[] = Array.from({ length: cols }, () => []);
-  const heights = Array(cols).fill(0);
-  for (const p of projects) {
-    const i = heights.indexOf(Math.min(...heights));
-    columns[i].push(p);
-    heights[i] += weight[p.data.size];
-  }
-  return columns;
-}
-const colsDesktop = distribute(3);
-const colsMobile = distribute(2);
 
 const socials = [
   { label: 'Email', href: 'mailto:gabrieleruffini@icloud.com' },
@@ -221,60 +207,47 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           }
         </div>
 
-        <!-- Bento auto-scorrevole -->
+        <!-- Bento: unico contenitore scorribile (auto + manuale).
+             Due set identici impilati per il loop continuo. -->
         <div class="bento" id="bento" hidden={!!active}>
-          {
-            [
-              { cols: colsDesktop, cls: 'bento-3', name: 'd' },
-              { cols: colsMobile, cls: 'bento-2', name: 'm' },
-            ].map(({ cols, cls, name }) => (
-              <div class={`bento-cols ${cls}`}>
-                {cols.map((col, ci) => (
-                  <div class="bento-col">
-                    <div class="track" style={`--dur:${78 + ci * 12}s;--dir:${ci % 2 ? 'reverse' : 'normal'}`}>
-                      {[false, true].map((clone) =>
-                        col.map((p) => (
-                          <a
-                            class={`tile size-${p.data.size}${clone ? ' tile-clone' : ''}`}
-                            href={`${base}projects/${p.id}/`}
-                            data-tile={p.id}
-                            data-category={p.data.category.id}
-                            aria-hidden={clone ? 'true' : undefined}
-                            tabindex={clone ? -1 : undefined}
-                          >
-                            <span class="tile-cover">
-                              {p.data.coverImage ? (
-                                <img src={`${base}${p.data.coverImage.replace(/^\//, '')}`} alt="" loading="lazy" />
-                              ) : (
-                                <CoverArt
-                                  {...p.data.cover}
-                                  letter={p.data.title_en.charAt(0)}
-                                  uid={`${name}${ci}-${p.id}-${clone ? 'c' : 'o'}`}
-                                />
-                              )}
-                            </span>
-                            <span class="tile-meta">
-                              <span class="tile-title">
-                                <span class="t-en">{p.data.title_en}</span>
-                                <span class="t-it">{p.data.title_it}</span>
-                              </span>
-                              <span class="tile-cat">
-                                <span class="t-en">{p.data.category.en}</span>
-                                <span class="t-it">{p.data.category.it}</span>
-                                {p.data.year && <span aria-hidden="true"> · {p.data.year}</span>}
-                              </span>
-                            </span>
-                          </a>
-                        )),
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ))
-          }
-          <!-- Griglia statica per filtri con pochi progetti (riempita via JS) -->
-          <div class="static-grid" id="static-grid" hidden></div>
+          {[false, true].map((clone) => (
+            <div class={`bento-set${clone ? ' is-clone' : ''}`} aria-hidden={clone ? 'true' : undefined}>
+              {projects.map((p) => (
+                <a
+                  class={`tile size-${p.data.size}${clone ? ' tile-clone' : ''}`}
+                  href={`${base}projects/${p.id}/`}
+                  data-tile={p.id}
+                  data-category={p.data.category.id}
+                  aria-hidden={clone ? 'true' : undefined}
+                  tabindex={clone ? -1 : undefined}
+                  draggable="false"
+                >
+                  <span class="tile-cover">
+                    {p.data.coverImage ? (
+                      <img src={`${base}${p.data.coverImage.replace(/^\//, '')}`} alt="" loading="lazy" draggable="false" />
+                    ) : (
+                      <CoverArt
+                        {...p.data.cover}
+                        letter={p.data.title_en.charAt(0)}
+                        uid={`bento-${p.id}-${clone ? 'c' : 'o'}`}
+                      />
+                    )}
+                  </span>
+                  <span class="tile-meta">
+                    <span class="tile-title">
+                      <span class="t-en">{p.data.title_en}</span>
+                      <span class="t-it">{p.data.title_it}</span>
+                    </span>
+                    <span class="tile-cat">
+                      <span class="t-en">{p.data.category.en}</span>
+                      <span class="t-it">{p.data.category.it}</span>
+                      {p.data.year && <span aria-hidden="true"> · {p.data.year}</span>}
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          ))}
         </div>
 
         <!-- Gallerie progetto -->
@@ -313,7 +286,6 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
       const app = document.getElementById('app')!;
       const base = app.dataset.base || '/';
       const bento = document.getElementById('bento')!;
-      const staticGrid = document.getElementById('static-grid')!;
       const homeView = document.getElementById('home-view')!;
       let currentFilter = 'all';
 
@@ -350,7 +322,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         app.classList.remove('is-switching');
         void app.offsetWidth;
         app.classList.add('is-switching');
-        if (!isProject) evaluateStatic();
+        if (!isProject) { evaluateStatic(); requestAnimationFrame(measureLoop); }
       }
       function openProject(slug: string, push = true) {
         show(slug);
@@ -381,36 +353,14 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
       /* ── Filtro categorie ───────────────────── */
       function visibleCount() {
         return document.querySelectorAll(
-          `.bento-3 [data-tile]:not(.tile-clone):not(.tile-hidden)`,
+          '.bento-set:not(.is-clone) [data-tile]:not(.tile-hidden)',
         ).length;
       }
       function evaluateStatic() {
         if (app.dataset.view === 'project') return;
-        // Variante attualmente visibile (3 colonne desktop / 2 mobile)
-        const variant = [...document.querySelectorAll<HTMLElement>('.bento-cols')].find(
-          (v) => getComputedStyle(v).display !== 'none',
-        );
-        let useStatic = visibleCount() <= 4;
-        if (!useStatic && variant) {
-          // Se una colonna filtrata è più bassa della schermata, il loop
-          // mostrerebbe duplicazioni/vuoti: meglio la griglia statica.
-          const h = bento.clientHeight;
-          useStatic = [...variant.querySelectorAll<HTMLElement>('.track')].some(
-            (t) => t.scrollHeight / 2 < h * 0.95,
-          );
-        }
-        if (useStatic) {
-          staticGrid.innerHTML = '';
-          document
-            .querySelectorAll<HTMLElement>('.bento-3 [data-tile]:not(.tile-clone):not(.tile-hidden)')
-            .forEach((t) => staticGrid.appendChild(t.cloneNode(true)));
-          staticGrid.hidden = false;
-          document.querySelectorAll<HTMLElement>('.bento-cols').forEach((v) => (v.style.visibility = 'hidden'));
-        } else {
-          staticGrid.hidden = true;
-          document.querySelectorAll<HTMLElement>('.bento-cols').forEach((v) => (v.style.visibility = ''));
-        }
+        const useStatic = visibleCount() <= 4;
         bento.classList.toggle('is-static', useStatic);
+        if (useStatic) bento.scrollTop = 0;
       }
       function applyFilter(cat: string) {
         currentFilter = cat;
@@ -425,33 +375,106 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
             t.classList.toggle('tile-hidden', cat !== 'all' && t.dataset.category !== cat);
           });
           evaluateStatic();
+          bento.scrollTop = 0;
+          measureLoop();
           bento.classList.remove('is-filtering');
         }, 180);
       }
       document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) =>
         b.addEventListener('click', () => {
-          // Dalla vista progetto: chiudi l'insight e torna alla griglia filtrata.
           if (app.dataset.view === 'project') closeProject();
           applyFilter(b.dataset.filter!);
         }),
       );
+
+      /* ── Scroll bento: auto lento + manuale ───
+         Unico contenitore overflow-y:auto con due set identici.
+         L'auto-scroll incrementa scrollTop; raggiunto il secondo
+         set si torna indietro di un set: loop senza salti visibili.
+         Pausa: hover, focus, interazione manuale; ripresa dopo 3s. */
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const SPEED = 18; // px/s
+      let loopHeight = 0;
+      let hovering = false;
+      let focused = false;
+      let lastManual = 0;
+      let lastTime = performance.now();
+      function measureLoop() {
+        const set = bento.querySelector<HTMLElement>('.bento-set:not(.is-clone)');
+        loopHeight = set ? set.offsetHeight : 0;
+      }
+      function wrap() {
+        if (!loopHeight || bento.classList.contains('is-static')) return;
+        if (bento.scrollTop >= loopHeight) bento.scrollTop -= loopHeight;
+      }
+      function tick(now: number) {
+        const dt = Math.min(now - lastTime, 100) / 1000;
+        lastTime = now;
+        const paused =
+          hovering || focused || now - lastManual < 3000 ||
+          bento.classList.contains('is-static') || bento.hidden ||
+          app.dataset.view === 'project' || reducedMotion.matches;
+        if (!paused) {
+          bento.scrollTop += SPEED * dt;
+          wrap();
+        }
+        requestAnimationFrame(tick);
+      }
+      const markManual = () => { lastManual = performance.now(); };
+      bento.addEventListener('wheel', (e) => {
+        markManual();
+        // Scroll manuale verso l'alto dal primo set: salta al secondo
+        // per poter continuare a salire senza sbattere sul bordo.
+        if (e.deltaY < 0 && bento.scrollTop <= 0 && loopHeight && !bento.classList.contains('is-static')) {
+          bento.scrollTop = loopHeight;
+        }
+      }, { passive: true });
+      bento.addEventListener('touchstart', markManual, { passive: true });
+      bento.addEventListener('touchmove', markManual, { passive: true });
+      bento.addEventListener('scroll', () => { wrap(); }, { passive: true });
+      bento.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+      bento.addEventListener('pointerleave', () => { hovering = false; });
+      bento.addEventListener('focusin', () => { focused = true; });
+      bento.addEventListener('focusout', () => { focused = false; });
+
+      /* Drag col mouse per scorrere (soglia: il click resta click) */
+      let dragStartY = 0, dragStartScroll = 0, dragging = false, dragMoved = false;
+      bento.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        dragging = true; dragMoved = false;
+        dragStartY = e.clientY; dragStartScroll = bento.scrollTop;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dy = e.clientY - dragStartY;
+        if (Math.abs(dy) > 6) {
+          dragMoved = true;
+          markManual();
+          bento.classList.add('is-dragging');
+          bento.scrollTop = dragStartScroll - dy;
+          wrap();
+        }
+      });
+      window.addEventListener('pointerup', () => {
+        dragging = false;
+        bento.classList.remove('is-dragging');
+        if (dragMoved) markManual();
+      });
+      // Se è stato un drag, il click sulla tile non deve aprire il progetto.
+      bento.addEventListener('click', (e) => {
+        if (dragMoved) { e.preventDefault(); e.stopPropagation(); dragMoved = false; }
+      }, true);
+
       let resizeTimer: ReturnType<typeof setTimeout>;
       window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(evaluateStatic, 200);
+        resizeTimer = setTimeout(() => { evaluateStatic(); measureLoop(); }, 200);
       });
-
-      /* ── Pausa auto-scroll al tocco ─────────── */
-      let touchTimer: ReturnType<typeof setTimeout>;
-      bento.addEventListener('touchstart', () => {
-        bento.classList.add('is-touched');
-        clearTimeout(touchTimer);
-      }, { passive: true });
-      bento.addEventListener('touchend', () => {
-        touchTimer = setTimeout(() => bento.classList.remove('is-touched'), 2500);
-      }, { passive: true });
+      window.addEventListener('load', measureLoop);
 
       evaluateStatic();
+      measureLoop();
+      requestAnimationFrame(tick);
     </script>
   </body>
 </html>

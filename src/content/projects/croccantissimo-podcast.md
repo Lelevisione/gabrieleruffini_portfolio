@@ -1,6 +1,6 @@
 ---
 # PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
-# Cover/galleria generate in attesa delle immagini vere.
+# Immagini vere da Behance (20/12/2026).
 # Nota inventario: Solo Behance (nov 2026), 14 moduli immagine.
 title_en: "Croccantissimo Podcast — Brand Identity"
 title_it: "Croccantissimo Podcast — Identità visiva"
@@ -12,10 +12,12 @@ tags: ["podcast", "logo", "identity"]
 order: 3
 size: "xl"
 cover: { from: "#ff2e9a", to: "#7b2ff7", motif: "sun", ink: "#fff0f8" }
+coverImage: "/images/croccantissimo-podcast/cover.jpg"
 gallery:
-  - { from: "#ff2e9a", to: "#7b2ff7", motif: "rings", ink: "#fff0f8", caption_en: "Key visual", caption_it: "Visual principale" }
-  - { from: "#ff2e9a", to: "#7b2ff7", motif: "arch", ink: "#fff0f8", caption_en: "Details", caption_it: "Dettagli" }
-  - { from: "#ff2e9a", to: "#7b2ff7", motif: "grid", ink: "#fff0f8", caption_en: "Applications", caption_it: "Applicazioni" }
+  - { src: "/images/croccantissimo-podcast/01.jpg", caption_en: "Brand identity board", caption_it: "Tavola di identità visiva" }
+  - { src: "/images/croccantissimo-podcast/02.jpg", caption_en: "Logo and visual system", caption_it: "Logo e sistema visivo" }
+  - { src: "/images/croccantissimo-podcast/03.jpg", caption_en: "Applications", caption_it: "Applicazioni" }
+  - { src: "/images/croccantissimo-podcast/04.jpg", caption_en: "Social formats", caption_it: "Formati social" }
 link: "https://www.behance.net/gallery/258693521"
 linkLabel_en: "View on Behance"
 linkLabel_it: "Vedi su Behance"
