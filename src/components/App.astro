@@ -424,7 +424,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         setScroll();
       }
       function tick(now: number) {
-        const dt = Math.min(now - lastTime, 100) / 1000;
+        const dt = Math.min(now - lastTime, 50) / 1000;
         lastTime = now;
         const keyboardFocus =
           focused && document.activeElement instanceof HTMLElement &&
@@ -506,7 +506,21 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
 
       evaluateStatic();
       measureLoop();
-      setInterval(() => tick(performance.now()), 50);
+      /* Driver ibrido: requestAnimationFrame per uno scorrimento fluido
+         a 60fps; un controllo periodico subentra solo se rAF viene
+         sospeso dal browser (pagina non composta), così l'auto-scroll
+         non resta mai fermo del tutto. */
+      let lastTickAt = performance.now();
+      const drive = (now: number) => {
+        lastTickAt = now;
+        tick(now);
+        requestAnimationFrame(drive);
+      };
+      requestAnimationFrame(drive);
+      setInterval(() => {
+        const now = performance.now();
+        if (now - lastTickAt > 150) { lastTickAt = now; tick(now); }
+      }, 100);
     </script>
   </body>
 </html>
