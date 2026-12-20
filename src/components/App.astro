@@ -120,7 +120,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
                 ))
               }
             </nav>
-            <p class="colophon">© 2026 Gabriele Ruffini — Toscana, Italia</p>
+            <p class="colophon">© 2026 Gabriele Ruffini — <span class="t-en">Tuscany, Italy</span><span class="t-it">Toscana, Italia</span></p>
           </section>
 
           <!-- Vista insight progetto (una per progetto, mostrata quella attiva) -->
@@ -231,7 +231,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
               <div class={`bento-cols ${cls}`}>
                 {cols.map((col, ci) => (
                   <div class="bento-col">
-                    <div class="track" style={`--dur:${44 + ci * 7}s;--dir:${ci % 2 ? 'reverse' : 'normal'}`}>
+                    <div class="track" style={`--dur:${78 + ci * 12}s;--dir:${ci % 2 ? 'reverse' : 'normal'}`}>
                       {[false, true].map((clone) =>
                         col.map((p) => (
                           <a
