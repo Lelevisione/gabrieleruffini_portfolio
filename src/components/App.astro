@@ -410,8 +410,11 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
       function tick(now: number) {
         const dt = Math.min(now - lastTime, 100) / 1000;
         lastTime = now;
+        const keyboardFocus =
+          focused && document.activeElement instanceof HTMLElement &&
+          document.activeElement.matches(':focus-visible');
         const paused =
-          hovering || focused || now - lastManual < 3000 ||
+          hovering || keyboardFocus || now - lastManual < 3000 ||
           bento.classList.contains('is-static') || bento.hidden ||
           app.dataset.view === 'project' || reducedMotion.matches;
         if (!paused) {
