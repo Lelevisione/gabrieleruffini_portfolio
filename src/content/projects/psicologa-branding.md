@@ -1,6 +1,6 @@
 ---
 # PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
-# Cover/galleria generate in attesa delle immagini vere.
+# Immagini vere copiate dalla repo del portfolio attuale (ok di Gabriele, 20/12/2026).
 # Nota inventario: Brand per Camilla; anche su Behance.
 title_en: "Psychology Branding"
 title_it: "Branding per una psicologa"
@@ -12,10 +12,11 @@ tags: ["identity", "wellbeing", "print"]
 order: 7
 size: "m"
 cover: { from: "#f7d6e0", to: "#e5989b", motif: "arch", ink: "#4a1f2b" }
+coverImage: "/images/psicologa-branding/cover.jpg"
 gallery:
-  - { from: "#f7d6e0", to: "#e5989b", motif: "rings", ink: "#4a1f2b", caption_en: "Key visual", caption_it: "Visual principale" }
-  - { from: "#f7d6e0", to: "#e5989b", motif: "arch", ink: "#4a1f2b", caption_en: "Details", caption_it: "Dettagli" }
-  - { from: "#f7d6e0", to: "#e5989b", motif: "grid", ink: "#4a1f2b", caption_en: "Applications", caption_it: "Applicazioni" }
+  - { src: "/images/psicologa-branding/01-logo-dark.jpg", caption_en: "Logo, dark version", caption_it: "Logo, versione scura" }
+  - { src: "/images/psicologa-branding/02-card-flat.jpg", caption_en: "Business cards", caption_it: "Biglietti da visita" }
+  - { src: "/images/psicologa-branding/03-carousel.jpg", caption_en: "Instagram carousel", caption_it: "Carosello Instagram" }
 link: "https://www.behance.net/gallery/257578195"
 linkLabel_en: "View on Behance"
 linkLabel_it: "Vedi su Behance"

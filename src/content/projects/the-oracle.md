@@ -1,6 +1,6 @@
 ---
 # PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
-# Cover/galleria generate in attesa delle immagini vere.
+# Immagini vere copiate dalla repo del portfolio attuale (ok di Gabriele, 20/12/2026).
 title_en: "The Oracle"
 title_it: "The Oracle"
 year: 2026
@@ -11,10 +11,11 @@ tags: ["webapp", "tarot", "interface"]
 order: 4
 size: "l"
 cover: { from: "#2a0a4a", to: "#7b2ff7", motif: "star", ink: "#f3e8ff" }
+coverImage: "/images/the-oracle/cover.jpg"
 gallery:
-  - { from: "#2a0a4a", to: "#7b2ff7", motif: "rings", ink: "#f3e8ff", caption_en: "Key visual", caption_it: "Visual principale" }
-  - { from: "#2a0a4a", to: "#7b2ff7", motif: "arch", ink: "#f3e8ff", caption_en: "Details", caption_it: "Dettagli" }
-  - { from: "#2a0a4a", to: "#7b2ff7", motif: "grid", ink: "#f3e8ff", caption_en: "Applications", caption_it: "Applicazioni" }
+  - { src: "/images/the-oracle/01-question.jpg", caption_en: "Asking the oracle", caption_it: "La domanda all'oracolo" }
+  - { src: "/images/the-oracle/02-answer.jpg", caption_en: "The answer", caption_it: "La risposta" }
+  - { src: "/images/the-oracle/03-history.jpg", caption_en: "Reading history", caption_it: "Storico delle letture" }
 link: "https://lelevisione.github.io/gabrieleruffini_portfolio/projects/oracle-webapp"
 linkLabel_en: "View case study"
 linkLabel_it: "Vedi il case study"

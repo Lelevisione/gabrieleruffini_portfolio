@@ -1,6 +1,6 @@
 ---
 # PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
-# Cover/galleria generate in attesa delle immagini vere.
+# Immagini vere copiate dalla repo del portfolio attuale (ok di Gabriele, 20/12/2026).
 # Nota inventario: Anche su Behance, 9 moduli.
 title_en: "The Monsters Archive"
 title_it: "The Monsters Archive"
@@ -11,10 +11,11 @@ tags: ["gaussian splatting", "archive", "3D"]
 order: 5
 size: "xl"
 cover: { from: "#12002e", to: "#3a0ca3", motif: "checker", ink: "#e0fbfc" }
+coverImage: "/images/the-monsters-archive/cover.jpg"
 gallery:
-  - { from: "#12002e", to: "#3a0ca3", motif: "rings", ink: "#e0fbfc", caption_en: "Key visual", caption_it: "Visual principale" }
-  - { from: "#12002e", to: "#3a0ca3", motif: "arch", ink: "#e0fbfc", caption_en: "Details", caption_it: "Dettagli" }
-  - { from: "#12002e", to: "#3a0ca3", motif: "grid", ink: "#e0fbfc", caption_en: "Applications", caption_it: "Applicazioni" }
+  - { src: "/images/the-monsters-archive/01-reveal.jpg", caption_en: "Revealing the monsters", caption_it: "La rivelazione dei mostri" }
+  - { src: "/images/the-monsters-archive/02-essay.jpg", caption_en: "Visual essay", caption_it: "Saggio visivo" }
+  - { src: "/images/the-monsters-archive/03-blindbox.jpg", caption_en: "Blind box", caption_it: "Blind box" }
 link: "https://www.behance.net/gallery/257576593"
 linkLabel_en: "View on Behance"
 linkLabel_it: "Vedi su Behance"

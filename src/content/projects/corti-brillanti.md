@@ -1,6 +1,6 @@
 ---
 # PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
-# Cover/galleria generate in attesa delle immagini vere.
+# Immagini vere copiate dalla repo del portfolio attuale (ok di Gabriele, 20/12/2026).
 # Nota inventario: Anche su Behance.
 title_en: "Corti Brillanti — Poster Design"
 title_it: "Corti Brillanti — Manifesti"
@@ -11,10 +11,9 @@ tags: ["poster", "festival", "print"]
 order: 6
 size: "l"
 cover: { from: "#00c2d1", to: "#0077b6", motif: "diagonal", ink: "#eafcff" }
+coverImage: "/images/corti-brillanti/cover.jpg"
 gallery:
-  - { from: "#00c2d1", to: "#0077b6", motif: "rings", ink: "#eafcff", caption_en: "Key visual", caption_it: "Visual principale" }
-  - { from: "#00c2d1", to: "#0077b6", motif: "arch", ink: "#eafcff", caption_en: "Details", caption_it: "Dettagli" }
-  - { from: "#00c2d1", to: "#0077b6", motif: "grid", ink: "#eafcff", caption_en: "Applications", caption_it: "Applicazioni" }
+  - { src: "/images/corti-brillanti/cover.jpg", caption_en: "Poster", caption_it: "Locandina" }
 link: "https://www.behance.net/gallery/257577123"
 linkLabel_en: "View on Behance"
 linkLabel_it: "Vedi su Behance"

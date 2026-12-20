@@ -1,6 +1,6 @@
 ---
 # PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
-# Cover/galleria generate in attesa delle immagini vere.
+# Immagini vere copiate dalla repo del portfolio attuale (ok di Gabriele, 20/12/2026).
 # Link esterno: slug del case study attuale da verificare (non inventato).
 title_en: "On Display"
 title_it: "On Display"
@@ -12,10 +12,10 @@ tags: ["exhibition", "immersive", "interaction"]
 order: 11
 size: "l"
 cover: { from: "#0f4c5c", to: "#00c2d1", motif: "columns", ink: "#eafcff" }
+coverImage: "/images/on-display/cover.jpg"
 gallery:
-  - { from: "#0f4c5c", to: "#00c2d1", motif: "rings", ink: "#eafcff", caption_en: "Key visual", caption_it: "Visual principale" }
-  - { from: "#0f4c5c", to: "#00c2d1", motif: "arch", ink: "#eafcff", caption_en: "Details", caption_it: "Dettagli" }
-  - { from: "#0f4c5c", to: "#00c2d1", motif: "grid", ink: "#eafcff", caption_en: "Applications", caption_it: "Applicazioni" }
+  - { src: "/images/on-display/01-museum.jpg", caption_en: "The virtual museum", caption_it: "Il museo virtuale" }
+  - { src: "/images/on-display/02-character-controller.jpg", caption_en: "Character controller", caption_it: "Character controller" }
 description_en: "An immersive exhibition experience: artworks and objects are staged in virtual space, to be explored up close and at your own pace."
 description_it: "Un’esperienza espositiva immersiva: opere e oggetti sono messi in scena nello spazio virtuale, da esplorare da vicino e al proprio ritmo."
 sample: false

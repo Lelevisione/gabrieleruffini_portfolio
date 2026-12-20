@@ -1,6 +1,6 @@
 ---
 # PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
-# Cover/galleria generate in attesa delle immagini vere.
+# Immagini vere copiate dalla repo del portfolio attuale (ok di Gabriele, 20/12/2026).
 # Link esterno: slug del case study attuale da verificare (non inventato).
 title_en: "Tarot: Cosmic Insights"
 title_it: "Tarot: Cosmic Insights"
@@ -12,10 +12,10 @@ tags: ["app", "tarot", "mobile"]
 order: 8
 size: "m"
 cover: { from: "#1b0033", to: "#5a189a", motif: "rings", ink: "#ffe5f1" }
+coverImage: "/images/tarot-cosmic-insights/cover.jpg"
 gallery:
-  - { from: "#1b0033", to: "#5a189a", motif: "rings", ink: "#ffe5f1", caption_en: "Key visual", caption_it: "Visual principale" }
-  - { from: "#1b0033", to: "#5a189a", motif: "arch", ink: "#ffe5f1", caption_en: "Details", caption_it: "Dettagli" }
-  - { from: "#1b0033", to: "#5a189a", motif: "grid", ink: "#ffe5f1", caption_en: "Applications", caption_it: "Applicazioni" }
+  - { src: "/images/tarot-cosmic-insights/01-mobile.jpg", caption_en: "Mobile interface", caption_it: "Interfaccia mobile" }
+  - { src: "/images/tarot-cosmic-insights/02-reading.jpg", caption_en: "Tarot reading", caption_it: "Lettura dei tarocchi" }
 description_en: "A tarot app with a cosmic soul: daily draws, spreads and insights wrapped in a starry, vaporwave-tinged interface."
 description_it: "Un’app di tarocchi dall’anima cosmica: estrazioni quotidiane, stese e interpretazioni in un’interfaccia stellata dai toni vaporwave."
 sample: false
