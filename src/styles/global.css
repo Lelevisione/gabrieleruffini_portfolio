@@ -170,7 +170,7 @@ html[data-lang='it'] .t-en { display: none; }
 .close-btn:hover { color: var(--accent); }
 .insight-cat {
   margin-top: clamp(24px, 5vh, 48px);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -210,7 +210,7 @@ html[data-lang='it'] .t-en { display: none; }
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 2px 11px;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 .insight-desc {
   margin-top: clamp(22px, 4vh, 38px);
@@ -241,7 +241,8 @@ html[data-lang='it'] .t-en { display: none; }
   transform: translateX(-50%);
   display: flex;
   gap: 4px;
-  max-width: calc(100% - 28px);
+  width: max-content;
+  max-width: calc(100% - 16px);
   overflow-x: auto;
   scrollbar-width: none;
   padding: 6px;
@@ -268,9 +269,10 @@ html[data-lang='it'] .t-en { display: none; }
 }
 .pill {
   flex: none;
-  padding: 8px 13px;
+  padding: 7px 10px;
+  white-space: nowrap;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   color: #241f16; /* scuro sul vetro chiaro: leggibile su qualsiasi cover */
@@ -404,7 +406,7 @@ html[data-lang='it'] .t-en { display: none; }
   backdrop-filter: blur(14px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.5);
   color: #241f16;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 600;
   padding: 6px 14px;
   border-radius: 999px;
