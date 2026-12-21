@@ -115,14 +115,14 @@ html[data-lang='it'] .t-en { display: none; }
 .name {
   font-family: var(--serif);
   font-weight: 470;
-  font-size: clamp(4rem, 7.4vw, 7rem);
+  font-size: clamp(2.9rem, 5.1vw, 4.9rem);
+  white-space: nowrap;
   line-height: 0.92;
   letter-spacing: -0.02em;
   margin-top: clamp(18px, 4vh, 44px);
   font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
 }
-.name-first, .name-last { display: block; }
-.name-last { font-style: italic; margin-left: 0.9em; }
+.name-last { font-style: italic; }
 .wordmark-row {
   display: flex;
   justify-content: space-between;
@@ -447,8 +447,7 @@ html[data-lang='it'] .t-en { display: none; }
   }
   .left { border-right: none; border-bottom: 1px solid var(--ink); }
   .left-scroll { padding: 18px 20px 16px; overflow: visible; }
-  .name { font-size: 3.1rem; margin-top: 14px; }
-  .name-last { margin-left: 0.7em; }
+  .name { font-size: clamp(2.2rem, 10.5vw, 3.1rem); margin-top: 14px; }
   .role { font-size: 0.86rem; margin-top: 10px; }
   .about { font-size: 1.05rem; line-height: 1.55; }
   .about-row { margin-top: 18px; }
