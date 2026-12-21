@@ -116,14 +116,14 @@ html[data-lang='it'] .t-en { display: none; }
 .name {
   font-family: var(--serif);
   font-weight: 470;
-  font-size: 15.9cqw;
+  font-size: 15.05cqw;
   font-style: italic;
   white-space: nowrap;
   line-height: 1;
   letter-spacing: -0.025em;
   margin-top: clamp(16px, 3vh, 30px);
   padding-top: clamp(14px, 2.5vh, 24px);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
   transform: scaleY(1.32);
   transform-origin: left top;
   font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
@@ -137,8 +137,8 @@ html[data-lang='it'] .t-en { display: none; }
   flex-wrap: wrap;
   margin-top: clamp(48px, 7vh, 72px);
   padding: 13px 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .role {
   font-size: clamp(0.82rem, 1vw, 0.95rem);
@@ -163,7 +163,7 @@ html[data-lang='it'] .t-en { display: none; }
   flex: none;
   display: flex;
   align-items: center;
-  border-left: 1px solid var(--ink);
+  border-left: 1px solid var(--line);
   padding-left: clamp(14px, 2vw, 28px);
 }
 .about-drawing {
