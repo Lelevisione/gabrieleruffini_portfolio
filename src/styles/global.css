@@ -94,7 +94,7 @@ html[data-lang='it'] .t-en { display: none; }
 
 /* Bottoni solo mobile (Progetti / Indietro): su desktop non esistono
    visivamente, il layout resta pixel-identico. */
-.head-pill.mobile-projects-btn, .mobile-back-btn { display: none; }
+.mobile-projects-btn, .mobile-back-btn { display: none; }
 
 /* ── Colonna sinistra: home ───────────────── */
 .left-top {
@@ -594,7 +594,6 @@ html[data-lang='it'] .t-en { display: none; }
     transform: translateX(-18%) scale(0.985);
     opacity: 0.4;
   }
-  .head-pill.mobile-projects-btn { display: inline-flex; }
   .mobile-back-btn {
     position: absolute;
     top: calc(env(safe-area-inset-top, 0px) + 14px);
@@ -623,8 +622,9 @@ html[data-lang='it'] .t-en { display: none; }
   .bento-track { padding-top: 72px; }
   .bento.is-static .bento-set { padding-top: 72px; }
 
-  /* Testata mobile compatta: Music/Library/Progetti e EN/IT
-     sulla stessa riga; Curriculum sotto a sinistra, nota a destra. */
+  /* Testata mobile compatta: Music/Library e EN/IT sulla stessa
+     riga; Curriculum sotto a sinistra, nota a destra. Progetti è
+     il bottone dedicato sotto l'about, centrato e prominente. */
   .left-top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -638,8 +638,8 @@ html[data-lang='it'] .t-en { display: none; }
   .head-pills--resume { grid-area: resume; justify-self: start; }
   .lang-toggle { grid-area: lang; justify-self: end; font-size: 0.78rem; gap: 4px; }
   .head-note { display: block; grid-area: note; justify-self: end; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.03em; white-space: nowrap; }
-  .head-pill { padding: 6px 7px; gap: 5px; font-size: 0.78rem; }
-  .head-pill svg { width: 13px; height: 13px; }
+  .head-pill { padding: 7px 10px; gap: 6px; font-size: 0.82rem; }
+  .head-pill svg { width: 14px; height: 14px; }
 
   /* Schermata sinistra in una schermata sola: niente scroll,
      misure legate all'altezza viewport (dvh) con tetti sensati. */
@@ -654,19 +654,55 @@ html[data-lang='it'] .t-en { display: none; }
     padding-top: clamp(8px, 1.6dvh, 16px);
   }
   .wordmark-row {
-    margin-top: clamp(22px, 4.2dvh, 44px);
+    margin-top: clamp(16px, 3.2dvh, 34px);
     padding: clamp(6px, 1.2dvh, 12px) 0;
     gap: 2px 14px;
   }
   .wordmark { font-size: clamp(0.98rem, 2.4dvh, 1.15rem); }
   .role { font-size: clamp(0.7rem, 1.8dvh, 0.86rem); margin-top: 0; }
-  .about-row { margin-top: clamp(10px, 2dvh, 22px); gap: 12px; flex: 1; min-height: 0; align-items: center; }
-  .about { font-size: clamp(0.82rem, 2.05dvh, 1.02rem); line-height: 1.45; }
+  .about-row { margin-top: clamp(8px, 1.6dvh, 18px); gap: 12px; flex: 1; min-height: 0; align-items: center; }
+  .about { font-size: clamp(0.8rem, 1.95dvh, 1rem); line-height: 1.42; }
   .about-drawing-wrap { padding-left: 12px; align-self: stretch; }
   .about-drawing { width: clamp(58px, 10dvh, 96px); }
-  .socials { margin-top: clamp(10px, 2dvh, 20px); padding-top: clamp(10px, 2dvh, 18px); }
+  .socials { margin-top: clamp(10px, 1.8dvh, 18px); padding-top: clamp(10px, 1.6dvh, 16px); }
   .socials a { width: clamp(34px, 5.4dvh, 42px); height: clamp(34px, 5.4dvh, 42px); }
   .socials a svg { width: 17px; height: 17px; }
+  /* Bottone Progetti dedicato: subito sotto l'about, centrato,
+     gradiente ciano→rosa come la pillola attiva, ben toccabile. */
+  .mobile-projects-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    align-self: center;
+    width: min(300px, 82%);
+    min-height: clamp(48px, 6.4dvh, 56px);
+    margin-top: clamp(12px, 2dvh, 20px);
+    padding: 12px 28px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    box-shadow: 0 16px 34px rgba(230, 0, 126, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    color: #fff8ec;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .mobile-projects-btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+  .mobile-projects-arrow { font-size: 1.1em; line-height: 1; }
+  .mobile-projects-btn:active { transform: scale(0.97); box-shadow: 0 8px 20px rgba(230, 0, 126, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+}
+@media (max-width: 860px) and (max-height: 720px) {
+  /* Schermi bassi: si compatta ancora, mai scroll. */
+  .name { font-size: min(12.4cqw, 6.4dvh, 3rem); margin-top: 6px; padding-top: 6px; }
+  .wordmark-row { margin-top: 14px; padding: 5px 0; }
+  .about { font-size: 0.79rem; line-height: 1.38; }
+  .mobile-projects-btn { min-height: 46px; margin-top: 10px; padding: 10px 24px; font-size: 0.98rem; }
+  .socials { margin-top: 10px; padding-top: 10px; }
+  .socials a { width: 34px; height: 34px; }
 }
 @media (max-width: 860px) and (prefers-reduced-motion: reduce) {
   .left, .right { transition: none; }

@@ -97,10 +97,6 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM6 4h5v8l-2.5-1.5L6 12V4Z"/></svg>
                   <span class="t-en">Library</span><span class="t-it">Libreria</span>
                 </button>
-                <button type="button" class="pill head-pill mobile-projects-btn" id="mobile-projects-btn" aria-controls="right-section" aria-expanded="false">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg>
-                  <span class="t-en">Projects</span><span class="t-it">Progetti</span>
-                </button>
               </div>
               <div class="head-pills head-pills--resume">
                 <button type="button" class="pill head-pill" data-open-panel="resume" aria-pressed="false" aria-haspopup="dialog">
@@ -144,6 +140,12 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
             </p>
             <div class="about-drawing-wrap"><img class="about-drawing" src={`${base}images/lelevisione-tv.png`} alt="" aria-hidden="true" /></div>
             </div>
+
+            <button type="button" class="mobile-projects-btn" id="mobile-projects-btn" aria-controls="right-section" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg>
+              <span class="t-en">Projects</span><span class="t-it">Progetti</span>
+              <span class="mobile-projects-arrow" aria-hidden="true">→</span>
+            </button>
 
             <nav class="socials" aria-label="Social links">
               {
