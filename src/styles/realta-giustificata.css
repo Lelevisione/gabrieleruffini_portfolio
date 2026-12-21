@@ -128,20 +128,22 @@
   margin-top: 3.6rem;
 }
 
-/* ── P.01 Copertina: logo grande centrato, filetto, meta a tre,
-      riga di chiusura a sinistra e segni a destra. */
-.rg-p1 { text-align: center; }
-.rg-p1-logo {
-  width: min(74%, 820px);
-  height: auto;
-  display: block;
-  margin: 0 auto;
+/* ── P.01 Copertina: il logo è già la cover hero, niente doppione.
+      Meta a tre e riga di chiusura stanno subito sotto l'immagine
+      hero (il margine negativo assorbe parte del vuoto sotto la
+      cover, margin-bottom 4rem di .cs-cover-frame). */
+.rg-p1 {
+  text-align: center;
+  border-top: none;
+  margin-top: -2.2rem;
+  padding-top: 0;
+  padding-bottom: 2.6rem;
 }
 .rg-p1-meta {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 2.6rem;
+  margin-top: 0;
   padding-top: 1rem;
   border-top: 2px solid color-mix(in srgb, #f2ecff 75%, transparent);
   font-size: 0.68rem;
@@ -460,7 +462,7 @@
   .rg-folio { margin-bottom: 2.2rem; font-size: 0.56rem; letter-spacing: 0.1em; }
   .rg-folio span:first-child { display: none; }
   .rg-heading-wide, .rg-heading-narrow { max-width: 100%; }
-  .rg-p1-logo { width: 100%; }
+  .rg-p1 { margin-top: -2.6rem; }
   .rg-p1-meta { flex-direction: column; gap: 0.5rem; }
   .rg-p1-meta-c, .rg-p1-meta-r { text-align: left; }
   .rg-p1-bottom { flex-direction: column; align-items: start; gap: 1.2rem; }
