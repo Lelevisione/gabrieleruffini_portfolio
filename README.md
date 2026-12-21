@@ -35,7 +35,8 @@ Un progetto = **un file**. Non devi toccare layout, griglia o filtri.
    (il nome del file diventa l'URL: `/projects/nome-progetto/`).
 2. Compila il frontmatter: titoli e descrizioni **in inglese e italiano**
    (entrambe le lingue vivono nello stesso file), anno, ruolo, categoria,
-   tag, dimensione della tile (`s`/`m`/`l`/`xl`), ordine nella bento.
+   tag, ordine nella bento. Le tile sono tutte uguali (4/5): la card
+   usa `coverTile`, un'immagine 800×1000 composta apposta per il progetto.
 3. Immagini vere: mettile in `public/images/nome-progetto/` e referenziale
    con `coverImage: "/images/nome-progetto/cover.jpg"` e, in galleria,
    `src: "/images/nome-progetto/01.jpg"`. Senza immagini, cover e galleria

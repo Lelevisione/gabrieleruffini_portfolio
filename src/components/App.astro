@@ -215,7 +215,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
             <div class={`bento-set${clone ? ' is-clone' : ''}`} aria-hidden={clone ? 'true' : undefined}>
               {projects.map((p) => (
                 <a
-                  class={`tile size-${p.data.size}${clone ? ' tile-clone' : ''}`}
+                  class={`tile${clone ? ' tile-clone' : ''}`}
                   href={`${base}projects/${p.id}/`}
                   data-tile={p.id}
                   data-category={p.data.category.id}
