@@ -1,8 +1,11 @@
 /* Case study riciclata 1:1 dal portfolio attuale (case-study.css +
    chrome finestra da retro-window.css). Uniche differenze: .cs-desktop
    è fixed/scrollabile sopra la home invece che una pagina separata,
-   e [hidden] la nasconde. Font: Cinzel Decorative/Cinzel/Press Start 2P
-   caricati in App.astro come nell'originale. */
+   [hidden] la nasconde, e la title bar NON è sticky: scrolla via col
+   contenuto come una vera finestra; quando esce dal viewport compare
+   il bottone × flottante matte glass (.cs-float-close in global.css).
+   Font: Cinzel Decorative/Cinzel/Press Start 2P caricati in App.astro
+   come nell'originale. */
 .cs-desktop[hidden] { display: none; }
 button.cs-back { cursor: pointer; font-family: 'Tahoma', 'Verdana', sans-serif; }
 
@@ -41,9 +44,6 @@ button.cs-back { cursor: pointer; font-family: 'Tahoma', 'Verdana', sans-serif; 
 }
 
 .cs-titlebar {
-  position: sticky;
-  top: 0;
-  z-index: 30;
   flex-shrink: 0;
 }
 

@@ -208,6 +208,18 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
          portfolio attuale; si aprono/chiudono con la transizione ripple. -->
     {projects.map((p) => <CaseStudy p={p} base={base} active={p.id === activeSlug} />)}
 
+    <!-- × flottante matte glass: compare quando la title bar della
+         case study è scrollata fuori dal viewport (vedi script). -->
+    <button
+      type="button"
+      class="cs-float-close"
+      id="cs-float-close"
+      data-close
+      aria-label="Close / Chiudi"
+      aria-hidden="true"
+      tabindex="-1"
+    >×</button>
+
     <!-- Widget evocati dalle pillole in testata: estetica identica al
          portfolio attuale (music player a disco, library.exe, libro) -->
       <section class="mp-root" id="panel-music" role="dialog" aria-modal="false" aria-label="Music player" hidden>
@@ -421,6 +433,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           el.hidden = el.dataset.casestudy !== slug;
           if (!el.hidden) el.scrollTop = 0;
         });
+        setFloatClose(false);
         // Riavvia l'animazione di transizione
         app.classList.remove('is-switching');
         void app.offsetWidth;
@@ -466,6 +479,41 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           closeProject(true, point);
         }),
       );
+      /* ── × flottante case study ──────────────────
+         La title bar retro non è sticky: scrolla via col contenuto.
+         Quando è uscita dal viewport compare il bottone rotondo
+         matte glass in alto a destra; quando rientra, sparisce
+         (niente doppia ×). IntersectionObserver per case study,
+         root = il suo contenitore scrollabile: nessun listener
+         di scroll, nessuna misura a ogni frame. Isteresi: compare
+         solo quando la barra è interamente sopra il bordo, sparisce
+         appena ne rientra una parte. */
+      const floatClose = document.getElementById('cs-float-close')!;
+      function setFloatClose(visible: boolean) {
+        floatClose.classList.toggle('is-visible', visible);
+        floatClose.setAttribute('aria-hidden', String(!visible));
+        floatClose.tabIndex = visible ? 0 : -1;
+      }
+      document.querySelectorAll<HTMLElement>('[data-casestudy]').forEach((section) => {
+        const bar = section.querySelector('.cs-titlebar');
+        if (!bar) return;
+        new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (section.hidden || app.dataset.view !== 'project') {
+                setFloatClose(false);
+                continue;
+              }
+              const rootTop = entry.rootBounds?.top ?? 0;
+              // Visibile solo se la barra è tutta sopra il viewport
+              // (scrollata via verso l'alto), non se è sotto.
+              setFloatClose(!entry.isIntersecting && entry.boundingClientRect.bottom <= rootTop + 1);
+            }
+          },
+          { root: section, threshold: 0 },
+        ).observe(bar);
+      });
+
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && app.dataset.view === 'project' && !rippling) {
           closeProject(true, { x: window.innerWidth / 2, y: window.innerHeight / 2 });
