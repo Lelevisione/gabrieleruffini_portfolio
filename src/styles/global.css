@@ -89,11 +89,8 @@ html[data-lang='it'] .t-en { display: none; }
 /* ── Colonna sinistra: home ───────────────── */
 .left-top {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  gap: 16px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
 }
 .wordmark {
   font-family: var(--serif);
@@ -117,26 +114,50 @@ html[data-lang='it'] .t-en { display: none; }
 
 .name {
   font-family: var(--serif);
-  font-weight: 560;
-  font-size: clamp(3.4rem, 6.2vw, 5.6rem);
-  line-height: 0.98;
-  letter-spacing: -0.015em;
-  margin-top: clamp(24px, 5vh, 52px);
+  font-weight: 470;
+  font-size: clamp(4rem, 7.4vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin-top: clamp(18px, 4vh, 44px);
+  font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+}
+.name-first, .name-last { display: block; }
+.name-last { font-style: italic; margin-left: 0.9em; }
+.wordmark-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: clamp(20px, 3.5vh, 34px);
+  padding: 13px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
 }
 .role {
-  margin-top: 18px;
-  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-size: clamp(0.82rem, 1vw, 0.95rem);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .role .amp { color: var(--accent-2); font-family: var(--serif); font-style: italic; text-transform: none; }
+.about-row {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 2vw, 28px);
+  margin-top: clamp(22px, 4vh, 40px);
+}
 .about {
-  margin-top: clamp(20px, 4vh, 40px);
-  font-size: clamp(1rem, 1.25vw, 1.13rem);
-  line-height: 1.65;
-  max-width: 34em;
+  flex: 1;
+  font-size: clamp(1.12rem, 1.45vw, 1.32rem);
+  line-height: 1.6;
   color: #2c2820;
+}
+.about-drawing {
+  width: clamp(110px, 11vw, 168px);
+  flex: none;
+  transform: rotate(-3deg);
+  margin-top: 4px;
 }
 .socials {
   margin-top: auto;
@@ -426,10 +447,12 @@ html[data-lang='it'] .t-en { display: none; }
   }
   .left { border-right: none; border-bottom: 1px solid var(--ink); }
   .left-scroll { padding: 18px 20px 16px; overflow: visible; }
-  .name { font-size: 2.55rem; margin-top: 16px; }
-  .name br { display: none; }
+  .name { font-size: 3.1rem; margin-top: 14px; }
+  .name-last { margin-left: 0.7em; }
   .role { font-size: 0.86rem; margin-top: 10px; }
-  .about { font-size: 0.96rem; line-height: 1.55; margin-top: 14px; }
+  .about { font-size: 1.05rem; line-height: 1.55; }
+  .about-row { margin-top: 18px; }
+  .about-drawing { width: 96px; }
   .socials { padding-top: 16px; margin-top: 18px; }
   .socials a { width: 40px; height: 40px; }
   .colophon { display: none; }
