@@ -71,11 +71,11 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           <section class="home-view" id="home-view" hidden={!!active}>
             <header class="left-top">
               <div class="head-pills">
-                <button type="button" class="head-pill" data-open-panel="music" aria-haspopup="dialog">
+                <button type="button" class="pill head-pill" data-open-panel="music" aria-pressed="false" aria-haspopup="dialog">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg>
                   <span class="t-en">Music</span><span class="t-it">Musica</span>
                 </button>
-                <button type="button" class="head-pill" data-open-panel="reader" aria-haspopup="dialog">
+                <button type="button" class="pill head-pill" data-open-panel="reader" aria-pressed="false" aria-haspopup="dialog">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM6 4h5v8l-2.5-1.5L6 12V4Z"/></svg>
                   <span class="t-en">Library</span><span class="t-it">Libreria</span>
                 </button>
@@ -303,62 +303,89 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
     </div>
 
 
-    <!-- Pannelli evocati dalle pillole in testata: music player + e-reader -->
+    <!-- Widget evocati dalle pillole in testata: estetica identica al
+         portfolio attuale (music player a disco, library.exe, libro) -->
     <div class="panel-backdrop" id="panel-backdrop" hidden>
-      <section class="panel panel-music" id="panel-music" role="dialog" aria-modal="true" aria-label="Music player" hidden>
-        <header class="panel-head">
-          <h2><span class="t-en">Music</span><span class="t-it">Musica</span></h2>
-          <button type="button" class="panel-close" data-close-panel aria-label="Close / Chiudi">×</button>
-        </header>
-        {TRACKS.length === 0 ? (
-          <div class="panel-empty">
-            <p class="panel-empty-title"><span class="t-en">Tracks coming soon</span><span class="t-it">Tracce in arrivo</span></p>
-            <p><span class="t-en">The music from the Alinari project will live here.</span><span class="t-it">Qui vivrà la musica del progetto Alinari.</span></p>
-          </div>
-        ) : (
-          <div class="player">
-            <p class="player-title" id="player-title"></p>
-            <p class="player-artist" id="player-artist"></p>
-            <input type="range" id="player-seek" min="0" max="100" value="0" aria-label="Seek" />
-            <div class="player-controls">
-              <button type="button" id="player-prev" aria-label="Previous track">⏮</button>
-              <button type="button" id="player-toggle" aria-label="Play / Pause">▶</button>
-              <button type="button" id="player-next" aria-label="Next track">⏭</button>
+      <section class="mp-root" id="panel-music" role="dialog" aria-modal="true" aria-label="Music player" hidden>
+        <button type="button" class="mp-close" data-close-panel aria-label="Close / Chiudi">×</button>
+        <div class="mp-shape">
+          <button type="button" class="mp-play" id="player-toggle" aria-label="Play / Pause" disabled={TRACKS.length === 0}>
+            <span class="mp-play-icon" id="player-toggle-icon"></span>
+          </button>
+          <button type="button" class="mp-disc-wrap" id="player-disc-btn" aria-label="Play / Pause" disabled={TRACKS.length === 0}>
+            <span class="mp-disc" id="player-disc" aria-hidden="true"><span class="mp-disc-hole"></span></span>
+          </button>
+          <div class="mp-panel">
+            <div class="mp-info">
+              {TRACKS.length === 0 ? (
+                <>
+                  <div class="mp-title"><span class="t-en">Tracks coming soon</span><span class="t-it">Tracce in arrivo</span></div>
+                  <div class="mp-artist"><span class="t-en">The music from the Alinari project will live here</span><span class="t-it">Qui vivrà la musica del progetto Alinari</span></div>
+                </>
+              ) : (
+                <>
+                  <div class="mp-title" id="player-title"></div>
+                  <div class="mp-artist" id="player-artist"></div>
+                </>
+              )}
             </div>
-            <label class="player-volume"><span aria-hidden="true">🔊</span>
-              <input type="range" id="player-volume" min="0" max="100" value="60" aria-label="Volume" />
-            </label>
-            <ol class="player-list" id="player-list"></ol>
+            <div class="mp-seek-row">
+              <button type="button" class="mp-skip" id="player-prev" aria-label="Previous track" disabled={TRACKS.length === 0}>
+                <span class="mp-skip-icon mp-skip-icon--prev"></span>
+              </button>
+              <input type="range" class="mp-seek" id="player-seek" min="0" max="100" step="0.1" value="0" aria-label="Seek" disabled={TRACKS.length === 0} />
+              <button type="button" class="mp-skip" id="player-next" aria-label="Next track" disabled={TRACKS.length === 0}>
+                <span class="mp-skip-icon mp-skip-icon--next"></span>
+              </button>
+            </div>
+            <div class="mp-volume-row">
+              <span class="mp-volume-icon" id="player-volume-icon"></span>
+              <input type="range" class="mp-volume-slider" id="player-volume" min="0" max="100" value="60" aria-label="Volume" disabled={TRACKS.length === 0} />
+            </div>
           </div>
-        )}
+        </div>
       </section>
 
-      <section class="panel panel-reader" id="panel-reader" role="dialog" aria-modal="true" aria-label="Library / Libreria" hidden>
-        <header class="panel-head">
-          <h2 id="reader-heading"><span class="t-en">Library</span><span class="t-it">Libreria</span></h2>
-          <button type="button" class="panel-close" data-close-panel aria-label="Close / Chiudi">×</button>
-        </header>
-        <div class="library" id="library">
-          {EBOOKS.map((b) => (
-            <button type="button" class="book-card" data-book={b.id}>
-              <img src={`${base}${b.cover}`} alt="" loading="lazy" />
-              <span class="book-title">{b.title}</span>
-              <span class="book-sub"><span class="t-en">{b.subtitle_en}</span><span class="t-it">{b.subtitle_it}</span></span>
-              <span class="book-pages">{b.pageCount} <span class="t-en">pages</span><span class="t-it">pagine</span></span>
-            </button>
-          ))}
-        </div>
-        <div class="reader" id="reader" hidden>
-          <div class="reader-bar">
-            <button type="button" id="reader-back">← <span class="t-en">Library</span><span class="t-it">Libreria</span></button>
-            <span class="reader-pos" id="reader-pos"></span>
-          </div>
-          <div class="reader-spread" id="reader-spread"></div>
-          <div class="reader-nav">
-            <button type="button" id="reader-prev" aria-label="Previous page">←</button>
-            <button type="button" id="reader-next" aria-label="Next page">→</button>
+      <section class="win-raised win-window win-window--library" id="panel-reader" role="dialog" aria-modal="true" aria-label="library.exe" hidden>
+        <div class="win-titlebar">
+          <span class="win-titlebar-text">library.exe</span>
+          <div class="win-titlebar-controls">
+            <span class="win-raised win-sq-btn" aria-hidden="true">_</span>
+            <span class="win-raised win-sq-btn" aria-hidden="true">□</span>
+            <button type="button" class="win-raised win-sq-btn" data-close-panel aria-label="Close / Chiudi">×</button>
           </div>
         </div>
+        <div class="win-sunken readme-body">
+          <div class="doc-hero">
+            <p class="doc-hero-eyebrow">On the shelf</p>
+            <h2 class="doc-hero-title">Library</h2>
+          </div>
+          <ul class="library-list">
+            {EBOOKS.map((b) => (
+              <li class="library-item" tabindex="0" data-book={b.id} role="button" aria-label={b.title}>
+                <img src={`${base}${b.cover}`} alt="" class="library-item-cover" loading="lazy" />
+                <div class="library-item-info">
+                  <h3 class="library-item-title">{b.title}</h3>
+                  <p class="library-item-sub"><span class="t-en">{b.subtitle_en}</span><span class="t-it">{b.subtitle_it}</span></p>
+                  <p class="library-item-pages">{b.pageCount} <span class="t-en">pages</span><span class="t-it">pagine</span></p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p class="library-hint"><span class="t-en">Click a book to open it.</span><span class="t-it">Clicca un libro per aprirlo.</span></p>
+        </div>
+      </section>
+
+      <section class="ebook-root" id="panel-book" role="dialog" aria-modal="true" aria-label="Ebook reader" hidden>
+        <button type="button" class="ebook-close" data-close-panel aria-label="Close / Chiudi">×</button>
+        <button type="button" class="ebook-arrow ebook-arrow--left" id="reader-prev" aria-label="Previous page">
+          <span class="ebook-arrow-icon ebook-arrow-icon--prev"></span>
+        </button>
+        <div class="ebook-spread-inner" id="reader-spread"></div>
+        <button type="button" class="ebook-arrow ebook-arrow--right" id="reader-next" aria-label="Next page">
+          <span class="ebook-arrow-icon ebook-arrow-icon--next"></span>
+        </button>
+        <span class="ebook-pos" id="reader-pos" aria-live="polite"></span>
       </section>
     </div>
     <script>
@@ -796,15 +823,25 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
       const panels: Record<string, HTMLElement> = {
         music: document.getElementById('panel-music')!,
         reader: document.getElementById('panel-reader')!,
+        book: document.getElementById('panel-book')!,
       };
+      function syncHeadPills(open: string | null) {
+        document.querySelectorAll<HTMLElement>('[data-open-panel]').forEach((b) => {
+          const on = b.dataset.openPanel === open || (open === 'book' && b.dataset.openPanel === 'reader');
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+      }
       function openPanel(name: string) {
         Object.entries(panels).forEach(([k, el]) => { el.hidden = k !== name; });
         backdrop.hidden = false;
-        panels[name].querySelector<HTMLElement>('.panel-close')?.focus();
+        syncHeadPills(name);
+        panels[name].querySelector<HTMLElement>('[data-close-panel]')?.focus();
       }
       function closePanels() {
         backdrop.hidden = true;
         Object.values(panels).forEach((el) => { el.hidden = true; });
+        syncHeadPills(null);
       }
       document.querySelectorAll('[data-open-panel]').forEach((b) =>
         b.addEventListener('click', () => openPanel((b as HTMLElement).dataset.openPanel!)));
@@ -814,18 +851,16 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
       document.addEventListener('keydown', (e) => {
         if (backdrop.hidden) return;
         if (e.key === 'Escape') closePanels();
-        if (!panels.reader.hidden && !readerEl.hidden) {
+        if (!readerEl.hidden) {
           if (e.key === 'ArrowRight') readerGo(1);
           if (e.key === 'ArrowLeft') readerGo(-1);
         }
       });
 
       /* E-reader: libreria + lettura a doppia pagina (come l'originale) */
-      const libraryEl = document.getElementById('library')!;
-      const readerEl = document.getElementById('reader')!;
+      const readerEl = document.getElementById('panel-book')!;
       const spreadEl = document.getElementById('reader-spread')!;
       const posEl = document.getElementById('reader-pos')!;
-      const headingEl = document.getElementById('reader-heading')!;
       let curBook: (typeof EBOOKS)[number] | null = null;
       let spreads: [number | null, number | null][] = [];
       let spreadIdx = 0;
@@ -843,16 +878,17 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         if (!curBook) return;
         const [l, r] = spreads[spreadIdx];
         const page = (n: number | null) => {
-          if (!n) return '<div class="reader-page reader-page-blank"></div>';
+          if (!n) return '<div class="ebook-page ebook-page--blank"></div>';
           if (curBook!.kind === 'xhtml') {
             const w = curBook!.pageWidth!, h = curBook!.pageHeight!;
-            return `<div class="reader-page reader-page-xhtml" style="aspect-ratio:${w}/${h}"><iframe src="${pageUrl(n)}" title="${curBook!.title}, ${n}" loading="lazy" style="width:${w}px;height:${h}px"></iframe></div>`;
+            return `<div class="ebook-page ebook-page-xhtml" style="aspect-ratio:${w}/${h}"><iframe class="ebook-page-frame" src="${pageUrl(n)}" title="${curBook!.title}, ${n}" loading="lazy" style="width:${w}px;height:${h}px"></iframe></div>`;
           }
-          return `<div class="reader-page"><img src="${pageUrl(n)}" alt="${curBook!.title}, ${n}" /></div>`;
+          return `<div class="ebook-page"><img class="ebook-page-img" src="${pageUrl(n)}" alt="${curBook!.title}, ${n}" /></div>`;
         };
-        spreadEl.innerHTML = curBook.layout === 'single' ? page(l) : page(l) + '<div class="reader-gutter"></div>' + page(r);
+        spreadEl.innerHTML = curBook.layout === 'single' ? page(l) : page(l) + '<div class="ebook-gutter"></div>' + page(r);
+        readerEl.classList.toggle('ebook-root--single', curBook.layout === 'single');
         // Scala gli iframe XHTML alla larghezza reale della pagina
-        spreadEl.querySelectorAll<HTMLIFrameElement>('.reader-page-xhtml iframe').forEach((f) => {
+        spreadEl.querySelectorAll<HTMLIFrameElement>('.ebook-page-xhtml iframe').forEach((f) => {
           const fit = () => {
             const pw = f.parentElement!.clientWidth;
             f.style.transform = `scale(${pw / curBook!.pageWidth!})`;
@@ -864,22 +900,30 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         (document.getElementById('reader-prev') as HTMLButtonElement).disabled = spreadIdx === 0;
         (document.getElementById('reader-next') as HTMLButtonElement).disabled = spreadIdx === spreads.length - 1;
       }
+      let flipping = false;
       function readerGo(d: number) {
         const t = spreadIdx + d;
-        if (t < 0 || t > spreads.length - 1) return;
-        spreadIdx = t; renderSpread();
+        if (flipping || t < 0 || t > spreads.length - 1) return;
+        flipping = true;
+        const dir = d > 0 ? 'next' : 'prev';
+        spreadEl.className = `ebook-spread-inner ebook-flip-out ebook-flip-${dir}`;
+        setTimeout(() => {
+          spreadIdx = t; renderSpread();
+          spreadEl.className = `ebook-spread-inner ebook-flip-in ebook-flip-${dir}`;
+          setTimeout(() => { spreadEl.className = 'ebook-spread-inner'; flipping = false; }, 170);
+        }, 170);
       }
-      document.querySelectorAll('[data-book]').forEach((b) =>
-        b.addEventListener('click', () => {
-          curBook = EBOOKS.find((x) => x.id === (b as HTMLElement).dataset.book)!;
-          spreads = buildSpreads(curBook); spreadIdx = 0;
-          headingEl.textContent = curBook.title;
-          libraryEl.hidden = true; readerEl.hidden = false;
-          renderSpread();
-        }));
-      document.getElementById('reader-back')!.addEventListener('click', () => {
-        readerEl.hidden = true; libraryEl.hidden = false;
-        headingEl.innerHTML = '<span class="t-en">Library</span><span class="t-it">Libreria</span>';
+      const openBook = (id: string) => {
+        curBook = EBOOKS.find((x) => x.id === id)!;
+        spreads = buildSpreads(curBook); spreadIdx = 0;
+        openPanel('book');
+        renderSpread();
+      };
+      document.querySelectorAll('[data-book]').forEach((b) => {
+        b.addEventListener('click', () => openBook((b as HTMLElement).dataset.book!));
+        b.addEventListener('keydown', (e) => {
+          if ((e as KeyboardEvent).key === 'Enter') openBook((b as HTMLElement).dataset.book!);
+        });
       });
       document.getElementById('reader-prev')!.addEventListener('click', () => readerGo(-1));
       document.getElementById('reader-next')!.addEventListener('click', () => readerGo(1));
@@ -893,27 +937,23 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         const artistEl = document.getElementById('player-artist')!;
         const seekEl = document.getElementById('player-seek') as HTMLInputElement;
         const toggleEl = document.getElementById('player-toggle')!;
-        const listEl = document.getElementById('player-list')!;
+        const discEl = document.getElementById('player-disc')!;
+        const toggleIcon = document.getElementById('player-toggle-icon')!;
+        const volumeIcon = document.getElementById('player-volume-icon')!;
         const load = (i: number, play = false) => {
           ti = (i + TRACKS.length) % TRACKS.length;
           audio.src = `${base}${TRACKS[ti].src}`;
           titleEl.textContent = TRACKS[ti].title;
           artistEl.textContent = TRACKS[ti].artist;
-          listEl.querySelectorAll('li').forEach((li, j) => li.classList.toggle('is-current', j === ti));
           if (play) audio.play();
         };
-        TRACKS.forEach((t, i) => {
-          const li = document.createElement('li');
-          const btn = document.createElement('button');
-          btn.type = 'button'; btn.textContent = `${t.title} — ${t.artist}`;
-          btn.addEventListener('click', () => load(i, true));
-          li.appendChild(btn); listEl.appendChild(li);
-        });
-        toggleEl.addEventListener('click', () => { audio.paused ? audio.play() : audio.pause(); });
+        const togglePlay = () => { audio.paused ? audio.play() : audio.pause(); };
+        toggleEl.addEventListener('click', togglePlay);
+        document.getElementById('player-disc-btn')!.addEventListener('click', togglePlay);
         document.getElementById('player-next')!.addEventListener('click', () => load(ti + 1, true));
         document.getElementById('player-prev')!.addEventListener('click', () => load(ti - 1, true));
-        audio.addEventListener('play', () => { toggleEl.textContent = '⏸'; });
-        audio.addEventListener('pause', () => { toggleEl.textContent = '▶'; });
+        audio.addEventListener('play', () => { toggleIcon.classList.add('is-pause'); discEl.classList.add('mp-disc--spin'); });
+        audio.addEventListener('pause', () => { toggleIcon.classList.remove('is-pause'); discEl.classList.remove('mp-disc--spin'); });
         audio.addEventListener('ended', () => load(ti + 1, true));
         audio.addEventListener('timeupdate', () => {
           if (audio.duration) seekEl.value = String((audio.currentTime / audio.duration) * 100);
@@ -923,7 +963,10 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         });
         const volEl = document.getElementById('player-volume') as HTMLInputElement;
         audio.volume = 0.6;
-        volEl.addEventListener('input', () => { audio.volume = Number(volEl.value) / 100; });
+        volEl.addEventListener('input', () => {
+          audio.volume = Number(volEl.value) / 100;
+          volumeIcon.classList.toggle('is-muted', audio.volume === 0);
+        });
         load(0);
       }
     </script>
