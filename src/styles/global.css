@@ -116,7 +116,8 @@ html[data-lang='it'] .t-en { display: none; }
 .name {
   font-family: var(--serif);
   font-weight: 470;
-  font-size: 14.4cqw;
+  font-size: 15.9cqw;
+  font-style: italic;
   white-space: nowrap;
   line-height: 1;
   letter-spacing: -0.025em;
@@ -148,7 +149,7 @@ html[data-lang='it'] .t-en { display: none; }
 .role .amp { color: var(--accent-2); font-family: var(--serif); font-style: italic; text-transform: none; }
 .about-row {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: clamp(14px, 2vw, 28px);
   margin-top: clamp(22px, 4vh, 40px);
 }
@@ -158,11 +159,16 @@ html[data-lang='it'] .t-en { display: none; }
   line-height: 1.6;
   color: #2c2820;
 }
+.about-drawing-wrap {
+  flex: none;
+  display: flex;
+  align-items: center;
+  border-left: 1px solid var(--ink);
+  padding-left: clamp(14px, 2vw, 28px);
+}
 .about-drawing {
   width: clamp(110px, 11vw, 168px);
-  flex: none;
   transform: rotate(-3deg);
-  margin-top: 4px;
 }
 .socials {
   margin-top: auto;
