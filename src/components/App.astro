@@ -411,6 +411,102 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         b.addEventListener('click', () => setLang(b.dataset.setLang!)),
       );
 
+
+      /* ── Transizione pixel-glitch ripple ───────────────────
+         Dal punto esatto del click/tap un'onda di blocchi
+         colorati (palette del sito) con grain casuale e flicker
+         glitch copre lo schermo; a copertura completa si scambia
+         la vista e i pixel svaniscono con onda dallo stesso
+         punto, rivelando la nuova pagina. Canvas 2D custom,
+         nessuna dipendenza. */
+      const rippleCanvas = document.createElement('canvas');
+      rippleCanvas.className = 'pixel-ripple';
+      rippleCanvas.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(rippleCanvas);
+      let rippling = false;
+      let rippleRaf = 0;
+      let rippleSwap: (() => void) | null = null;
+      const RIPPLE_COLORS = [
+        '#171410', '#171410', '#171410', '#f4efe3',
+        '#ff2e9a', '#ff2e9a', '#00a8bd', '#00798c',
+      ];
+      function cancelRipple() {
+        cancelAnimationFrame(rippleRaf);
+        if (rippleSwap) { const s = rippleSwap; rippleSwap = null; s(); }
+        rippling = false;
+        document.body.classList.remove('is-rippling');
+        const ctx = rippleCanvas.getContext('2d');
+        ctx?.clearRect(0, 0, rippleCanvas.width, rippleCanvas.height);
+        rippleCanvas.style.display = 'none';
+      }
+      function pixelTransition(x: number, y: number, swap: () => void) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || rippling) { swap(); return; }
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        rippleCanvas.width = Math.round(vw * dpr);
+        rippleCanvas.height = Math.round(vh * dpr);
+        rippleCanvas.style.display = 'block';
+        const ctx = rippleCanvas.getContext('2d')!;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const size = Math.max(20, Math.min(32, Math.round(Math.min(vw, vh) / 22)));
+        const cols = Math.ceil(vw / size), rows = Math.ceil(vh / size);
+        const maxDist = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) || 1;
+        type Block = { bx: number; by: number; appear: number; vanish: number; color: string; seed: number };
+        const blocks: Block[] = [];
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const bx = c * size, by = r * size;
+            const d = Math.hypot(bx + size / 2 - x, by + size / 2 - y) / maxDist;
+            blocks.push({
+              bx, by,
+              appear: (d * 0.72 + Math.random() * 0.28) * 460,
+              vanish: 610 + (d * 0.68 + Math.random() * 0.32) * 470,
+              color: RIPPLE_COLORS[(Math.random() * RIPPLE_COLORS.length) | 0],
+              seed: Math.random(),
+            });
+          }
+        }
+        rippling = true;
+        rippleSwap = swap;
+        document.body.classList.add('is-rippling');
+        const t0 = performance.now();
+        const SWAP_AT = 560, END_AT = 1160;
+        const frame = (now: number) => {
+          const t = now - t0;
+          if (t >= SWAP_AT && rippleSwap) { const s = rippleSwap; rippleSwap = null; s(); }
+          ctx.clearRect(0, 0, vw, vh);
+          for (const b of blocks) {
+            if (t < b.appear || t >= b.vanish) continue;
+            const popIn = Math.min(1, (t - b.appear) / 80);
+            const popOut = Math.min(1, (b.vanish - t) / 80);
+            const s = size * Math.min(popIn, popOut);
+            const off = (size - s) / 2;
+            const flicker = t - b.appear < 110 || b.vanish - t < 110;
+            const jx = flicker && b.seed > 0.55 ? (Math.random() - 0.5) * 7 : 0;
+            const jy = flicker && b.seed > 0.7 ? (Math.random() - 0.5) * 5 : 0;
+            if (flicker && b.seed > 0.82) {
+              ctx.globalAlpha = 0.55;
+              ctx.fillStyle = '#ff2e9a';
+              ctx.fillRect(b.bx + off - 3 + jx, b.by + off + jy, s, s);
+              ctx.fillStyle = '#00e5ff';
+              ctx.fillRect(b.bx + off + 3 + jx, b.by + off + jy, s, s);
+              ctx.globalAlpha = 1;
+            }
+            ctx.fillStyle = b.color;
+            ctx.fillRect(b.bx + off + jx, b.by + off + jy, Math.ceil(s), Math.ceil(s));
+          }
+          if (t < END_AT) {
+            rippleRaf = requestAnimationFrame(frame);
+          } else {
+            cancelRipple();
+          }
+        };
+        rippleRaf = requestAnimationFrame(frame);
+        // Sicurezza: mai overlay residui
+        setTimeout(() => { if (rippling && performance.now() - t0 > END_AT + 400) cancelRipple(); }, END_AT + 500);
+      }
+
       /* ── Vista progetto / griglia ───────────── */
       function show(slug: string) {
         const isProject = !!slug;
@@ -432,31 +528,56 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         app.classList.add('is-switching');
         if (!isProject) { evaluateStatic(); requestAnimationFrame(measureLoop); }
       }
-      function openProject(slug: string, push = true) {
-        show(slug);
-        if (push) history.pushState({ slug }, '', `${base}projects/${slug}/`);
+      function openProject(slug: string, push = true, point?: { x: number; y: number }) {
+        const swap = () => {
+          show(slug);
+          if (push) history.pushState({ slug }, '', `${base}projects/${slug}/`);
+        };
+        if (point) pixelTransition(point.x, point.y, swap); else swap();
       }
-      function closeProject(push = true) {
-        show('');
-        if (push) history.pushState({ slug: '' }, '', base);
+      function closeProject(push = true, point?: { x: number; y: number }) {
+        const swap = () => {
+          show('');
+          if (push) history.pushState({ slug: '' }, '', base);
+        };
+        if (point) pixelTransition(point.x, point.y, swap); else swap();
       }
       document.addEventListener('click', (e) => {
         const tile = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-tile]');
         if (tile) {
           e.preventDefault();
-          openProject(tile.dataset.tile!);
+          if (rippling) return;
+          let point = { x: e.clientX, y: e.clientY };
+          if (!e.detail) { // tastiera: centro della tile
+            const r = tile.getBoundingClientRect();
+            point = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+          }
+          openProject(tile.dataset.tile!, true, point);
         }
       });
       document.querySelectorAll('[data-close]').forEach((b) =>
-        b.addEventListener('click', () => closeProject()),
+        b.addEventListener('click', (e) => {
+          if (rippling) return;
+          const ev = e as MouseEvent;
+          let point = { x: ev.clientX, y: ev.clientY };
+          if (!ev.detail) {
+            const r = (b as HTMLElement).getBoundingClientRect();
+            point = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+          }
+          closeProject(true, point);
+        }),
       );
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && app.dataset.view === 'project') closeProject();
+        if (e.key === 'Escape' && app.dataset.view === 'project' && !rippling) {
+          closeProject(true, { x: window.innerWidth / 2, y: window.innerHeight / 2 });
+        }
       });
       window.addEventListener('popstate', () => {
+        cancelRipple(); // il back non deve mai restare coperto
         const m = location.pathname.match(/\/projects\/([^/]+)\/?$/);
         show(m ? m[1] : '');
       });
+      window.addEventListener('resize', () => { if (rippling) cancelRipple(); });
 
       /* ── Filtro categorie ───────────────────── */
       function visibleCount() {
@@ -617,7 +738,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         if (mode === 'auto') {
           if (isStatic() || reducedMotion.matches) {
             enterManual(false);
-          } else if (canAuto() && !hovering && !keyboardFocus) {
+          } else if (canAuto() && !hovering && !keyboardFocus && !document.body.classList.contains('is-rippling')) {
             pos = canonical(pos + SPEED * dt);
             applyTransform();
           }
