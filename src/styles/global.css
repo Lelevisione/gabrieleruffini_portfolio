@@ -973,3 +973,89 @@ button.win-sq-btn { cursor: pointer; }
   pointer-events: none;
   display: none;
 }
+
+/* ── Resume televideo ─────────────────────── */
+/* Pillola Resume: barra glass propria, separata da Music/Library */
+.head-pills-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.head-pills--resume { padding: 6px; }
+.tt-root { width: min(780px, 94vw); }
+.tt-root[hidden] { display: none; }
+.tt-screen {
+  background: #000;
+  color: #fff;
+  font-family: 'Courier New', Courier, monospace;
+  border: 3px solid #222;
+  box-shadow: 0 24px 70px rgba(0,0,0,.65), inset 0 0 90px rgba(0,0,0,.9);
+  display: flex; flex-direction: column;
+  max-height: 92dvh;
+  position: relative;
+}
+.tt-screen::after { /* scanlines CRT */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px);
+}
+.tt-scroll { overflow-y: auto; padding: 18px 26px 10px; scrollbar-width: thin; scrollbar-color: #0ff #000; }
+.tt-scroll::-webkit-scrollbar { width: 8px; }
+.tt-scroll::-webkit-scrollbar-thumb { background: #0aa; }
+.tt-scroll::-webkit-scrollbar-track { background: #111; }
+.tt-head { display: flex; align-items: baseline; gap: 14px; font-weight: 700; font-size: .95rem; }
+.tt-pageno { color: #ff0; }
+.tt-service { color: #fff; letter-spacing: .35em; }
+.tt-clock { color: #0ff; margin-left: auto; font-size: .85rem; white-space: nowrap; }
+.tt-close {
+  background: #f00; color: #fff; border: 0; cursor: pointer;
+  width: 26px; height: 26px; font: 700 1rem 'Courier New', monospace;
+  display: grid; place-items: center; flex: none; align-self: center;
+}
+.tt-close:hover { background: #fff; color: #f00; }
+.tt-mosaic {
+  height: 14px; margin: 12px 0 18px;
+  background:
+    repeating-linear-gradient(90deg, #f00 0 14px, #ff0 14px 28px, #0f0 28px 42px, #0ff 42px 56px, #00f 56px 70px, #f0f 70px 84px);
+}
+.tt-mosaic--foot { margin: 22px 0 10px; }
+.tt-name {
+  margin: 0; color: #ff0; font-size: clamp(1.7rem, 5.4vw, 2.7rem);
+  letter-spacing: .06em; line-height: 1.15; transform: scaleY(1.35);
+  transform-origin: left top; text-shadow: 3px 0 #f00, -3px 0 #00f;
+}
+.tt-role { margin: 26px 0 0; color: #0ff; font-weight: 700; letter-spacing: .12em; }
+.tt-meta { margin: 12px 0 0; line-height: 1.7; }
+.tt-meta a { text-decoration: none; }
+.tt-meta a:hover { background: #ff0; color: #000; }
+.tt-cyan { color: #0ff; } .tt-yellow { color: #ff0; } .tt-magenta { color: #f0f; }
+.tt-dim { color: #999; }
+.tt-profile { margin: 14px 0 0; line-height: 1.65; }
+.tt-sec {
+  margin: 26px 0 12px; padding: 3px 10px; display: inline-block;
+  font-size: 1.05rem; letter-spacing: .18em; color: #000;
+}
+.tt-sec-yellow { background: #ff0; } .tt-sec-cyan { background: #0ff; }
+.tt-sec-green { background: #0f0; } .tt-sec-magenta { background: #f0f; color: #fff; }
+.tt-entry { margin: 0 0 14px; }
+.tt-entry-head { margin: 0; line-height: 1.5; }
+.tt-period { color: #ff0; font-weight: 700; margin-right: 12px; white-space: nowrap; }
+.tt-title { color: #fff; font-weight: 700; }
+.tt-place { margin: 2px 0 0; color: #0ff; }
+.tt-note { margin: 2px 0 0; color: #ddd; line-height: 1.55; }
+.tt-skills { margin: 0; line-height: 2.1; }
+.tt-skill { background: #00f; color: #fff; padding: 2px 8px; margin-right: 6px; white-space: nowrap; }
+.tt-line { margin: 0 0 6px; }
+.tt-bullet { margin: 0 0 8px; line-height: 1.55; color: #eee; }
+.tt-end { text-align: center; color: #ff0; margin: 0 0 8px; letter-spacing: .15em; }
+.tt-fastext { display: grid; grid-template-columns: repeat(4, 1fr); flex: none; }
+.tt-fx {
+  text-align: center; padding: 10px 4px; font-weight: 700; letter-spacing: .12em;
+  text-decoration: none; font-size: .9rem;
+}
+.tt-fx-red { background: #f00; color: #fff; }
+.tt-fx-green { background: #0a0; color: #fff; }
+.tt-fx-yellow { background: #ff0; color: #000; }
+.tt-fx-cyan { background: #0cc; color: #000; }
+.tt-fx:hover { filter: brightness(1.35); }
+@media (max-width: 640px) {
+  .tt-scroll { padding: 14px 16px 8px; font-size: .92rem; }
+  .tt-clock { display: none; }
+  .tt-fx { font-size: .78rem; letter-spacing: .04em; }
+  .head-pills-wrap { gap: 10px; }
+}

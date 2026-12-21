@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import CoverArt from './CoverArt.astro';
 import CaseStudy from './CaseStudy.astro';
+import ResumeTeletext from './ResumeTeletext.astro';
 import { EBOOKS } from '../data/ebooks';
 import { TRACKS } from '../data/tracks';
 import '../styles/global.css';
@@ -78,6 +79,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           <!-- Vista home -->
           <section class="home-view" id="home-view" hidden={!!active}>
             <header class="left-top">
+              <div class="head-pills-wrap">
               <div class="head-pills">
                 <button type="button" class="pill head-pill" data-open-panel="music" aria-pressed="false" aria-haspopup="dialog">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg>
@@ -87,6 +89,13 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM6 4h5v8l-2.5-1.5L6 12V4Z"/></svg>
                   <span class="t-en">Library</span><span class="t-it">Libreria</span>
                 </button>
+              </div>
+              <div class="head-pills head-pills--resume">
+                <button type="button" class="pill head-pill" data-open-panel="resume" aria-pressed="false" aria-haspopup="dialog">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm2 16H8v-2h8v2Zm0-4H8v-2h8v2Zm-3-5V3.5L18.5 9H13Z"/></svg>
+                  <span class="t-en">Resume</span><span class="t-it">Curriculum</span>
+                </button>
+              </div>
               </div>
               <div class="lang-toggle" role="group" aria-label="Language / Lingua">
                 <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
@@ -303,6 +312,8 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         </button>
         <span class="ebook-pos" id="reader-pos" aria-live="polite"></span>
       </section>
+
+      <ResumeTeletext />
     </div>
     <script>
       import { EBOOKS } from '../data/ebooks';
@@ -891,6 +902,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         music: document.getElementById('panel-music')!,
         reader: document.getElementById('panel-reader')!,
         book: document.getElementById('panel-book')!,
+        resume: document.getElementById('panel-resume')!,
       };
       /* Stato widget: il player è una finestra flottante non modale
          (trascinabile, home interattiva sotto); libreria e libro
@@ -903,7 +915,9 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         document.querySelectorAll<HTMLElement>('[data-open-panel]').forEach((b) => {
           const on = b.dataset.openPanel === 'music'
             ? musicOpen
-            : modalOpen === 'reader' || modalOpen === 'book';
+            : b.dataset.openPanel === 'resume'
+              ? modalOpen === 'resume'
+              : modalOpen === 'reader' || modalOpen === 'book';
           b.classList.toggle('is-active', on);
           b.setAttribute('aria-pressed', String(on));
         });
@@ -918,6 +932,8 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         modalOpen = name;
         panels.reader.hidden = name !== 'reader';
         panels.book.hidden = name !== 'book';
+        panels.resume.hidden = name !== 'resume';
+        if (name === 'resume') startTtClock();
         backdrop.hidden = false;
         syncHeadPills();
         panels[name].querySelector<HTMLElement>('[data-close-panel]')?.focus();
@@ -927,6 +943,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         backdrop.hidden = true;
         panels.reader.hidden = true;
         panels.book.hidden = true;
+        panels.resume.hidden = true;
         syncHeadPills();
       }
       document.querySelectorAll('[data-open-panel]').forEach((b) =>
@@ -950,6 +967,21 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           if (e.key === 'ArrowLeft') readerGo(-1);
         }
       });
+
+      /* Orologio pagina televideo (data/ora live in testata) */
+      let ttClockTimer = 0;
+      function startTtClock() {
+        const el = document.getElementById('tt-clock');
+        if (!el) return;
+        const tick = () => {
+          const d = new Date();
+          const p = (n: number) => String(n).padStart(2, '0');
+          el.textContent = `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+        };
+        tick();
+        clearInterval(ttClockTimer);
+        ttClockTimer = window.setInterval(tick, 1000);
+      }
 
       /* Music player trascinabile (mouse + touch), confinato nel viewport.
          I controlli (bottoni, slider) non avviano mai il drag. */

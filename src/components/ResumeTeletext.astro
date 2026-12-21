@@ -1,0 +1,93 @@
+---
+/* Curriculum come vecchia pagina di televideo: nero, blocchi
+   colorati, monospace, fastext in basso. Dati in src/data/resume.ts. */
+import { RESUME } from '../data/resume';
+const R = RESUME;
+const fastext = [
+  { label: 'EMAIL', href: `mailto:${R.email}`, cls: 'tt-fx-red' },
+  { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/gabrieleruffini', cls: 'tt-fx-green' },
+  { label: 'BEHANCE', href: 'https://www.behance.net/gabrieleruffini', cls: 'tt-fx-yellow' },
+  { label: 'GITHUB', href: 'https://github.com/lelevisione', cls: 'tt-fx-cyan' },
+];
+---
+
+<section class="tt-root" id="panel-resume" role="dialog" aria-modal="true" aria-label="Resume / Curriculum" hidden>
+  <div class="tt-screen">
+    <div class="tt-scroll" id="tt-scroll">
+      <!-- Testata televideo: numero pagina, servizio, data/ora live -->
+      <div class="tt-head">
+        <span class="tt-pageno">P.100</span>
+        <span class="tt-service">LELEVIDEO</span>
+        <span class="tt-clock" id="tt-clock">--/--/---- --:--:--</span>
+        <button type="button" class="tt-close" data-close-panel aria-label="Close / Chiudi">×</button>
+      </div>
+      <div class="tt-mosaic" aria-hidden="true"></div>
+
+      <h2 class="tt-name">{R.name}</h2>
+      <p class="tt-role"><span class="t-en">{R.role.en}</span><span class="t-it">{R.role.it}</span></p>
+      <p class="tt-meta">
+        <span class="tt-cyan"><span class="t-en">{R.location.en}</span><span class="t-it">{R.location.it}</span></span>
+        <br />
+        <a class="tt-yellow" href={`mailto:${R.email}`}>{R.email}</a>
+        <span class="tt-dim"> · lelevisione</span>
+      </p>
+      <p class="tt-profile"><span class="t-en">{R.profile.en}</span><span class="t-it">{R.profile.it}</span></p>
+
+      <h3 class="tt-sec tt-sec-yellow"><span class="t-en">EXPERIENCE</span><span class="t-it">ESPERIENZA</span></h3>
+      {R.experience.map((e) => (
+        <div class="tt-entry">
+          <p class="tt-entry-head">
+            <span class="tt-period"><span class="t-en">{e.period.en}</span><span class="t-it">{e.period.it}</span></span>
+            <span class="tt-title"><span class="t-en">{e.title.en}</span><span class="t-it">{e.title.it}</span></span>
+          </p>
+          <p class="tt-place"><span class="t-en">{e.place.en}</span><span class="t-it">{e.place.it}</span></p>
+          {e.note && <p class="tt-note"><span class="t-en">{e.note.en}</span><span class="t-it">{e.note.it}</span></p>}
+        </div>
+      ))}
+
+      <h3 class="tt-sec tt-sec-cyan"><span class="t-en">EDUCATION</span><span class="t-it">FORMAZIONE</span></h3>
+      {R.education.map((e) => (
+        <div class="tt-entry">
+          <p class="tt-entry-head">
+            <span class="tt-period"><span class="t-en">{e.period.en}</span><span class="t-it">{e.period.it}</span></span>
+            <span class="tt-title"><span class="t-en">{e.title.en}</span><span class="t-it">{e.title.it}</span></span>
+          </p>
+          <p class="tt-place"><span class="t-en">{e.place.en}</span><span class="t-it">{e.place.it}</span></p>
+          {e.note && <p class="tt-note"><span class="t-en">{e.note.en}</span><span class="t-it">{e.note.it}</span></p>}
+        </div>
+      ))}
+
+      <h3 class="tt-sec tt-sec-green">SKILLS</h3>
+      <p class="tt-skills">{R.skills.map((s) => <span class="tt-skill">{s}</span>)}</p>
+
+      <h3 class="tt-sec tt-sec-magenta"><span class="t-en">LANGUAGES</span><span class="t-it">LINGUE</span></h3>
+      {R.languages.map((l) => (
+        <p class="tt-line">
+          <span class="tt-title"><span class="t-en">{l.name.en}</span><span class="t-it">{l.name.it}</span></span>
+          <span class="tt-dim"> ........ </span>
+          <span class="tt-yellow"><span class="t-en">{l.level.en}</span><span class="t-it">{l.level.it}</span></span>
+        </p>
+      ))}
+
+      <h3 class="tt-sec tt-sec-yellow"><span class="t-en">HIGHLIGHTS</span><span class="t-it">IN EVIDENZA</span></h3>
+      {R.highlights.map((h) => (
+        <p class="tt-bullet"><span class="tt-cyan">■</span> <span class="t-en">{h.en}</span><span class="t-it">{h.it}</span></p>
+      ))}
+
+      <h3 class="tt-sec tt-sec-cyan"><span class="t-en">CERTIFICATIONS</span><span class="t-it">CERTIFICAZIONI</span></h3>
+      {R.certifications.map((c) => (
+        <p class="tt-bullet"><span class="tt-magenta">■</span> <span class="t-en">{c.en}</span><span class="t-it">{c.it}</span></p>
+      ))}
+
+      <div class="tt-mosaic tt-mosaic--foot" aria-hidden="true"></div>
+      <p class="tt-end">*** <span class="t-en">END OF PAGE 100</span><span class="t-it">FINE PAGINA 100</span> ***</p>
+    </div>
+
+    <!-- Fastext: i quattro tasti colorati -->
+    <nav class="tt-fastext" aria-label="Links">
+      {fastext.map((f) => (
+        <a class={`tt-fx ${f.cls}`} href={f.href} target={f.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{f.label}</a>
+      ))}
+    </nav>
+  </div>
+</section>
