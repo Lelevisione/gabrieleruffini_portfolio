@@ -1,0 +1,269 @@
+/* La Casina B&B: l'unico modulo lungo della presentazione Behance
+   ricreato dentro la cornice scura delle case study, stesso metodo di
+   Croccantissimo. Ogni .lc-page replica l'impaginazione interna della
+   sezione del modulo (proporzioni, colonne, accoppiamenti); tipografia
+   e grandezze sono quelle delle case study. Su mobile tutto si impila
+   in ordine di lettura. Accenti dalla palette del progetto:
+   --cs-a arancione bruciato #E07A5F, --cs-b verde toscano #81B29A. */
+
+.lc {
+  position: relative;
+  z-index: 2;
+}
+
+.lc-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3rem clamp(1.2rem, 5vw, 3rem) 3.4rem;
+  border-top: 1px solid color-mix(in srgb, var(--cs-a) 22%, transparent);
+}
+
+.lc-heading-big { max-width: 92%; }
+.lc-heading-wide { max-width: 760px; }
+
+.lc-para {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, #f2ecff 85%, transparent);
+}
+
+.lc-subhead {
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.lc-fig { margin: 0; min-width: 0; }
+.lc-fig img { width: 100%; height: auto; display: block; border-radius: 14px; }
+
+/* Testata di sezione con filetto, come "02 THE MARK ───" nel modulo */
+.lc-rule-head {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin-bottom: 2.2rem;
+}
+.lc-rule-head .cs-section-kicker { margin: 0; white-space: nowrap; }
+.lc-rule {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, #f2ecff 28%, transparent);
+}
+
+/* Header del modulo: solo la riga meta sotto la cover hero */
+.lc-p1 { border-top: none; padding-top: 0.4rem; margin-top: -1.6rem; }
+.lc-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr 0.7fr;
+  gap: clamp(1rem, 3vw, 2.4rem);
+  margin: 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid color-mix(in srgb, #f2ecff 35%, transparent);
+}
+.lc-meta-grid dt {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 55%, transparent);
+  margin-bottom: 0.55rem;
+}
+.lc-meta-grid dd {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #fff;
+}
+
+/* 01 Brand Essence: card logo a sinistra, testo e card a destra */
+.lc-essence {
+  display: grid;
+  grid-template-columns: 0.78fr 1.3fr;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: start;
+}
+.lc-essence-card { max-width: 485px; width: 100%; }
+.lc-essence-card img {
+  border: 1px solid color-mix(in srgb, var(--cs-a) 35%, transparent);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65);
+}
+.lc-essence-text .lc-para { max-width: 560px; }
+.lc-essence-text .cs-section-heading { margin-bottom: 1.4rem; }
+.lc-essence-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+.lc-essence-box {
+  background: color-mix(in srgb, #f2ecff 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cs-b) 30%, transparent);
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem 1.2rem;
+}
+.lc-essence-box .lc-subhead { margin-bottom: 0.35rem; }
+.lc-essence-box .lc-para { max-width: none; }
+
+/* 02 The Mark: trittico versioni e tre colonne di testo */
+.lc-mark-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.8rem, 2.5vw, 1.4rem);
+  margin-top: 2.6rem;
+}
+.lc-mark-grid img {
+  border: 1px solid color-mix(in srgb, #f2ecff 18%, transparent);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65);
+}
+.lc-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.2rem, 4vw, 3rem);
+  margin-top: 2.4rem;
+}
+
+/* 03 Colour Palette: campione sopra, fascia nome/hex sotto */
+.lc-palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(0.7rem, 2vw, 1.2rem);
+}
+.lc-swatch {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, #f2ecff 16%, transparent);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+}
+.lc-swatch-chip { display: block; height: clamp(120px, 18vw, 190px); }
+.lc-swatch-name {
+  margin: 0;
+  padding: 0.85rem 0.95rem 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #fff;
+  background: color-mix(in srgb, #f2ecff 10%, transparent);
+}
+.lc-swatch-hex {
+  margin: 0;
+  padding: 0.3rem 0.95rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, #f2ecff 70%, transparent);
+  background: color-mix(in srgb, #f2ecff 10%, transparent);
+}
+
+/* 04 Touchpoints: titolo a sinistra, nota a destra */
+.lc-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(1.6rem, 5vw, 4rem);
+}
+.lc-head-note { max-width: 400px; padding-top: 0.4rem; }
+
+/* Poster alto a sinistra, pila di tre schermate sito a destra */
+.lc-touch-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.2rem, 3.5vw, 2.2rem);
+  margin-top: 2.8rem;
+  align-items: start;
+}
+.lc-touch-col > img,
+.lc-website-stack img {
+  border: 1px solid color-mix(in srgb, var(--cs-a) 28%, transparent);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65);
+}
+.lc-website-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.lc-caption { margin-top: 1.3rem; }
+
+/* Mosaico merch: due righe con larghezze proporzionali al modulo */
+.lc-merch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 3.2rem;
+}
+.lc-merch-row {
+  display: flex;
+  gap: 0.7rem;
+}
+.lc-merch-row .lc-fig img {
+  height: 100%;
+  object-fit: cover;
+  border: 1px solid color-mix(in srgb, var(--cs-a) 28%, transparent);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65);
+}
+
+/* Chiusura: thanks, firma grande e tre meta, barra palette in fondo */
+.lc-closing { text-align: center; padding-bottom: 0; }
+.lc-thanks {
+  margin: 0 0 1.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: color-mix(in srgb, #f2ecff 70%, transparent);
+}
+.lc-closing-name {
+  margin: 0;
+  font-family: 'Press Start 2P', 'Tahoma', monospace;
+  font-size: clamp(1.5rem, 6vw, 3.4rem);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow:
+    3px 0 0 color-mix(in srgb, var(--cs-a) 85%, transparent),
+    -3px 0 0 color-mix(in srgb, var(--cs-b) 85%, transparent);
+  overflow-wrap: break-word;
+}
+.lc-closing-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  max-width: 860px;
+  margin: 3rem auto 3.4rem;
+}
+.lc-closing-meta dt {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 55%, transparent);
+  margin-bottom: 0.55rem;
+}
+.lc-closing-meta dd {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.lc-palette-bar {
+  display: block;
+  height: 6px;
+  margin: 0 calc(-1 * clamp(1.2rem, 5vw, 3rem));
+  background: linear-gradient(90deg, #F5E6D3, #F2CC8F, #E07A5F, #81B29A, #3D5A80);
+}
+
+@media (max-width: 860px) {
+  .lc-meta-grid { grid-template-columns: 1fr 1fr; }
+  .lc-essence { grid-template-columns: 1fr; }
+  .lc-essence-card { max-width: 420px; }
+  .lc-mark-grid { grid-template-columns: 1fr; max-width: 420px; }
+  .lc-cols-3 { grid-template-columns: 1fr; }
+  .lc-palette { grid-template-columns: repeat(2, 1fr); }
+  .lc-swatch:last-child { grid-column: span 2; }
+  .lc-head-row { flex-direction: column; }
+  .lc-head-note { padding-top: 0; }
+  .lc-touch-grid { grid-template-columns: 1fr; }
+  .lc-merch-row { flex-direction: column; }
+  .lc-merch-row .lc-fig { flex: none !important; }
+  .lc-merch-row .lc-fig img { height: auto; }
+  .lc-closing-meta { grid-template-columns: 1fr; }
+}

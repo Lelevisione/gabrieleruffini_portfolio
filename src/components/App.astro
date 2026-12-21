@@ -10,6 +10,10 @@ import '../styles/case-study.css';
 import '../styles/realta-giustificata.css';
 import '../styles/croccantissimo.css';
 import '../styles/wp-meetup.css';
+import '../styles/psicologa.css';
+import '../styles/la-casina.css';
+import '../styles/corti-brillanti.css';
+import '../styles/monsters-archive.css';
 import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/fraunces/full-italic.css';
 import '@fontsource-variable/inter';
@@ -609,11 +613,30 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
           '.bento-set:not(.is-clone) [data-tile]:not(.tile-hidden)',
         ).length;
       }
+      /* Capacità della viewport bento: colonne × righe interamente
+         visibili all'inizio (altezza contenitore, padding superiore
+         del track e gap inclusi). L'auto-scroll parte solo se i
+         progetti della vista/filtro corrente superano questa
+         capacità; altrimenti griglia statica senza cloni. */
+      function bentoCapacity() {
+        const set = bento.querySelector<HTMLElement>('.bento-set:not(.is-clone)');
+        const tile = set?.querySelector<HTMLElement>('[data-tile]:not(.tile-hidden)');
+        if (!set || !tile || bento.clientHeight === 0 || tile.offsetHeight === 0) return 0;
+        const cols = getComputedStyle(set).gridTemplateColumns.split(' ').filter(Boolean).length;
+        const gap = parseFloat(getComputedStyle(set).rowGap) || 0;
+        const padTop = parseFloat(getComputedStyle(track).paddingTop) || 0;
+        const avail = bento.clientHeight - padTop;
+        const rows = Math.max(1, Math.floor((avail + gap) / (tile.offsetHeight + gap)));
+        return cols * rows;
+      }
       function evaluateStatic() {
         if (app.dataset.view === 'project') return;
-        const useStatic = visibleCount() <= 4;
+        const capacity = bentoCapacity();
+        if (capacity === 0) return;
+        const wasStatic = bento.classList.contains('is-static');
+        const useStatic = visibleCount() <= capacity;
         bento.classList.toggle('is-static', useStatic);
-        if (useStatic) resetScroll();
+        if (useStatic !== wasStatic) resetScroll();
       }
       function applyFilter(cat: string) {
         currentFilter = cat;

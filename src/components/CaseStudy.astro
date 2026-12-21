@@ -12,6 +12,10 @@ interface Props {
 import RealtaGiustificataBody from './RealtaGiustificataBody.astro';
 import CroccantissimoBody from './CroccantissimoBody.astro';
 import WpMeetupBody from './WpMeetupBody.astro';
+import PsicologaBody from './PsicologaBody.astro';
+import LaCasinaBody from './LaCasinaBody.astro';
+import CortiBrillantiBody from './CortiBrillantiBody.astro';
+import MonstersArchiveBody from './MonstersArchiveBody.astro';
 const { p, base, active } = Astro.props;
 const cs = p.data.caseStudy;
 const accent = cs?.accent ?? { primary: '#c3bce9', secondary: '#f2c0dc' };
@@ -103,8 +107,12 @@ const bi = (v: any) =>
           {p.id === 'realta-giustificata' && <RealtaGiustificataBody base={base} />}
           {p.id === 'croccantissimo-podcast' && <CroccantissimoBody base={base} />}
           {p.id === 'wp-meetup-graphics-kit' && <WpMeetupBody base={base} />}
+          {p.id === 'psicologa-branding' && <PsicologaBody base={base} />}
+          {p.id === 'la-casina-bb' && <LaCasinaBody base={base} />}
+          {p.id === 'corti-brillanti' && <CortiBrillantiBody base={base} />}
+          {p.id === 'the-monsters-archive' && <MonstersArchiveBody base={base} />}
 
-          {p.id !== 'realta-giustificata' && p.id !== 'croccantissimo-podcast' && p.id !== 'wp-meetup-graphics-kit' && cs.sections.map((section: any) => (
+          {!['realta-giustificata','croccantissimo-podcast','wp-meetup-graphics-kit','psicologa-branding','la-casina-bb','corti-brillanti','the-monsters-archive'].includes(p.id) && cs.sections.map((section: any) => (
             <section class="cs-section">
               {section.kicker && <p class="cs-section-kicker">{bi(section.kicker).map((x) => <span class={x.c}>{x.t}</span>)}</p>}
               <h2 class="cs-section-heading">{bi(section.heading).map((x) => <span class={x.c}>{x.t}</span>)}</h2>

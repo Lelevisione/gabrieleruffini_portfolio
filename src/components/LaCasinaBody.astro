@@ -1,0 +1,224 @@
+---
+// Corpo della case study La Casina B&B: l'unico modulo lungo della
+// presentazione Behance "Branding - La Casina B&B" (ottobre 2026,
+// 1400×6500) ricreato dentro la cornice scura delle case study, con lo
+// stesso metodo di Croccantissimo e WP Meetup. Ogni sezione replica
+// l'impaginazione interna del modulo: header con meta e foto cestino,
+// 01 Brand Essence, 02 The Mark, 03 Colour Palette, 04 Touchpoints e
+// chiusura Lelevisione, con proporzioni e accoppiamenti originali.
+// Titolo, intro e foto cestino sono già hero e cover: qui sotto la
+// cover resta solo la riga meta, niente doppioni.
+// Tipografia e grandezze sono quelle delle case study. Testi esatti
+// dalla presentazione in inglese (lingua originale), italiano
+// traduzione fedele e completa col toggle EN/IT del sito.
+// Immagini ritagliate pulite dal modulo Behance a massima risoluzione
+// (variante fs); le card logo hanno gli angoli arrotondati scontornati
+// (versioni .webp) così il gradiente della presentazione non entra
+// sul fondo scuro.
+import Bi from './Bi.astro';
+
+interface Props {
+  base: string;
+}
+const { base } = Astro.props;
+const img = (name: string) => `${base}images/la-casina-bb/${name}`;
+---
+
+<div class="lc">
+  {/* ── Header del modulo: titolo, intro e foto sono già hero e
+        cover, qui resta solo la riga meta, subito sotto. ── */}
+  <section class="lc-page lc-p1">
+    <dl class="lc-meta-grid">
+      <div>
+        <dt><Bi it="CLIENTE" en="CLIENT" /></dt>
+        <dd><Bi it="La Casina B&B, Toscana" en="La Casina B&B, Tuscany" /></dd>
+      </div>
+      <div>
+        <dt><Bi it="RUOLO" en="ROLE" /></dt>
+        <dd><Bi it="Design dell'identità visiva" en="Brand identity design" /></dd>
+      </div>
+      <div>
+        <dt><Bi it="DELIVERABLE" en="DELIVERABLES" /></dt>
+        <dd><Bi it="Sistema di logo, icone, poster, libretto, guida di viaggio, sito web, merch" en="Logo system, icons, poster, booklet, travel guide, website, merch" /></dd>
+      </div>
+      <div>
+        <dt><Bi it="STRUMENTI" en="TOOLS" /></dt>
+        <dd>Illustrator</dd>
+      </div>
+    </dl>
+  </section>
+
+  {/* ── 01 BRAND ESSENCE: card logo a sinistra, testo e tre card
+        a destra, come nel modulo. ── */}
+  <section class="lc-page">
+    <div class="lc-essence">
+      <figure class="lc-fig lc-essence-card">
+        <img src={img('logo-colour-card.webp')} alt="La Casina logo, colour version" loading="lazy" />
+      </figure>
+      <div class="lc-essence-text">
+        <p class="cs-section-kicker">01 · <Bi it="ESSENZA DEL BRAND" en="BRAND ESSENCE" /></p>
+        <h2 class="cs-section-heading lc-heading-big"><Bi it="Si parte dal paesaggio." en="It starts from the landscape." /></h2>
+        <p class="lc-para"><Bi it="Il primo passo è stata una moodboard di paesaggi, edifici, piante e artigianato locale toscani. Tutto il resto è nato da lì." en="The first step was a moodboard of Tuscan landscapes, buildings, plants and local crafts. Everything else came out of it." /></p>
+        <div class="lc-essence-cards">
+          <div class="lc-essence-box">
+            <h3 class="lc-subhead"><Bi it="Colori caldi" en="Warm colours" /></h3>
+            <p class="lc-para"><Bi it="Presi dalla luce toscana e dai colori degli edifici locali." en="Taken from Tuscan light and the colours of local buildings." /></p>
+          </div>
+          <div class="lc-essence-box">
+            <h3 class="lc-subhead"><Bi it="Disegnato a mano" en="Drawn by hand" /></h3>
+            <p class="lc-para"><Bi it="Linee organiche che sembrano fatte a mano, come un biglietto lasciato per l'ospite." en="Organic lines that look made by hand, like a note left for the guest." /></p>
+          </div>
+          <div class="lc-essence-box">
+            <h3 class="lc-subhead"><Bi it="La regione" en="The region" /></h3>
+            <p class="lc-para"><Bi it="Il contorno della Toscana sta dentro il pittogramma." en="The outline of Tuscany sits inside the pictogram." /></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ── 02 THE MARK: titolo, trittico versioni logo e tre colonne. ── */}
+  <section class="lc-page">
+    <header class="lc-rule-head">
+      <p class="cs-section-kicker">02 · <Bi it="IL MARCHIO" en="THE MARK" /></p>
+      <span class="lc-rule" aria-hidden="true"></span>
+    </header>
+    <h2 class="cs-section-heading lc-heading-wide"><Bi it="Una casa, un ramo d'olivo e la forma della Toscana." en="A house, an olive branch and the shape of Tuscany." /></h2>
+    <div class="lc-mark-grid">
+      <figure class="lc-fig"><img src={img('logo-black.webp')} alt="La Casina logo, black version" loading="lazy" /></figure>
+      <figure class="lc-fig"><img src={img('logo-white.webp')} alt="La Casina logo, white version on black" loading="lazy" /></figure>
+      <figure class="lc-fig"><img src={img('logo-colour.webp')} alt="La Casina logo, full colour version" loading="lazy" /></figure>
+    </div>
+    <div class="lc-cols-3">
+      <div>
+        <h3 class="lc-subhead"><Bi it="Pittogramma" en="Pictogram" /></h3>
+        <p class="lc-para"><Bi it="Una piccola casa avvolta in un ramo d'olivo, disegnata sopra il contorno della Toscana. Resta leggibile anche alla dimensione di un sottobicchiere." en="A small house wrapped in an olive branch, drawn over the outline of Tuscany. It stays readable even at coaster size." /></p>
+      </div>
+      <div>
+        <h3 class="lc-subhead"><Bi it="Versioni" en="Versions" /></h3>
+        <p class="lc-para"><Bi it="Nero, bianco e a colori. Il contorno esterno può cambiare colore, così il marchio funziona su qualsiasi sfondo." en="Black, white and full colour. The outer contour can switch colour, so the mark works on any background." /></p>
+      </div>
+      <div>
+        <h3 class="lc-subhead"><Bi it="Tipografia" en="Typography" /></h3>
+        <p class="lc-para"><Bi it="Helvetica mantiene i testi semplici e leggibili. Moonblossom, un carattere dipinto a mano con tratti irregolari, porta la personalità." en="Helvetica keeps the copy plain and legible. Moonblossom, a hand-painted face with uneven strokes, brings the personality." /></p>
+      </div>
+    </div>
+  </section>
+
+  {/* ── 03 COLOUR PALETTE: cinque campioni con fascia nome/hex,
+        renderizzati nativi come nel modulo. ── */}
+  <section class="lc-page">
+    <header class="lc-rule-head">
+      <p class="cs-section-kicker">03 · <Bi it="PALETTE COLORI" en="COLOUR PALETTE" /></p>
+      <span class="lc-rule" aria-hidden="true"></span>
+    </header>
+    <div class="lc-palette">
+      <div class="lc-swatch">
+        <span class="lc-swatch-chip" style="background:#F5E6D3"></span>
+        <p class="lc-swatch-name"><Bi it="Beige delicato" en="Delicate Beige" /></p>
+        <p class="lc-swatch-hex">#F5E6D3</p>
+      </div>
+      <div class="lc-swatch">
+        <span class="lc-swatch-chip" style="background:#F2CC8F"></span>
+        <p class="lc-swatch-name"><Bi it="Crema calda" en="Warm Cream" /></p>
+        <p class="lc-swatch-hex">#F2CC8F</p>
+      </div>
+      <div class="lc-swatch">
+        <span class="lc-swatch-chip" style="background:#E07A5F"></span>
+        <p class="lc-swatch-name"><Bi it="Arancione bruciato" en="Burnt Orange" /></p>
+        <p class="lc-swatch-hex">#E07A5F</p>
+      </div>
+      <div class="lc-swatch">
+        <span class="lc-swatch-chip" style="background:#81B29A"></span>
+        <p class="lc-swatch-name"><Bi it="Verde toscano" en="Tuscan Green" /></p>
+        <p class="lc-swatch-hex">#81B29A</p>
+      </div>
+      <div class="lc-swatch">
+        <span class="lc-swatch-chip" style="background:#3D5A80"></span>
+        <p class="lc-swatch-name"><Bi it="Blu brillante" en="Bright Blue" /></p>
+        <p class="lc-swatch-hex">#3D5A80</p>
+      </div>
+    </div>
+  </section>
+
+  {/* ── 04 TOUCHPOINTS: titolo e nota, poster a sinistra e pila
+        sito a destra, mosaico merch e tre colonne di chiusura. ── */}
+  <section class="lc-page">
+    <header class="lc-rule-head">
+      <p class="cs-section-kicker">04 · <Bi it="PUNTI DI CONTATTO" en="TOUCHPOINTS" /></p>
+      <span class="lc-rule" aria-hidden="true"></span>
+    </header>
+    <div class="lc-head-row">
+      <h2 class="cs-section-heading lc-heading-big"><Bi it="Prima, durante e dopo il soggiorno." en="Before, during and after the stay." /></h2>
+      <p class="lc-para lc-head-note"><Bi it="I materiali stampati e digitali condividono lo stesso marchio, gli stessi colori e le stesse icone, dal sito web alla guida lasciata in camera." en="Print and digital pieces share the same mark, colours and icons, from the website to the guide left in the room." /></p>
+    </div>
+
+    <div class="lc-touch-grid">
+      <figure class="lc-fig lc-touch-col">
+        <img src={img('welcome-poster.jpg')} alt="Welcome poster" loading="lazy" />
+        <figcaption class="lc-caption">
+          <h3 class="lc-subhead"><Bi it="Poster di benvenuto" en="Welcome poster" /></h3>
+          <p class="lc-para"><Bi it="Impaginato come uno scrapbook di viaggio, con foto, washi tape e blocchi di colore." en="Laid out like a travel scrapbook, with photos, washi tape and blocks of colour." /></p>
+        </figcaption>
+      </figure>
+      <figure class="lc-fig lc-touch-col">
+        <span class="lc-website-stack">
+          <img src={img('website-laptop.jpg')} alt="La Casina website on a laptop" loading="lazy" />
+          <img src={img('website-page.jpg')} alt="La Casina website, inner page" loading="lazy" />
+          <img src={img('website-bottega.jpg')} alt="La Bottega page on a monitor" loading="lazy" />
+        </span>
+        <figcaption class="lc-caption">
+          <h3 class="lc-subhead"><Bi it="Sito web" en="Website" /></h3>
+          <p class="lc-para"><Bi it="Una homepage e una pagina interna su una griglia libera con molto spazio bianco. Il menu principale resta visibile in alto." en="A homepage and one inner page on a loose grid with plenty of white space. The main menu stays visible at the top." /></p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="lc-merch">
+      <div class="lc-merch-row">
+        <figure class="lc-fig" style="flex:691 1 0"><img src={img('notebook.jpg')} alt="La Casina notebook" loading="lazy" /></figure>
+        <figure class="lc-fig" style="flex:517 1 0"><img src={img('coasters.jpg')} alt="La Casina coasters" loading="lazy" /></figure>
+      </div>
+      <div class="lc-merch-row">
+        <figure class="lc-fig" style="flex:587 1 0"><img src={img('flag.jpg')} alt="La Casina flag" loading="lazy" /></figure>
+        <figure class="lc-fig" style="flex:621 1 0"><img src={img('tote-bag.jpg')} alt="La Casina tote bag" loading="lazy" /></figure>
+      </div>
+    </div>
+
+    <div class="lc-cols-3">
+      <div>
+        <h3 class="lc-subhead">Fresh House Rules</h3>
+        <p class="lc-para"><Bi it="Un pieghevole con le regole della casa, scritto in modo informale e contrassegnato dalle icone del brand." en="A folded leaflet with the house rules, written casually and marked with the brand icons." /></p>
+      </div>
+      <div>
+        <h3 class="lc-subhead">Wanderer's Guide</h3>
+        <p class="lc-para"><Bi it="Una piccola guida di viaggio scritta per gli ospiti di La Casina." en="A small travel guide written for La Casina's guests." /></p>
+      </div>
+      <div>
+        <h3 class="lc-subhead"><Bi it="Merchandising" en="Merchandise" /></h3>
+        <p class="lc-para"><Bi it="Quaderni, tote bag, sottobicchieri e una bandiera. Cinque icone extra, disegnate con lo stesso tratto del logo, completano il sistema." en="Notebooks, tote bags, coasters and a flag. Five extra icons, drawn in the same line as the logo, round out the system." /></p>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Chiusura del modulo: thanks, firma e tre meta. ── */}
+  <section class="lc-page lc-closing">
+    <p class="lc-thanks"><Bi it="GRAZIE PER AVER GUARDATO" en="THANKS FOR WATCHING" /></p>
+    <p class="lc-closing-name">LELEVISIONE</p>
+    <dl class="lc-closing-meta">
+      <div>
+        <dt>DESIGN</dt>
+        <dd>Gabriele Ruffini</dd>
+      </div>
+      <div>
+        <dt>PORTFOLIO</dt>
+        <dd>lelevisione.github.io</dd>
+      </div>
+      <div>
+        <dt><Bi it="CONTATTO" en="CONTACT" /></dt>
+        <dd>gabrieleruffini@icloud.com</dd>
+      </div>
+    </dl>
+    <span class="lc-palette-bar" aria-hidden="true"></span>
+  </section>
+</div>

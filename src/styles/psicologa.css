@@ -1,0 +1,293 @@
+/* Psychology Branding: l'unico modulo Behance (tavola lunga
+   1400×4300) ricreato sezione per sezione dentro la cornice scura
+   delle case study, stesso metodo di Realtà Giustificata,
+   Croccantissimo e WP Meetup. Ogni .ps-page replica
+   l'impaginazione interna della tavola (proporzioni, colonne,
+   accoppiamenti); tipografia e grandezze sono quelle delle case
+   study. Su mobile tutto si impila in ordine di lettura.
+   Accenti: --cs-a rosa quarzo #D4A5C4, --cs-b blu sereno #A8C7E0,
+   lavanda tenue #9B8BA6 come terzo colore della palette. */
+
+.ps {
+  position: relative;
+  z-index: 2;
+}
+
+.ps-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3rem clamp(1.2rem, 5vw, 3rem) 3.4rem;
+  border-top: 1px solid color-mix(in srgb, var(--cs-a) 22%, transparent);
+}
+
+.ps-heading-big { max-width: 92%; }
+
+.ps-para {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, #f2ecff 85%, transparent);
+}
+.ps-para-wide { max-width: 620px; }
+
+.ps-subhead {
+  margin: 0 0 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+.ps-subhead-rose { color: var(--cs-a); }
+.ps-subhead-blue { color: var(--cs-b); }
+
+.ps-closing-line {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  line-height: 1.45;
+  color: #fff;
+  max-width: 620px;
+}
+
+/* Riga di sezione con filetto, come "01 THE MARK" / "04 SOCIAL"
+   nella tavola originale */
+.ps-rule {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 70%, transparent);
+  white-space: nowrap;
+}
+.ps-rule-num {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  color: var(--cs-a);
+}
+.ps-rule-line {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, #f2ecff 28%, transparent);
+}
+
+/* Testata: meta e tabella subito sotto la cover hero */
+.ps-p1 { border-top: none; padding-top: 0.4rem; margin-top: -1.6rem; }
+.ps-p1-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid color-mix(in srgb, #f2ecff 35%, transparent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 80%, transparent);
+  white-space: nowrap;
+}
+.ps-p1-meta-r { text-align: right; }
+.ps-intro {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: start;
+  margin-top: 2.4rem;
+}
+.ps-table { margin: 0; }
+.ps-table-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.6rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid color-mix(in srgb, #f2ecff 22%, transparent);
+}
+.ps-table-row:first-child { border-top: none; padding-top: 0.2rem; }
+.ps-table dt {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 60%, transparent);
+  white-space: nowrap;
+}
+.ps-table dd {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #fff;
+  text-align: right;
+}
+
+/* Split immagine/testo (marchio, coordinato) */
+.ps-split {
+  display: grid;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: start;
+}
+.ps-split-mark { grid-template-columns: 1.45fr 1fr; }
+.ps-split-stationery { grid-template-columns: 1.3fr 0.85fr; }
+.ps-split-text .ps-para { margin-top: 1.6rem; }
+.ps-split-text .cs-section-kicker + .cs-section-heading { margin-top: 0; }
+
+/* Tavola nera del logo, ricreata sul fondo scuro */
+.ps-logo-panel {
+  margin: 0;
+  background: #141414;
+  border: 1px solid color-mix(in srgb, var(--cs-a) 35%, transparent);
+  border-radius: 14px;
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.75);
+  padding: clamp(1.2rem, 3.5vw, 2.2rem);
+}
+.ps-logo-panel img { width: 100%; height: auto; display: block; }
+
+.ps-note { margin-top: 2.2rem; }
+.ps-note .ps-para { margin-top: 0; }
+
+/* Colore: testo a sinistra, tre campioni a destra come nella tavola */
+.ps-colour {
+  display: grid;
+  grid-template-columns: 0.85fr 1.6fr;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: start;
+}
+.ps-colour-text .ps-para { margin-top: 1.6rem; max-width: 420px; }
+.ps-swatches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.8rem, 2vw, 1.4rem);
+}
+.ps-swatch {
+  background: #eaf4fb;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.65);
+}
+.ps-swatch-chip { display: block; height: 250px; }
+.ps-swatch-name {
+  margin: 0;
+  padding: 1rem 1.1rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #221c2e;
+}
+.ps-swatch-hex {
+  margin: 0;
+  padding: 0.35rem 1.1rem 1.1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(34, 28, 46, 0.65);
+}
+
+/* Biglietti inclinati, sfondo rimosso */
+.ps-cards-fig { margin: 0; justify-self: end; width: 100%; max-width: 430px; }
+.ps-cards-fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.55));
+}
+
+/* Social: titolo e paragrafo in testa, striscia carosello,
+   due paragrafi sotto come nella tavola */
+.ps-social-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: start;
+}
+.ps-carousel {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-top: 2.8rem;
+}
+.ps-slide { margin: 0; min-width: 0; }
+.ps-slide img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, #f2ecff 18%, transparent);
+}
+.ps-social-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  margin-top: 2.4rem;
+}
+
+/* Chiusura: firma Lelevisione e crediti in quattro colonne */
+.ps-closing { text-align: center; }
+.ps-thanks {
+  margin: 0 0 2.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 70%, transparent);
+}
+.ps-lelevisione {
+  margin: 0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.35rem, 5.4vw, 3.1rem);
+  line-height: 1.25;
+  color: #fff;
+  text-shadow:
+    3px 0 0 color-mix(in srgb, var(--cs-a) 90%, transparent),
+    -3px 0 0 color-mix(in srgb, var(--cs-b) 90%, transparent);
+  overflow-wrap: anywhere;
+}
+.ps-credits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.2rem, 4vw, 3rem);
+  margin-top: 3.2rem;
+  text-align: left;
+}
+.ps-credit-label {
+  margin: 0 0 0.55rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 60%, transparent);
+}
+.ps-credit-value {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #fff;
+}
+.ps-credit-mail { overflow-wrap: anywhere; }
+.ps-fine {
+  margin: 3rem auto 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, #f2ecff 55%, transparent);
+}
+
+@media (max-width: 860px) {
+  .ps-p1-meta { flex-wrap: wrap; white-space: normal; }
+  .ps-intro, .ps-split-mark, .ps-split-stationery,
+  .ps-colour, .ps-social-head, .ps-social-cols {
+    grid-template-columns: 1fr;
+  }
+  .ps-cards-fig { justify-self: start; }
+  .ps-swatch-chip { height: 190px; }
+  .ps-carousel { grid-template-columns: repeat(3, 1fr); }
+  .ps-credits { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .ps-swatches { grid-template-columns: 1fr; }
+  .ps-swatch-chip { height: 120px; }
+  .ps-carousel { grid-template-columns: repeat(2, 1fr); }
+  .ps-table-row { flex-direction: column; gap: 0.35rem; }
+  .ps-table dd { text-align: left; }
+}

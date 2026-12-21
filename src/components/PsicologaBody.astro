@@ -1,0 +1,161 @@
+---
+// Corpo della case study Psychology Branding: l'unico modulo Behance
+// (1400×4300, ottobre 2026) ricreato sezione per sezione dentro la
+// cornice scura delle case study, con lo stesso metodo di Realtà
+// Giustificata / Croccantissimo / WP Meetup. Ogni sezione replica
+// l'impaginazione interna della tavola: posizioni, proporzioni
+// testo/immagine e accoppiamenti come nella presentazione.
+// Tipografia e grandezze sono quelle delle case study. Testi esatti
+// dalla presentazione in inglese (lingua originale), italiano
+// traduzione fedele e completa col toggle EN/IT del sito.
+// La foto del biglietto in mano è già la cover hero: nella prima
+// sezione restano solo riga meta, paragrafo e tabella ruolo.
+// Logo bianco e biglietti hanno lo sfondo rimosso (versioni .webp)
+// per leggersi sul fondo scuro; le sei slide del carosello sono
+// ritagliate una a una dalla striscia originale.
+import Bi from './Bi.astro';
+
+interface Props {
+  base: string;
+}
+const { base } = Astro.props;
+const img = (name: string) => `${base}images/psicologa-branding/${name}`;
+---
+
+<div class="ps">
+  {/* ── Testata della tavola: titolo e foto sono già hero e cover,
+        qui restano riga meta, paragrafo e tabella. ── */}
+  <section class="ps-page ps-p1">
+    <div class="ps-p1-meta">
+      <span><Bi it="DESIGN GRAFICO · BRANDING · SOCIAL MEDIA" en="GRAPHIC DESIGN · BRANDING · SOCIAL MEDIA" /></span>
+      <span class="ps-p1-meta-r">LELEVISIONE · 2024</span>
+    </div>
+    <div class="ps-intro">
+      <p class="ps-closing-line"><Bi it="La terapia è lenta e per lo più invisibile. Il brand doveva renderla accessibile, senza scivolare né nel bianco da ospedale né nei cliché del benessere." en="Therapy is slow and mostly invisible. The brand had to make it look approachable, without sliding into either hospital white or wellness clichés." /></p>
+      <dl class="ps-table">
+        <div class="ps-table-row">
+          <dt><Bi it="RUOLO" en="ROLE" /></dt>
+          <dd><Bi it="Identità visiva, strategia social" en="Brand identity, social strategy" /></dd>
+        </div>
+        <div class="ps-table-row">
+          <dt><Bi it="MATERIALI" en="DELIVERABLES" /></dt>
+          <dd><Bi it="Logo, biglietti da visita, coordinato, contenuti Instagram" en="Logo, business cards, stationery, Instagram content" /></dd>
+        </div>
+        <div class="ps-table-row">
+          <dt><Bi it="STRUMENTI" en="TOOLS" /></dt>
+          <dd>Illustrator</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  {/* ── 01 · THE MARK ──────────────────────────────────────────── */}
+  <section class="ps-page">
+    <header class="ps-rule"><span class="ps-rule-num">01</span><span><Bi it="IL MARCHIO" en="THE MARK" /></span><span class="ps-rule-line"></span></header>
+    <div class="ps-split ps-split-mark">
+      <figure class="ps-logo-panel">
+        <img src={img('logo-white.webp')} alt="Camilla Ruffini Psicologa, logo bianco" loading="lazy" />
+      </figure>
+      <div class="ps-split-text">
+        <h2 class="cs-section-heading"><Bi it="Psi, con un filo avvolto intorno." en="Psi, with a thread wound around it." /></h2>
+        <p class="ps-para"><Bi it="La lettera greca rappresenta la psicologia da molto tempo, perciò ancora il marchio. Il filo è il punto in cui entra la parte personale." en="The Greek letter has stood for psychology for a long time, so it anchors the mark. The thread is where the personal part comes in." /></p>
+        <div class="ps-note">
+          <h3 class="ps-subhead ps-subhead-rose"><Bi it="Il groviglio" en="The tangle" /></h3>
+          <p class="ps-para"><Bi it="Quello che un paziente porta nella stanza, da disfare lentamente." en="What a patient brings into the room, to be undone slowly." /></p>
+        </div>
+        <div class="ps-note">
+          <h3 class="ps-subhead ps-subhead-blue"><Bi it="Il bozzolo" en="The cocoon" /></h3>
+          <p class="ps-para"><Bi it="Avvolto abbastanza stretto, lo stesso filo si chiude in un rifugio, il luogo in cui il cambiamento avviene prima di mostrarsi." en="Wound tight enough, the same thread closes into a shelter, the place where change happens before it shows." /></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ── 02 · COLOUR ────────────────────────────────────────────── */}
+  <section class="ps-page">
+    <div class="ps-colour">
+      <div class="ps-colour-text">
+        <p class="cs-section-kicker">02 · <Bi it="COLORE" en="COLOUR" /></p>
+        <h2 class="cs-section-heading"><Bi it="Colori morbidi, niente di clinico." en="Soft colours, nothing clinical." /></h2>
+        <p class="ps-para"><Bi it="Il rosa e l'azzurro fanno gran parte del lavoro. Una lavanda smorzata sta in mezzo e impedisce alla coppia di diventare troppo dolce." en="Rose and light blue do most of the work. A muted lavender sits between them and keeps the pair from getting too sweet." /></p>
+      </div>
+      <div class="ps-swatches">
+        <div class="ps-swatch">
+          <span class="ps-swatch-chip" style="background:#D4A5C4"></span>
+          <p class="ps-swatch-name"><Bi it="Rosa quarzo" en="Rose Quartz" /></p>
+          <p class="ps-swatch-hex">#D4A5C4</p>
+        </div>
+        <div class="ps-swatch">
+          <span class="ps-swatch-chip" style="background:#A8C7E0"></span>
+          <p class="ps-swatch-name"><Bi it="Blu sereno" en="Serene Blue" /></p>
+          <p class="ps-swatch-hex">#A8C7E0</p>
+        </div>
+        <div class="ps-swatch">
+          <span class="ps-swatch-chip" style="background:#9B8BA6"></span>
+          <p class="ps-swatch-name"><Bi it="Lavanda tenue" en="Soft Lavender" /></p>
+          <p class="ps-swatch-hex">#9B8BA6</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ── 03 · STATIONERY ────────────────────────────────────────── */}
+  <section class="ps-page">
+    <div class="ps-split ps-split-stationery">
+      <div class="ps-split-text">
+        <p class="cs-section-kicker">03 · <Bi it="COORDINATO" en="STATIONERY" /></p>
+        <h2 class="cs-section-heading"><Bi it="Biglietti da visita da tenere davvero." en="Business cards you would actually keep." /></h2>
+        <p class="ps-para ps-para-wide"><Bi it="Forme arrotondate rosa e azzurre escono dai bordi del biglietto e lasciano uno spazio bianco tranquillo per logo e contatti. Le stesse forme proseguono nel resto del coordinato." en="Rounded rose and blue shapes bleed off the edges of the card and leave a quiet white space for the logo and contacts. The same shapes carry over to the rest of the stationery." /></p>
+      </div>
+      <figure class="ps-cards-fig">
+        <img src={img('business-cards.webp')} alt="Biglietti da visita di Camilla Ruffini, fronte e retro" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  {/* ── 04 · SOCIAL ────────────────────────────────────────────── */}
+  <section class="ps-page">
+    <header class="ps-rule"><span class="ps-rule-num">04</span><span>SOCIAL</span><span class="ps-rule-line"></span></header>
+    <div class="ps-social-head">
+      <h2 class="cs-section-heading ps-heading-big"><Bi it="Il cinema come porta d'ingresso." en="Films as a way in." /></h2>
+      <p class="ps-para"><Bi it="La psicologia è difficile da spiegare in una didascalia. I personaggi dei film aiutano: le persone li conoscono già e provano già qualcosa per loro, così metà del lavoro è fatto prima della prima slide." en="Psychology is hard to explain in a caption. Film characters help: people already know them and already feel something about them, so half the work is done before the first slide." /></p>
+    </div>
+    <div class="ps-carousel">
+      <figure class="ps-slide"><img src={img('carousel-1.jpg')} alt="Carosello Instagram sulla tristezza, slide 1" loading="lazy" /></figure>
+      <figure class="ps-slide"><img src={img('carousel-2.jpg')} alt="Carosello Instagram sulla tristezza, slide 2" loading="lazy" /></figure>
+      <figure class="ps-slide"><img src={img('carousel-3.jpg')} alt="Carosello Instagram sulla tristezza, slide 3" loading="lazy" /></figure>
+      <figure class="ps-slide"><img src={img('carousel-4.jpg')} alt="Carosello Instagram sulla tristezza, slide 4" loading="lazy" /></figure>
+      <figure class="ps-slide"><img src={img('carousel-5.jpg')} alt="Carosello Instagram sulla tristezza, slide 5" loading="lazy" /></figure>
+      <figure class="ps-slide"><img src={img('carousel-6.jpg')} alt="Carosello Instagram sulla tristezza, slide 6" loading="lazy" /></figure>
+    </div>
+    <div class="ps-social-cols">
+      <p class="ps-para"><Bi it="Questo carosello sostiene che la tristezza non è un errore da correggere, ma un segnale da ascoltare, usando i personaggi di Inside Out. Si chiude con il logo e un invito a salvare il post per una giornata storta." en="This carousel argues that sadness isn't a mistake to fix but a signal worth listening to, using the characters from Inside Out. It ends with the logo and an invitation to save the post for a bad day." /></p>
+      <p class="ps-para"><Bi it="Accanto ai caroselli, brevi reel abbinano clip di film a una sola idea ciascuno. Le forme pastello dei biglietti incorniciano ogni slide, così il feed e il coordinato sembrano lo stesso studio." en="Alongside the carousels, short reels pair film clips with a single idea each. The pastel shapes from the cards frame every slide, so the feed and the stationery look like the same practice." /></p>
+    </div>
+  </section>
+
+  {/* ── Chiusura ───────────────────────────────────────────────── */}
+  <section class="ps-page ps-closing">
+    <p class="ps-thanks"><Bi it="GRAZIE PER AVER GUARDATO" en="THANKS FOR WATCHING" /></p>
+    <p class="ps-lelevisione">LELEVISIONE</p>
+    <div class="ps-credits">
+      <div>
+        <p class="ps-credit-label">DESIGN</p>
+        <p class="ps-credit-value">Gabriele Ruffini</p>
+      </div>
+      <div>
+        <p class="ps-credit-label"><Bi it="CLIENTE" en="CLIENT" /></p>
+        <p class="ps-credit-value"><Bi it="Dott.ssa Camilla Ruffini, psicologa" en="Dr. Camilla Ruffini, psychologist" /></p>
+      </div>
+      <div>
+        <p class="ps-credit-label">PORTFOLIO</p>
+        <p class="ps-credit-value">lelevisione.github.io</p>
+      </div>
+      <div>
+        <p class="ps-credit-label"><Bi it="CONTATTI" en="CONTACT" /></p>
+        <p class="ps-credit-value ps-credit-mail">gabrieleruffini@icloud.com</p>
+      </div>
+    </div>
+    <p class="ps-fine"><Bi it="Personaggi di Inside Out © Disney / Pixar, usati in un post educativo." en="Inside Out characters © Disney / Pixar, used in an educational post." /></p>
+  </section>
+</div>

@@ -1,0 +1,284 @@
+---
+// Corpo della case study The Monsters Archive: i 9 moduli della
+// presentazione Behance (ottobre 2026) ricreati uno a uno dentro la
+// cornice scura delle case study, con lo stesso metodo di
+// Croccantissimo. Ogni sezione replica l'impaginazione interna del
+// modulo: posizioni, proporzioni testo/immagine, card e griglie come
+// nella presentazione. Tipografia e grandezze sono quelle delle case
+// study. Testi esatti dalla presentazione in inglese (lingua
+// originale), italiano traduzione fedele e completa col toggle EN/IT
+// del sito.
+// Immagini ritagliate pulite dai moduli Behance a 2800px (variante
+// originale del CDN): finestre del viewer e foto hotspot sono
+// rettangoli con fondo nero proprio, nessuno sfondo da rimuovere per
+// il fondo scuro.
+import Bi from './Bi.astro';
+
+interface Props {
+  base: string;
+}
+const { base } = Astro.props;
+const img = (name: string) => `${base}images/the-monsters-archive/${name}`;
+---
+
+<div class="ma">
+  {/* ── Modulo 01 / 09 · Copertina: titolo, tagline e finestra
+        LABUBU_ROSA.SPZ sono già hero e cover, qui resta solo la
+        riga meta del modulo, subito sotto. ── */}
+  <section class="ma-page ma-p1">
+    <div class="ma-p1-meta">
+      <span>LELEVISIONE · XR · <Bi it="PATRIMONIO DIGITALE" en="DIGITAL HERITAGE" /></span>
+      <span class="ma-p1-meta-c"><Bi it="CASO DI STUDIO" en="CASE STUDY" /> · GAUSSIAN SPLATTING</span>
+      <span class="ma-p1-meta-r">BEHANCE · 2026</span>
+    </div>
+    <div class="ma-p1-bottom">
+      <p class="ma-p1-line">Gabriele Ruffini · <Bi it="Cattura e design del patrimonio digitale" en="Capture & Digital Heritage Design" /></p>
+      <p class="ma-tag">Three.js · Spark · SuperSplat</p>
+    </div>
+  </section>
+
+  {/* ── Modulo 02 / 09 · 01 THE CONCEPT ────────────────────────── */}
+  <section class="ma-page">
+    <header class="ma-folio"><span>THE MONSTERS ARCHIVE · LELEVISIONE</span><span>01 · <Bi it="IL CONCETTO" en="THE CONCEPT" /></span><span>02 / 09</span></header>
+    <div class="ma-concept">
+      <div class="ma-concept-text">
+        <p class="cs-section-kicker">01 · <Bi it="IL CONCETTO" en="THE CONCEPT" /></p>
+        <h2 class="cs-section-heading ma-heading-wide"><Bi it="Cosa succede quando la digitalizzazione del patrimonio viene puntata su un giocattolo prodotto in serie invece che su un monumento?" en="What happens when heritage digitization is pointed at a mass-produced toy instead of a monument?" /></h2>
+        <p class="ma-para"><Bi it={'Labubu, il personaggio di punta dell’universo "The Monsters" di Kasing Lung e il collezionabile più venduto di Pop Mart, non è il tipo di oggetto che la digitalizzazione del patrimonio tocca di solito: nessun monumento, nessun originale unico, uno tra centinaia di migliaia di unità identiche. È proprio questo scarto il punto.'} en={'Labubu, the flagship character of Kasing Lung’s "The Monsters" universe and Pop Mart’s best-selling collectible, is not the kind of object heritage digitization usually touches: no monument, no unique original, one of hundreds of thousands of identical units. That mismatch is the point.'} /></p>
+        <p class="ma-para"><Bi it={'Tre figure fisiche sono state scansionate con Gaussian Splatting e portate nel browser come oggetti 3D in tempo reale, ruotabili, dentro un sito costruito come un archivio: sezioni saggio numerate, un carattere da sala di lettura, musica d’ambiente, note a piè di pagina. Il viewer è il pezzo centrale, deliberatamente circondato dall’apparato accademico che di solito giustifica il chiamare qualcosa "patrimonio" in primo luogo.'} en={'Three physical figures were scanned with Gaussian Splatting and brought into the browser as real-time, orbitable 3D objects, inside a site built like an archive: numbered essay sections, a reading-room typeface, ambient music, footnotes. The viewer is the centrepiece, deliberately surrounded by the scholarly apparatus that usually justifies calling something "heritage" in the first place.'} /></p>
+      </div>
+      <div class="ma-meta-cards">
+        <div class="ma-meta-card">
+          <p class="ma-meta-label"><Bi it="RUOLO" en="ROLE" /></p>
+          <p class="ma-meta-value"><Bi it="Cattura e design del patrimonio digitale" en="Capture & Digital Heritage Design" /></p>
+        </div>
+        <div class="ma-meta-card">
+          <p class="ma-meta-label"><Bi it="METODO" en="METHOD" /></p>
+          <p class="ma-meta-value">Gaussian Splatting</p>
+        </div>
+        <div class="ma-meta-card">
+          <p class="ma-meta-label">STACK</p>
+          <p class="ma-meta-value">Three.js + Spark</p>
+        </div>
+        <div class="ma-meta-card">
+          <p class="ma-meta-label"><Bi it="ANNO" en="YEAR" /></p>
+          <p class="ma-meta-value">2026</p>
+        </div>
+        <p class="ma-course"><Bi it="Progetto per il corso · Grafica 3D per i beni culturali" en="Course project · Grafica 3D per i beni culturali" /></p>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Modulo 03 / 09 · 02 THE VIEWER ─────────────────────────── */}
+  <section class="ma-page">
+    <header class="ma-folio"><span>THE MONSTERS ARCHIVE · LELEVISIONE</span><span>02 · <Bi it="IL VIEWER" en="THE VIEWER" /></span><span>03 / 09</span></header>
+    <div class="ma-head-row ma-head-row-kicker">
+      <p class="cs-section-kicker">02 · <Bi it="IL VIEWER" en="THE VIEWER" /></p>
+      <p class="ma-drag"><Bi it="TRASCINA PER ESPLORARE · CLICCA UN PUNTO" en="DRAG TO EXPLORE · CLICK A POINT" /></p>
+    </div>
+    <figure class="ma-fig ma-fig-frame">
+      <img src={img('viewer.jpg')} alt="The Monsters Archive viewer: archive index, Labubu splat and wall label" loading="lazy" />
+    </figure>
+    <div class="ma-viewer-foot">
+      <p class="ma-para"><Bi it="La home page è la sala di lettura: indice dell’archivio a sinistra, lo splat al centro, una didascalia da parete a destra che si riempie quando si clicca un hotspot. Sotto, la musica d’ambiente." en="The home page is the reading room: archive index on the left, the splat at the centre, a wall label on the right that fills in when a hotspot is clicked. Ambient music plays underneath." /></p>
+      <a class="ma-url" href="https://lelevisione.github.io/grafica3D/index.html" target="_blank" rel="noopener noreferrer">lelevisione.github.io/grafica3D</a>
+    </div>
+  </section>
+
+  {/* ── Modulo 04 / 09 · 03 ANNOTATED DETAILS ──────────────────── */}
+  <section class="ma-page">
+    <header class="ma-folio"><span>THE MONSTERS ARCHIVE · LELEVISIONE</span><span>03 · <Bi it="DETTAGLI ANNOTATI" en="ANNOTATED DETAILS" /></span><span>04 / 09</span></header>
+    <div class="ma-head-row">
+      <div>
+        <p class="cs-section-kicker">03 · <Bi it="DETTAGLI ANNOTATI" en="ANNOTATED DETAILS" /></p>
+        <h2 class="cs-section-heading ma-heading-wide"><Bi it="Hotspot che funzionano come didascalie da museo." en="Hotspots that work like museum wall labels." /></h2>
+      </div>
+      <p class="ma-para ma-head-note"><Bi it="Cliccare un punto evidenziato apre una scheda scritta su quel dettaglio. Alcune schede riguardano l’oggetto, altre la cattura stessa." en="Clicking a highlighted point opens a written entry on that detail. Some entries are about the object, some about the capture itself." /></p>
+    </div>
+    <div class="ma-hotspots">
+      <article class="ma-hotspot">
+        <img src={img('hotspot-ring.jpg')} alt="Hotspot 01, the ring on the Labubu hood" loading="lazy" />
+        <div class="ma-hotspot-body">
+          <p class="ma-meta-label">HOTSPOT 01</p>
+          <h3 class="ma-subhead"><Bi it="L’Anello" en="The Ring" /></h3>
+          <p class="ma-para"><Bi it="La chiusura di sicurezza cucita nel cappuccio: il punto esatto in cui un giocattolo diventa un accessorio di moda, e un singolo punto di rottura per un oggetto che viene rivenduto ben sopra il prezzo al dettaglio." en="The security clasp stitched into the hood: the exact point where a toy becomes a fashion accessory, and a single point of failure for an object that resells far above retail." /></p>
+        </div>
+      </article>
+      <article class="ma-hotspot">
+        <img src={img('hotspot-label.jpg')} alt="Hotspot 02, the QR-coded authenticity label" loading="lazy" />
+        <div class="ma-hotspot-body">
+          <p class="ma-meta-label">HOTSPOT 02</p>
+          <h3 class="ma-subhead"><Bi it="L’Etichetta" en="The Label" /></h3>
+          <p class="ma-para"><Bi it={'L’etichetta di autenticità con QR code, letta contro un paradosso: verificare l’originalità di un oggetto che non ha mai avuto un originale, ora difeso dai falsi "Lafufu".'} en={'The QR-coded authenticity tag, read against a paradox: verifying originality on an object that never had an original, now defended from "Lafufu" fakes.'} /></p>
+        </div>
+      </article>
+      <article class="ma-hotspot">
+        <img src={img('hotspot-snout.jpg')} alt="Hotspot 03, the vinyl snout where fur meets face" loading="lazy" />
+        <div class="ma-hotspot-body">
+          <p class="ma-meta-label">HOTSPOT 03</p>
+          <h3 class="ma-subhead"><Bi it="Il Muso" en="The Snout" /></h3>
+          <p class="ma-para"><Bi it="Dove la pelliccia incontra il vinile stampato a iniezione, la cattura inizia a fallire: la pelliccia densa genera floater che il viso liscio non genera. I limiti dello splatting diventano parte dell’esposizione." en="Where fur meets injection-moulded vinyl, the capture starts to fail: dense fur generates floaters the smooth face does not. The limits of splatting become part of the exhibit." /></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  {/* ── Modulo 05 / 09 · 04 THE ARCHIVE ────────────────────────── */}
+  <section class="ma-page">
+    <header class="ma-folio"><span>THE MONSTERS ARCHIVE · LELEVISIONE</span><span>04 · <Bi it="L’ARCHIVIO" en="THE ARCHIVE" /></span><span>05 / 09</span></header>
+    <div class="ma-head-row">
+      <div>
+        <p class="cs-section-kicker">04 · <Bi it="L’ARCHIVIO" en="THE ARCHIVE" /></p>
+        <h2 class="cs-section-heading ma-heading-wide"><Bi it="Pagine saggio che inquadrano l’oggetto da angolazioni diverse." en="Essay pages that frame the object from different angles." /></h2>
+      </div>
+      <p class="ma-para ma-head-note"><Bi it="Ogni sezione ha la sua ricerca con fonti e citazioni, invece di curiosità parafrasate, composta in un carattere da macchina da scrivere da sala di lettura." en="Each section has its own sourced, cited research rather than paraphrased trivia, set in a typewriter reading-room type." /></p>
+    </div>
+    <div class="ma-archive">
+      <figure class="ma-fig ma-fig-frame">
+        <img src={img('essay-popmart.jpg')} alt="Essay page 03, Pop Mart" loading="lazy" />
+      </figure>
+      <div class="ma-essays">
+        <div class="ma-essay">
+          <span class="ma-essay-num">01</span>
+          <div>
+            <h3 class="ma-subhead">The Monsters</h3>
+            <p class="ma-para"><Bi it="La trilogia di libri illustrati del 2015, i suoi personaggi principali e il passaggio dalla sottocultura art-toy di Hong Kong alla produzione di massa Pop Mart." en="The 2015 picture-book trilogy, its principal characters, and the shift from Hong Kong art-toy subculture to Pop Mart mass production." /></p>
+          </div>
+        </div>
+        <div class="ma-essay">
+          <span class="ma-essay-num">02</span>
+          <div>
+            <h3 class="ma-subhead">Kasing Lung</h3>
+            <p class="ma-para"><Bi it="Il percorso del designer, da un’infanzia olandese passata a disegnare alle mostre accanto a Takashi Murakami." en="The designer’s path, from a Dutch childhood spent drawing to exhibitions alongside Takashi Murakami." /></p>
+          </div>
+        </div>
+        <div class="ma-essay">
+          <span class="ma-essay-num">03</span>
+          <div>
+            <h3 class="ma-subhead">Pop Mart</h3>
+            <p class="ma-para"><Bi it="Il modello blind-box, l’IPO di Hong Kong del 2020 e il boom di ricavi guidato dalla viralità delle celebrità." en="The blind-box model, the 2020 Hong Kong IPO and the revenue boom driven by celebrity virality." /></p>
+          </div>
+        </div>
+        <div class="ma-essay">
+          <span class="ma-essay-num">04</span>
+          <div>
+            <h3 class="ma-subhead">Blind Spot</h3>
+            <p class="ma-para"><Bi it="Lavoro nella filiera, psicologia del gioco d’azzardo blind-box e costo ambientale dei collezionabili usa e getta." en="Supply-chain labour, blind-box gambling psychology and the environmental cost of disposable collectibles." /></p>
+          </div>
+        </div>
+        <div class="ma-essay">
+          <span class="ma-essay-num">05</span>
+          <div>
+            <h3 class="ma-subhead"><Bi it="Riferimenti" en="References" /></h3>
+            <p class="ma-para"><Bi it="Circa cinquanta fonti datate, dai documenti Pop Mart a Benjamin e Smith." en="Around fifty dated sources, from Pop Mart filings to Benjamin and Smith." /></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Modulo 06 / 09 · 05 BLINDBOX ───────────────────────────── */}
+  <section class="ma-page">
+    <header class="ma-folio"><span>THE MONSTERS ARCHIVE · LELEVISIONE</span><span>05 · BLINDBOX</span><span>06 / 09</span></header>
+    <div class="ma-head-row">
+      <div>
+        <p class="cs-section-kicker">05 · BLINDBOX</p>
+        <h2 class="cs-section-heading ma-heading-wide"><Bi it="Non saprai cosa c’è dentro finché non lo apri." en="You won’t know what’s inside until you open it." /></h2>
+      </div>
+      <p class="ma-para ma-head-note"><Bi it="L’archivio rimette in scena l’acquisto che studia: tre scatole identiche, una figura casuale. La rivelazione carica uno degli splat catturati, come la variante grigia o l’edizione Coca-Cola." en="The archive restages the purchase it studies: three identical boxes, one random figure. The reveal loads one of the captured splats, like the grey variant or the Coca-Cola edition." /></p>
+    </div>
+    <div class="ma-blindbox">
+      <figure class="ma-fig">
+        <img src={img('blindbox-choose.jpg')} alt="Blindbox step 1: three identical boxes" loading="lazy" />
+        <figcaption><span class="ma-cap-label"><Bi it="PASSO 1 · SCEGLI UNA SCATOLA" en="STEP 1 · CHOOSE A BOX" /></span></figcaption>
+      </figure>
+      <figure class="ma-fig">
+        <img src={img('blindbox-reveal.jpg')} alt="Blindbox step 2: the reveal loads a captured splat" loading="lazy" />
+        <figcaption><span class="ma-cap-label"><Bi it="PASSO 2 · LA RIVELAZIONE" en="STEP 2 · THE REVEAL" /></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {/* ── Modulo 07 / 09 · 06 CRITICAL FRAMEWORK ─────────────────── */}
+  <section class="ma-page">
+    <header class="ma-folio"><span>THE MONSTERS ARCHIVE · LELEVISIONE</span><span>06 · <Bi it="QUADRO CRITICO" en="CRITICAL FRAMEWORK" /></span><span>07 / 09</span></header>
+    <p class="cs-section-kicker">06 · <Bi it="QUADRO CRITICO" en="CRITICAL FRAMEWORK" /></p>
+    <blockquote class="ma-quote">
+      <p class="ma-quote-text"><Bi it="«Scansionare in 3D un oggetto del genere significa riprodurre una riproduzione: un facsimile di una merce. Digitalizzarlo, difetti di fabbricazione inclusi, è un atto critico importante.»" en={'"To 3D-scan such an object is to reproduce a reproduction: a facsimile of a commodity. Digitizing it, manufacturing flaws included, is an important critical act."'} /></p>
+      <p class="ma-quote-attr">BLIND SPOT · <Bi it="SEZIONE DI ANALISI CRITICA" en="CRITICAL ANALYSIS SECTION" /></p>
+    </blockquote>
+    <div class="ma-critical-cols">
+      <p class="ma-para"><Bi it={'Il progetto non si ferma alla descrizione. Chiede se digitalizzare un giocattolo sia un atto democratizzante o un errore di categoria. L’"aura" di Benjamin viene riaperta dall’argomento di Latour e Lowe secondo cui l’aura può migrare verso un buon facsimile, e messa alla prova contro l’idea di Laurajane Smith che il patrimonio stesso non sia un insieme fisso di oggetti degni, ma un Discorso Patrimoniale Autorizzato che decide cosa conta. L’avvertimento di Adorno sulla musealizzazione è lasciato deliberatamente irrisolto.'} en={'The project does not stop at description. It asks whether digitizing a toy is a democratizing act or a category error. Benjamin’s "aura" is reopened by Latour and Lowe’s argument that aura can migrate to a good facsimile, and tested against Laurajane Smith’s claim that heritage itself is not a fixed set of worthy objects but an Authorized Heritage Discourse that decides what counts. Adorno’s warning on musealization is left deliberately unresolved.'} /></p>
+      <p class="ma-para"><Bi it="Niente di tutto questo è decorazione. L’indagine di China Labor Watch sulla filiera produttiva, la ricerca peer-reviewed sui meccanismi di gioco d’azzardo delle blind box e i dati su PVC e microplastiche nella vita materiale dell’oggetto dopo l’uso sono tutti citati da fonti reali e datate, elencate per intero nella pagina dei riferimenti." en="None of this is decoration. The China Labor Watch investigation into the supply chain, peer-reviewed research on blind-box gambling mechanics and the PVC and microplastic data on the object’s material afterlife are all cited from real, dated sources, listed in full on the references page." /></p>
+    </div>
+    <div class="ma-pills">
+      <span>Walter Benjamin</span>
+      <span>Theodor W. Adorno</span>
+      <span>Andreas Huyssen</span>
+      <span>Laurajane Smith</span>
+      <span>Latour &amp; Lowe</span>
+      <span>China Labor Watch</span>
+    </div>
+  </section>
+
+  {/* ── Modulo 08 / 09 · 07 UNDER THE HOOD ─────────────────────── */}
+  <section class="ma-page">
+    <header class="ma-folio"><span>THE MONSTERS ARCHIVE · LELEVISIONE</span><span>07 · <Bi it="SOTTO IL COFANO" en="UNDER THE HOOD" /></span><span>08 / 09</span></header>
+    <p class="cs-section-kicker">07 · <Bi it="SOTTO IL COFANO" en="UNDER THE HOOD" /></p>
+    <div class="ma-stats">
+      <div class="ma-stat">
+        <p class="ma-stat-value">3</p>
+        <p class="ma-meta-label"><Bi it="FIGURE CATTURATE" en="CAPTURED FIGURES" /></p>
+      </div>
+      <div class="ma-stat">
+        <p class="ma-stat-value">.spz</p>
+        <p class="ma-meta-label"><Bi it="FORMATO SPLAT COMPRESSO" en="COMPRESSED SPLAT FORMAT" /></p>
+      </div>
+      <div class="ma-stat">
+        <p class="ma-stat-value">&lt;100MB</p>
+        <p class="ma-meta-label"><Bi it="PER MODELLO, NEL REPO" en="PER MODEL, IN THE REPO" /></p>
+      </div>
+      <div class="ma-stat">
+        <p class="ma-stat-value">3</p>
+        <p class="ma-meta-label"><Bi it="HOTSPOT ANNOTATI" en="ANNOTATED HOTSPOTS" /></p>
+      </div>
+    </div>
+    <div class="ma-pipeline">
+      <span class="ma-chip"><Bi it="CATTURA" en="CAPTURE" /></span>
+      <span class="ma-arrow" aria-hidden="true">→</span>
+      <span class="ma-chip">SUPERSPLAT</span>
+      <span class="ma-arrow" aria-hidden="true">→</span>
+      <span class="ma-chip">.SPZ</span>
+      <span class="ma-arrow" aria-hidden="true">→</span>
+      <span class="ma-chip">THREE.JS + SPARK</span>
+      <span class="ma-arrow" aria-hidden="true">→</span>
+      <span class="ma-chip">GITHUB PAGES</span>
+    </div>
+    <p class="ma-para ma-para-wide"><Bi it="Spark collega Gaussian Splatting direttamente alla pipeline di Three.js invece di sostituirla. I modelli sono stati ripuliti in SuperSplat e serviti come .spz, circa dieci volte più leggeri dei .ply grezzi, così stanno nel repository senza hosting esterno. OrbitControls gestisce la rotazione trascinando; l’antialiasing è spento di proposito, come richiede Spark." en="Spark plugs Gaussian Splatting straight into the Three.js pipeline instead of replacing it. Models were cleaned in SuperSplat and served as .spz, roughly ten times smaller than raw .ply, so they sit in the repository with no external hosting. OrbitControls handle the drag-to-orbit; antialiasing is off on purpose, as Spark requires." /></p>
+  </section>
+
+  {/* ── Modulo 09 / 09 · Chiusura ──────────────────────────────── */}
+  <section class="ma-page ma-closing">
+    <p class="ma-thanks"><Bi it="GRAZIE DELLA VISIONE" en="THANKS FOR WATCHING" /></p>
+    <p class="ma-wordmark">LELEVISIONE</p>
+    <div class="ma-closing-cols">
+      <div>
+        <p class="ma-meta-label"><Bi it="DESIGN E CATTURA" en="DESIGN & CAPTURE" /></p>
+        <p class="ma-closing-value">Gabriele Ruffini</p>
+      </div>
+      <div>
+        <p class="ma-meta-label"><Bi it="CONTESTO" en="CONTEXT" /></p>
+        <p class="ma-closing-value">Grafica 3D per i beni culturali, Università di Pisa</p>
+      </div>
+      <div>
+        <p class="ma-meta-label"><Bi it="ARCHIVIO DAL VIVO" en="LIVE ARCHIVE" /></p>
+        <p class="ma-closing-value"><a href="https://lelevisione.github.io/grafica3D/index.html" target="_blank" rel="noopener noreferrer">lelevisione.github.io/grafica3D</a></p>
+      </div>
+      <div>
+        <p class="ma-meta-label"><Bi it="CONTATTO" en="CONTACT" /></p>
+        <p class="ma-closing-value"><a href="mailto:gabrieleruffini@icloud.com">gabrieleruffini@icloud.com</a></p>
+      </div>
+    </div>
+    <p class="ma-disclaimer"><Bi it="Labubu e The Monsters sono creati da Kasing Lung e prodotti da Pop Mart. Progetto di studio non commerciale. Musica: Megalix, Eerie Dark Ambient." en="Labubu and The Monsters are created by Kasing Lung and produced by Pop Mart. Non-commercial study project. Music: Megalix, Eerie Dark Ambient." /></p>
+  </section>
+</div>

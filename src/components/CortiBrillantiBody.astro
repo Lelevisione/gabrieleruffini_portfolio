@@ -1,0 +1,185 @@
+---
+// Corpo della case study Corti Brillanti: l'unico modulo lungo della
+// presentazione Behance "Poster Design - Corti Brillanti" (1400x6600,
+// ottobre 2026) ricreato sezione per sezione dentro la cornice scura
+// delle case study, con lo stesso metodo di Croccantissimo. La testata
+// del modulo (eyebrow, titolo, tagline, riga meta) e il poster sono
+// già la hero + cover della case study: qui si parte dalla sezione 01,
+// senza doppioni. Ogni sezione replica l'impaginazione interna del
+// modulo: colonne, proporzioni testo/immagine, card e inclinazioni.
+// Tipografia e grandezze sono quelle delle case study. Testi esatti
+// dalla presentazione in inglese (lingua originale), italiano
+// traduzione fedele e completa col toggle EN/IT del sito.
+// Immagini ritagliate pulite dal modulo Behance a massima risoluzione
+// (variante source); le immagini inclinate nella presentazione sono
+// state raddrizzate nel ritaglio e ruotate via CSS come nell'originale.
+// La palette della sezione 03 è ricreata nativa coi colori esatti.
+import Bi from './Bi.astro';
+
+interface Props {
+  base: string;
+}
+const { base } = Astro.props;
+const img = (name: string) => `${base}images/corti-brillanti/${name}`;
+---
+
+<div class="cb">
+  {/* ── 01 · THE IRONIC CONCEPT: testo e card a sinistra,
+        storia inclinata a destra ─────────────────────────────── */}
+  <section class="cb-page">
+    <div class="cb-kicker-row">
+      <p class="cs-section-kicker">01&nbsp;&nbsp;<Bi it="IL CONCETTO IRONICO" en="THE IRONIC CONCEPT" /></p>
+    </div>
+    <div class="cb-concept">
+      <div class="cb-concept-text">
+        <h2 class="cs-section-heading cb-heading-big"><Bi it="Attori «brillanti», presi alla lettera." en={'"Brilliant" actors, taken literally.'} /></h2>
+        <p class="cb-para"><Bi it="Il titolo dello spettacolo promette commedie per attori «sempre più splendenti». Parole che di solito lodano la qualità di una performance vengono prese alla lettera: splendore come lucido, brillantezza come una superficie appena pulita." en={'The show’s title promises comedies for actors "always more shining". Words that usually praise the quality of a performance are read at face value: shine as in polish, brilliance as in a freshly cleaned surface.'} /></p>
+        <div class="cb-cards-stack">
+          <div class="cb-glass-card">
+            <h3 class="cb-subhead"><Bi it="Letteralità ironica" en="Ironic literality" /></h3>
+            <p class="cb-para"><Bi it="«Brillante» e «splendente», di solito riferiti alla recitazione, presi alla lettera." en={'"Brilliant" and "shining", usually about acting, taken at face value.'} /></p>
+          </div>
+          <div class="cb-glass-card">
+            <h3 class="cb-subhead"><Bi it="Metafora visiva" en="Visual metaphor" /></h3>
+            <p class="cb-para"><Bi it="Gli aggettivi diventano pulizia domestica e detersivo." en="The adjectives become household cleaning and detergent." /></p>
+          </div>
+          <div class="cb-glass-card">
+            <h3 class="cb-subhead"><Bi it="Un'esplosione di freschezza" en="An explosion of freshness" /></h3>
+            <p class="cb-para"><Bi it="Il teatro diventa un'azione igienizzante: un vortice di energia pulita e brillante." en="Theatre becomes a sanitising action: a vortex of clean, brilliant energy." /></p>
+          </div>
+        </div>
+      </div>
+      <figure class="cb-fig cb-fig-tilt-r">
+        <img src={img('story-feature.jpg')} alt="Corti Brillanti Instagram story, actor in the spray" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  {/* ── 02 · THE SPRAY BOTTLE: dettaglio etichetta inclinato a
+        sinistra, testo a destra ──────────────────────────────── */}
+  <section class="cb-page">
+    <div class="cb-kicker-row">
+      <p class="cs-section-kicker">02&nbsp;&nbsp;<Bi it="IL FLACONE SPRAY" en="THE SPRAY BOTTLE" /></p>
+    </div>
+    <div class="cb-bottle">
+      <figure class="cb-fig cb-fig-tilt-l">
+        <img src={img('bottle-label.jpg')} alt="Spray bottle label detail, the reaper mascot" loading="lazy" />
+      </figure>
+      <div class="cb-bottle-text">
+        <h2 class="cs-section-heading cb-heading-big"><Bi it="Il cuore del design." en="The heart of the design." /></h2>
+        <div class="cb-notes">
+          <div>
+            <h3 class="cb-subhead"><Bi it="Il flacone su misura" en="The custom bottle" /></h3>
+            <p class="cb-para"><Bi it="Un flacone spray illustrato con un'etichetta su misura con la mascotte-mietitore della compagnia: il grilletto dell'intera composizione." en="An illustrated spray bottle with a custom label carrying the company's reaper mascot: the trigger of the whole composition." /></p>
+          </div>
+          <div>
+            <h3 class="cb-subhead"><Bi it="Lo spruzzo dinamico" en="The dynamic spray" /></h3>
+            <p class="cb-para"><Bi it="Gli attori vengono proiettati fuori dall'ugello, protagonisti dell'effervescenza." en="The actors are projected out of the nozzle, protagonists of the effervescence." /></p>
+          </div>
+          <div>
+            <h3 class="cb-subhead"><Bi it="Energia visiva" en="Visual energy" /></h3>
+            <p class="cb-para"><Bi it="Un effetto pop-up, quasi 3D, che cattura l'occhio a colpo d'occhio." en="A pop-up, almost 3D effect that catches the eye at a glance." /></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ── 03 · VISUAL LANGUAGE: quattro card 2x2, immagine sopra
+        e didascalia sotto, palette nativa ────────────────────── */}
+  <section class="cb-page">
+    <div class="cb-kicker-row">
+      <p class="cs-section-kicker">03&nbsp;&nbsp;<Bi it="LINGUAGGIO VISIVO" en="VISUAL LANGUAGE" /></p>
+    </div>
+    <h2 class="cs-section-heading cb-heading-big"><Bi it="Quattro pilastri, presi in prestito dalla cultura delle fanzine." en="Four pillars, borrowed from fanzine culture." /></h2>
+    <div class="cb-pillars">
+      <article class="cb-pillar">
+        <img src={img('pillar-cutout.jpg')} alt="Cut-out actor photo with white border and halftone" loading="lazy" />
+        <div class="cb-pillar-cap">
+          <h3 class="cb-subhead"><Bi it="Estetica ritagliata" en="Cut-out aesthetic" /></h3>
+          <p class="cb-para"><Bi it="Collage digitale con bordi bianchi netti, come se gli attori fossero ritagliati da una rivista con le forbici." en="Digital collage with sharp white borders, as if the actors were cut from a magazine with scissors." /></p>
+        </div>
+      </article>
+      <article class="cb-pillar">
+        <img src={img('pillar-halftone.jpg')} alt="Halftone texture close-up on an actor's face" loading="lazy" />
+        <div class="cb-pillar-cap">
+          <h3 class="cb-subhead"><Bi it="Texture mezzatinta" en="Halftone texture" /></h3>
+          <p class="cb-para"><Bi it="Un retino grossolano unifica foto scattate in condizioni diverse e dà una sensazione grezza, da stampa indipendente." en="A coarse retina pattern unifies photos shot in different conditions and gives a raw, independent-print feel." /></p>
+        </div>
+      </article>
+      <article class="cb-pillar">
+        <img src={img('pillar-lettering.jpg')} alt="Hand-drawn multicolour lettering of the poster title" loading="lazy" />
+        <div class="cb-pillar-cap">
+          <h3 class="cb-subhead"><Bi it="Lettering giocoso" en="Playful lettering" /></h3>
+          <p class="cb-para"><Bi it="Lettere disegnate a mano, ognuna in un diverso colore primario acceso, incorniciate da scintille e stelle." en="Hand-drawn letters, each in a different bold primary colour, framed by sparkles and stars." /></p>
+        </div>
+      </article>
+      <article class="cb-pillar">
+        <div class="cb-palette" role="img" aria-label="Colour palette: deep blue, cream, red, yellow, cyan, green">
+          <div class="cb-palette-tall" style="background:#154797;color:#fff"><span>#154797</span></div>
+          <div class="cb-palette-tall" style="background:#FFFDF7;color:#154797"><span>#FFFDF7</span></div>
+          <div class="cb-palette-quad">
+            <div style="background:#E52537"></div>
+            <div style="background:#F5C518"></div>
+            <div style="background:#2CB5E8"></div>
+            <div style="background:#14953F"></div>
+          </div>
+        </div>
+        <div class="cb-pillar-cap">
+          <h3 class="cb-subhead"><Bi it="Contrasto cromatico" en="Chromatic contrast" /></h3>
+          <p class="cb-para"><Bi it="Un fondo blu profondo fa risaltare l'esplosione crema e il lettering saturo." en="A deep blue ground lets the cream explosion and the saturated lettering pop." /></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  {/* ── 04 · THE CAST, ONE STORY EACH: titolo a sinistra, nota a
+        destra, quattro storie in fila ────────────────────────── */}
+  <section class="cb-page">
+    <div class="cb-kicker-row">
+      <p class="cs-section-kicker">04&nbsp;&nbsp;<Bi it="IL CAST, UNA STORIA A TESTA" en="THE CAST, ONE STORY EACH" /></p>
+    </div>
+    <div class="cb-head-row">
+      <h2 class="cs-section-heading cb-heading-big"><Bi it="Il manifesto, tagliato per Instagram." en="The poster, cut for Instagram." /></h2>
+      <p class="cb-para cb-head-note"><Bi it="La stessa nuvola e lo stesso flacone incorniciano ogni storia; cambia solo l'attore nello spruzzo, così la serie si legge come un insieme." en="The same cloud and bottle frame every story; only the actor in the spray changes, so the series reads as a set." /></p>
+    </div>
+    <div class="cb-stories">
+      <figure class="cb-fig cb-story cb-story-a"><img src={img('story-1.jpg')} alt="Instagram story 1, actor in the spray" loading="lazy" /></figure>
+      <figure class="cb-fig cb-story cb-story-b"><img src={img('story-2.jpg')} alt="Instagram story 2, actor in the spray" loading="lazy" /></figure>
+      <figure class="cb-fig cb-story cb-story-a"><img src={img('story-3.jpg')} alt="Instagram story 3, actor in the spray" loading="lazy" /></figure>
+      <figure class="cb-fig cb-story cb-story-b"><img src={img('story-4.jpg')} alt="Instagram story 4, actor in the spray" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  {/* ── Quote in box vetro, come nel modulo ──────────────────── */}
+  <section class="cb-page cb-quote-page">
+    <figure class="cb-quote">
+      <blockquote class="cb-quote-text"><Bi it="«Il teatro diventa un'azione igienizzante, un'esplosione di freschezza scenica.»" en={'"Theatre becomes a sanitising action, an explosion of scenic freshness."'} /></blockquote>
+      <figcaption class="cb-quote-attr"><Bi it="CONCETTO VISIVO" en="VISUAL CONCEPT" /></figcaption>
+    </figure>
+  </section>
+
+  {/* ── Chiusura: thanks, LELEVISIONE, riga meta ─────────────── */}
+  <section class="cb-page cb-closing">
+    <p class="cb-thanks"><Bi it="GRAZIE PER L'ATTENZIONE" en="THANKS FOR WATCHING" /></p>
+    <p class="cb-lelevisione">LELEVISIONE</p>
+    <dl class="cb-closing-meta">
+      <div>
+        <dt>DESIGN</dt>
+        <dd>Gabriele Ruffini</dd>
+      </div>
+      <div>
+        <dt><Bi it="SPETTACOLO" en="SHOW" /></dt>
+        <dd><Bi it="30 gennaio 2026, Teatro Nieri, Ponte a Moriano (LU)" en="30 January 2026, Teatro Nieri, Ponte a Moriano (LU)" /></dd>
+      </div>
+      <div>
+        <dt>PORTFOLIO</dt>
+        <dd>lelevisione.github.io</dd>
+      </div>
+      <div>
+        <dt><Bi it="CONTATTI" en="CONTACT" /></dt>
+        <dd>gabrieleruffini@icloud.com</dd>
+      </div>
+    </dl>
+  </section>
+</div>

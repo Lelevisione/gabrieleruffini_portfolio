@@ -670,7 +670,8 @@ html[data-lang='it'] .t-en { display: none; }
   .head-pills { background: rgba(250, 246, 236, 0.94); }
 }
 .head-pill { display: inline-flex; align-items: center; gap: 7px; }
-.head-pill svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+.head-pill svg { width: 14px; height: 14px; fill: #e6007e; flex: none; } /* icona rosa da inattivo, leggibile sul glass matte */
+.head-pill.is-active svg { fill: currentColor; }
 
 /* ════════════════════════════════════════════════════════════════
    Widget retro: estetica identica al portfolio attuale.

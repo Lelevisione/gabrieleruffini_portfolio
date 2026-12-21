@@ -1,0 +1,246 @@
+/* Corti Brillanti: l'unico modulo lungo della presentazione Behance
+   ricreato dentro la cornice scura delle case study, stesso metodo di
+   Croccantissimo. Ogni .cb-page replica l'impaginazione interna della
+   sezione (colonne, proporzioni, card vetro, inclinazioni); tipografia
+   e grandezze sono quelle delle case study. Su mobile tutto si impila
+   in ordine di lettura. Accenti: --cs-a ciano #2CB5E8, --cs-b azzurro
+   chiaro #93D8F6, dai colori del manifesto. */
+
+.cb {
+  position: relative;
+  z-index: 2;
+}
+
+.cb-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3rem clamp(1.2rem, 5vw, 3rem) 3.4rem;
+  border-top: 1px solid color-mix(in srgb, var(--cs-a) 22%, transparent);
+}
+
+/* Kicker con riga che si allunga, come nel modulo */
+.cb-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin-bottom: 2.6rem;
+}
+.cb-kicker-row .cs-section-kicker { margin: 0; white-space: nowrap; }
+.cb-kicker-row::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid color-mix(in srgb, #f2ecff 28%, transparent);
+}
+
+.cb-heading-big { max-width: 92%; }
+
+.cb-para {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, #f2ecff 85%, transparent);
+}
+
+.cb-subhead {
+  margin: 0 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cb-fig { margin: 0; min-width: 0; }
+.cb-fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.65);
+}
+/* Inclinazioni come nella presentazione */
+.cb-fig-tilt-r { transform: rotate(1.8deg); }
+.cb-fig-tilt-l { transform: rotate(-2deg); }
+
+/* Card vetro (sezione 01 e didascalie sezione 03) */
+.cb-glass-card {
+  border: 1px solid color-mix(in srgb, #f2ecff 32%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, #ffffff 7%, transparent);
+  padding: 1.15rem 1.4rem 1.25rem;
+}
+
+/* 01 · Concept: testo+card a sinistra, storia a destra */
+.cb-concept {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: start;
+}
+.cb-concept-text .cb-para { max-width: 620px; }
+.cb-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 2.2rem;
+}
+.cb-concept .cb-fig { max-width: 400px; justify-self: end; width: 100%; }
+
+/* 02 · Flacone: immagine a sinistra, note a destra */
+.cb-bottle {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: start;
+}
+.cb-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 2.2rem;
+}
+
+/* 03 · Pilastri 2x2 */
+.cb-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 2.8rem;
+  align-items: start;
+}
+.cb-pillar {
+  border: 1px solid color-mix(in srgb, #f2ecff 32%, transparent);
+  border-radius: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, #ffffff 7%, transparent);
+}
+.cb-pillar > img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 589 / 361;
+  object-fit: cover;
+}
+.cb-pillar-cap { padding: 1.25rem 1.5rem 1.45rem; }
+
+/* Palette nativa: due colonne alte + quadrato 2x2, come nel modulo */
+.cb-palette {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  aspect-ratio: 589 / 361;
+}
+.cb-palette-tall {
+  position: relative;
+}
+.cb-palette-tall span {
+  position: absolute;
+  left: 0.9rem;
+  bottom: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.cb-palette-quad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+/* 04 · Storie: testata con nota a destra, quattro storie in fila */
+.cb-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(1.6rem, 5vw, 4rem);
+}
+.cb-head-note { max-width: 430px; padding-top: 0.4rem; }
+.cb-stories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.9rem, 2.6vw, 1.8rem);
+  margin-top: 2.8rem;
+  align-items: start;
+}
+.cb-story-a { transform: rotate(-1deg); }
+.cb-story-b { transform: rotate(0.8deg); }
+
+/* Quote in box vetro centrata */
+.cb-quote {
+  margin: 0;
+  border: 1px solid color-mix(in srgb, #f2ecff 32%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, #ffffff 7%, transparent);
+  padding: clamp(2.2rem, 6vw, 3.6rem) clamp(1.4rem, 6vw, 4rem);
+  text-align: center;
+}
+.cb-quote-text {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: #fff;
+}
+.cb-quote-attr {
+  margin-top: 1.6rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cs-b);
+}
+
+/* Chiusura */
+.cb-closing { text-align: center; }
+.cb-thanks {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 70%, transparent);
+}
+.cb-lelevisione {
+  margin: 1.8rem 0 0;
+  font-family: 'Press Start 2P', 'Tahoma', monospace;
+  font-size: clamp(1.3rem, 4.6vw, 2.6rem);
+  line-height: 1.3;
+  color: #fff;
+  text-shadow:
+    3px 0 0 color-mix(in srgb, var(--cs-a) 85%, transparent),
+    -3px 0 0 color-mix(in srgb, #e5258f 75%, transparent);
+  overflow-wrap: anywhere;
+}
+.cb-closing-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+  margin: 3.4rem 0 0;
+  text-align: left;
+}
+.cb-closing-meta dt {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 60%, transparent);
+  margin-bottom: 0.55rem;
+}
+.cb-closing-meta dd {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, #f2ecff 88%, transparent);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+  .cb-kicker-row .cs-section-kicker { white-space: normal; }
+  .cb-concept, .cb-bottle, .cb-pillars {
+    grid-template-columns: 1fr;
+  }
+  .cb-concept .cb-fig { justify-self: start; }
+  .cb-head-row { flex-direction: column; }
+  .cb-stories { grid-template-columns: 1fr 1fr; }
+  .cb-closing-meta { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .cb-closing-meta { grid-template-columns: 1fr; }
+}
