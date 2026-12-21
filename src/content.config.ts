@@ -87,12 +87,47 @@ const projects = defineCollection({
           .array(
             z.object({
               heading: z.string(),
+              // Etichetta piccola sopra l'heading (es. "01 · The Name"),
+              // per le case study ristrutturate come trasposizione di un
+              // documento editoriale pagina per pagina.
+              kicker: z.string().optional(),
               intro: z.string().optional(),
               stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
               items: z
-                .array(z.object({ icon: z.string(), title: z.string(), text: z.string() }))
+                .array(
+                  z.object({
+                    icon: z.string().optional(),
+                    title: z.string(),
+                    text: z.string(),
+                  }),
+                )
                 .optional(),
               paragraphs: z.array(z.string()).optional(),
+              // Immagini grandi dentro la sezione, con didascalia.
+              // span full = tutta larghezza, half = due per riga.
+              media: z
+                .array(
+                  z.object({
+                    src: z.string(),
+                    alt: z.string().default(''),
+                    caption: z.string().optional(),
+                    span: z.enum(['full', 'half']).default('full'),
+                  }),
+                )
+                .optional(),
+              // Campioni colore (palette) renderizzati nativi.
+              swatches: z
+                .array(
+                  z.object({
+                    name: z.string(),
+                    hex: z.string(),
+                    rgb: z.string().optional(),
+                    role: z.string().optional(),
+                    text: z.string().optional(),
+                    ink: z.string().default('#141313'),
+                  }),
+                )
+                .optional(),
             }),
           )
           .default([]),

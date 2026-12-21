@@ -65,11 +65,22 @@ caseStudy:
   # rainbow: true               # titolo hero arcobaleno (progetti playful)
   sections:
     - heading: "The Idea"
+      # kicker: etichetta piccola sopra l'heading (opzionale), utile per
+      # case study lunghe in sequenza, es. "01 · The Name".
+      kicker: "01 · The Idea"
       intro: "Short intro to the section."
       items:
+        # icon è opzionale: senza, la card è solo titolo + testo.
         - { icon: "sparkles", title: "First point", text: "What it is and why it matters." }
-        - { icon: "eye", title: "Second point", text: "…" }
+        - { title: "Second point", text: "…" }
       paragraphs: ["Optional closing paragraph."]
+      # media: immagini grandi dentro la sezione, con didascalia.
+      # span full = tutta larghezza, half = due per riga.
+      media:
+        - { src: "/images/nome-progetto/dettaglio.jpg", alt: "…", caption: "Caption.", span: full }
+      # swatches: palette renderizzata nativa (nome, hex, ruolo, testo).
+      swatches:
+        - { name: "Carta", hex: "#E1E1E0", rgb: "225 225 224", role: "Background · 60%", text: "…", ink: "#141313" }
     - heading: "Numbers"
       stats:
         - { value: "20", label: "Standard Answers" }

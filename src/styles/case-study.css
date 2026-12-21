@@ -354,6 +354,84 @@ button.cs-back { cursor: pointer; font-family: 'Tahoma', 'Verdana', sans-serif; 
   color: color-mix(in srgb, #f2ecff 82%, transparent);
 }
 
+/* Kicker editoriale sopra l'heading (case study trasposte da documento). */
+.cs-section-kicker {
+  margin: 0 0 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cs-b);
+}
+
+/* Immagini grandi di sezione con didascalia: full = tutta larghezza,
+   half = due per riga (una su mobile stretto). */
+.cs-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+.cs-media-fig { margin: 0; min-width: 0; }
+.cs-media-fig--full { grid-column: 1 / -1; }
+.cs-media-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid color-mix(in srgb, var(--cs-a) 40%, transparent);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65),
+    0 0 44px -12px color-mix(in srgb, var(--cs-a) 45%, transparent);
+}
+.cs-media-caption {
+  margin-top: 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  color: color-mix(in srgb, #f2ecff 62%, transparent);
+}
+@media (max-width: 560px) {
+  .cs-media { grid-template-columns: 1fr; }
+}
+
+/* Palette nativa: campioni colore con nome, ruolo, hex. */
+.cs-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.8rem;
+}
+.cs-swatch {
+  padding: 1rem 1rem 0.9rem;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+}
+.cs-swatch-name { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.cs-swatch-role {
+  margin: 0.25rem 0 0;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.cs-swatch-text { margin: 0.7rem 0 0; font-size: 0.78rem; line-height: 1.55; }
+.cs-swatch-hex {
+  margin: auto 0 0;
+  padding-top: 1rem;
+  font-family: 'Cascadia Mono', 'Courier New', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.cs-swatch-rgb {
+  margin: 0.15rem 0 0;
+  font-family: 'Cascadia Mono', 'Courier New', monospace;
+  font-size: 0.68rem;
+  opacity: 0.75;
+}
+
 /* Icon + title + text cards, used for the Experience steps, Visual Language
    pillars, micro-interactions, future iterations, etc. */
 .cs-items {

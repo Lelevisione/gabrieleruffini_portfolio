@@ -91,6 +91,7 @@ const img = (path: string) => `${base}${path.replace(/^\//, '')}`;
 
           {cs.sections.map((section: any) => (
             <section class="cs-section">
+              {section.kicker && <p class="cs-section-kicker">{section.kicker}</p>}
               <h2 class="cs-section-heading">{section.heading}</h2>
               {section.intro && <p class="cs-section-intro">{section.intro}</p>}
 
@@ -109,10 +110,12 @@ const img = (path: string) => `${base}${path.replace(/^\//, '')}`;
                 <div class="cs-items">
                   {section.items.map((it: any) => (
                     <div class="cs-item">
-                      <span
-                        class="cs-item-icon"
-                        style={`--icon: url(${base}assets/icons/pixelart/${it.icon}.svg)`}
-                      />
+                      {it.icon && (
+                        <span
+                          class="cs-item-icon"
+                          style={`--icon: url(${base}assets/icons/pixelart/${it.icon}.svg)`}
+                        />
+                      )}
                       <h3 class="cs-item-title">{it.title}</h3>
                       <p class="cs-item-text">{it.text}</p>
                     </div>
@@ -121,6 +124,31 @@ const img = (path: string) => `${base}${path.replace(/^\//, '')}`;
               )}
 
               {section.paragraphs?.map((para: string) => <p class="cs-section-para">{para}</p>)}
+
+              {section.swatches && (
+                <div class="cs-swatches">
+                  {section.swatches.map((s: any) => (
+                    <div class="cs-swatch" style={`background: ${s.hex}; color: ${s.ink}`}>
+                      <p class="cs-swatch-name">{s.name}</p>
+                      {s.role && <p class="cs-swatch-role">{s.role}</p>}
+                      {s.text && <p class="cs-swatch-text">{s.text}</p>}
+                      <p class="cs-swatch-hex">{s.hex}</p>
+                      {s.rgb && <p class="cs-swatch-rgb">RGB {s.rgb}</p>}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {section.media && (
+                <div class="cs-media">
+                  {section.media.map((m: any) => (
+                    <figure class={`cs-media-fig cs-media-fig--${m.span ?? 'full'}`}>
+                      <img src={img(m.src)} alt={m.alt ?? ''} class="cs-media-img" loading="lazy" />
+                      {m.caption && <figcaption class="cs-media-caption">{m.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              )}
             </section>
           ))}
 

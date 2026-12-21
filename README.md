@@ -46,6 +46,11 @@ Un progetto = **un file**. Non devi toccare layout, griglia o filtri.
 4. Compila il blocco `caseStudy:` nel frontmatter (vedi `_template.md`):
    eyebrow, tagline, meta, cover, galleria, sezioni con item/stats,
    quote e tool. La pagina progetto si genera identica per tutti.
+   Per case study lunghe (es. trasposizione di una presentazione) le
+   sezioni accettano anche `kicker`, `media` (immagini grandi con
+   didascalia, `span: full|half`) e `swatches` (palette nativa);
+   l'`icon` degli item è opzionale. Esempio completo:
+   `src/content/projects/realta-giustificata.md`.
 5. Fatto: tile nella bento, pagina progetto e — se la categoria è nuova —
    pillola filtro compaiono automaticamente.
 
