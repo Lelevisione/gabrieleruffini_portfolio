@@ -327,16 +327,14 @@ html[data-lang='it'] .t-en { display: none; }
 }
 /* Filtro con pochi progetti: griglia statica centrata, niente cloni */
 .bento.is-static { cursor: default; }
-.bento.is-static .bento-track { padding-top: 0; height: 100%; }
+.bento.is-static .bento-track { height: 100%; }
 .bento.is-static .bento-set.is-clone { display: none; }
 .bento.is-static .bento-set {
-  grid-template-columns: repeat(auto-fit, minmax(230px, 320px));
-  gap: var(--gap);
-  justify-content: center;
+  /* Stessa griglia e stessa misura card della vista completa:
+     cambia solo che non scorre e non ha cloni. */
+  grid-template-columns: repeat(3, 1fr);
   align-content: center;
   min-height: 100%;
-  padding-top: 96px;
-  padding-bottom: var(--gap);
 }
 
 
