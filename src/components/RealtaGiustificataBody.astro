@@ -1,0 +1,416 @@
+---
+// Corpo della case study Realtà Giustificata: le 16 pagine della
+// presentazione brand identity (PDF, dicembre 2026) ricreate una a una
+// dentro la cornice scura delle case study. Ogni sezione replica
+// l'impaginazione interna della pagina corrispondente: posizioni,
+// proporzioni testo/immagine, griglie e accoppiamenti come nel PDF.
+// Tipografia e grandezze sono quelle delle case study (Press Start 2P
+// per i titoli, Tahoma per i testi). Testi esatti dal PDF in italiano,
+// inglese fedele e completo col toggle EN/IT del sito.
+// Immagini ritagliate pulite; loghi e stella hanno lo sfondo carta
+// rimosso (versioni *-dark.webp, inchiostro invertito in carta per
+// leggersi sul fondo scuro). Mockup applicazioni/merch generati con
+// AI, dichiarati come nel PDF.
+import Bi from './Bi.astro';
+
+interface Props {
+  base: string;
+}
+const { base } = Astro.props;
+const img = (name: string) => `${base}images/realta-giustificata/${name}`;
+---
+
+<div class="rg">
+  {/* ── Pagina 01 / 16 · Copertina ─────────────────────────────── */}
+  <section class="rg-page rg-p1">
+    <img class="rg-p1-logo" src={img('cover-brand-dark.webp')} alt="Realtà Giustificata" loading="lazy" />
+    <div class="rg-p1-meta">
+      <span>BRAND IDENTITY</span>
+      <span class="rg-p1-meta-c"><Bi it="NEWSLETTER SETTIMANALE · GRAPHIC, XR & GAME DESIGN" en="WEEKLY NEWSLETTER · GRAPHIC, XR & GAME DESIGN" /></span>
+      <span class="rg-p1-meta-r"><Bi it="GABRIELE · DICEMBRE 2026" en="GABRIELE · DECEMBER 2026" /></span>
+    </div>
+    <div class="rg-p1-bottom">
+      <p class="rg-closing-line"><Bi it="Progetto modi di guardare." en="I design ways of looking." /></p>
+      <p class="rg-segni"><Bi it="SEGNI · SOGLIE · LIVELLI" en="SIGNS · THRESHOLDS · LEVELS" /></p>
+    </div>
+  </section>
+
+  {/* ── Pagina 02 / 16 · IL NOME ───────────────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span><Bi it="IL NOME" en="THE NAME" /></span><span>02 / 16</span></header>
+    <p class="cs-section-kicker"><Bi it="01 — IL NOME È GIÀ IL PROGRAMMA" en="01 — THE NAME IS ALREADY THE PROGRAMME" /></p>
+    <h2 class="cs-section-heading rg-heading-wide"><Bi it="Tra la pagina che si allinea e il mondo che si lascia annotare." en="Between the page that aligns itself and the world that lets itself be annotated." /></h2>
+    <div class="rg-cols-2">
+      <div class="rg-col-rule">
+        <h3 class="rg-subhead">Giustificata</h3>
+        <p class="rg-para rg-justified"><Bi it="Chiedi alle righe di allinearsi da entrambi i lati, anche se gli spazi tra le parole devono allargarsi e stringersi. La pagina diventa un blocco compatto, quasi un muro tirato su con le lettere: le cose stanno al loro posto." en="Ask the lines to align on both sides, even if the spaces between words have to widen and narrow. The page becomes a compact block, almost a wall built with letters: things stay in their place." /></p>
+      </div>
+      <div class="rg-col-rule">
+        <h3 class="rg-subhead"><Bi it="Realtà (aumentata)" en="Realtà (augmented)" /></h3>
+        <p class="rg-para rg-justified"><Bi it="Sopra le cose che già esistono si aggiunge un altro strato di etichette, frecce, personaggi e regole. Il mondo resta quello di prima, ma va letto due volte: per quello che è e per quello che qualcuno ci ha scritto sopra." en="On top of things that already exist, another layer is added: labels, arrows, characters and rules. The world stays the same, but it has to be read twice: for what it is, and for what someone has written over it." /></p>
+      </div>
+    </div>
+    <p class="rg-closing-line rg-mt"><Bi it="Realtà Giustificata sta in mezzo a queste due tentazioni." en="Realtà Giustificata stands between these two temptations." /></p>
+    <span class="rg-bar" aria-hidden="true"></span>
+  </section>
+
+  {/* ── Pagina 03 / 16 · CHI SCRIVE ────────────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span><Bi it="CHI SCRIVE" en="WHO WRITES" /></span><span>03 / 16</span></header>
+    <div class="rg-p3">
+      <div class="rg-p3-text">
+        <p class="cs-section-kicker"><Bi it="02 — LA VOCE FUORI CAMPO" en="02 — THE VOICE-OVER" /></p>
+        <h2 class="cs-section-heading"><Bi it="Sono Gabriele." en="I am Gabriele." /></h2>
+        <p class="rg-para rg-justified"><Bi it="Ho studiato storia dell’arte e Informatica Umanistica e lavoro tra musei, graphic design e ambienti virtuali. Da un po’ mi accorgo che queste tre cose si somigliano molto più di quanto sembri: in tutti e tre i casi qualcuno decide dove cade l’occhio, dove sta il corpo e che cosa una persona capisce mentre attraversa una soglia." en="I studied art history and digital humanities, and I work between museums, graphic design and virtual environments. For a while now I have noticed that these three things resemble each other far more than they seem to: in all three cases, someone decides where the eye falls, where the body stands, and what a person understands while crossing a threshold." /></p>
+        <p class="rg-closing-line rg-p3-quote"><Bi it="Una didascalia museale è già un’interfaccia; un percorso espositivo è un livello di gioco con regole che nessuno ti spiega." en="A museum caption is already an interface; an exhibition route is a game level with rules nobody explains to you." /></p>
+        <span class="rg-bar" aria-hidden="true"></span>
+      </div>
+      <figure class="rg-p3-fig">
+        <img src={img('gabriele-portrait-crop.jpg')} alt="Gabriele, voce fuori campo" loading="lazy" />
+        <figcaption><Bi it="GABRIELE · VOCE FUORI CAMPO" en="GABRIELE · THE VOICE-OVER" /></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {/* ── Pagina 04 / 16 · IL TERRITORIO ─────────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span><Bi it="IL TERRITORIO" en="THE TERRITORY" /></span><span>04 / 16</span></header>
+    <p class="cs-section-kicker rg-kicker-aura"><Bi it="03 — TRE MESTIERI, UNO STESSO GESTO" en="03 — THREE TRADES, ONE SAME GESTURE" /></p>
+    <h2 class="cs-section-heading rg-heading-wide"><Bi it="Come succede che le immagini diventino spazi, e che gli spazi comincino a comportarsi come giochi?" en="How do images become spaces, and spaces start behaving like games?" /></h2>
+    <div class="rg-cols-3 rg-mt-lg">
+      <div class="rg-trade">
+        <span class="rg-trade-bar rg-bg-aura" aria-hidden="true"></span>
+        <p class="rg-label"><Bi it="01 / SEGNI" en="01 / SIGNS" /></p>
+        <h3 class="rg-subhead">Graphic design</h3>
+        <p class="rg-trade-line"><Bi it="Decide dove cade l’occhio." en="Decides where the eye falls." /></p>
+        <p class="rg-para"><Bi it="Tutto quello che si legge: dalle identità visive alle interfacce." en="Everything that is read: from visual identities to interfaces." /></p>
+      </div>
+      <div class="rg-trade">
+        <span class="rg-trade-bar rg-bg-segnale" aria-hidden="true"></span>
+        <p class="rg-label"><Bi it="02 / SOGLIE" en="02 / THRESHOLDS" /></p>
+        <h3 class="rg-subhead">XR design</h3>
+        <p class="rg-trade-line"><Bi it="Decide dove sta il corpo." en="Decides where the body stands." /></p>
+        <p class="rg-para"><Bi it="Tutto quello che si attraversa: dai musei agli ambienti immersivi." en="Everything that is crossed: from museums to immersive environments." /></p>
+      </div>
+      <div class="rg-trade">
+        <span class="rg-trade-bar rg-bg-carta" aria-hidden="true"></span>
+        <p class="rg-label"><Bi it="03 / LIVELLI" en="03 / LEVELS" /></p>
+        <h3 class="rg-subhead">Game design</h3>
+        <p class="rg-trade-line"><Bi it="Decide cosa una persona capisce." en="Decides what a person understands." /></p>
+        <p class="rg-para"><Bi it="Tutto quello che si impara giocando, comprese le regole che nessuno ha scritto." en="Everything learned by playing, including the rules nobody wrote down." /></p>
+      </div>
+    </div>
+    <span class="rg-bar rg-bar-aura" aria-hidden="true"></span>
+  </section>
+
+  {/* ── Pagina 05 / 16 · LOGOTIPO ──────────────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span><Bi it="LOGOTIPO" en="WORDMARK" /></span><span>05 / 16</span></header>
+    <p class="cs-section-kicker"><Bi it="04 — IL LOGOTIPO" en="04 — THE WORDMARK" /></p>
+    <h2 class="cs-section-heading rg-heading-narrow"><Bi it="Una riga che si allarga per far tornare il blocco." en="A line that widens to make the block come back." /></h2>
+    <div class="rg-p5 rg-mt-lg">
+      <figure class="rg-p5-fig">
+        <img src={img('wordmark-anatomy-dark.webp')} alt="Logotipo con allineamento sinistro e destro" loading="lazy" />
+      </figure>
+      <div class="rg-p5-notes">
+        <div class="rg-col-rule">
+          <p class="rg-label"><Bi it="A — LA BARRA" en="A — THE BAR" /></p>
+          <p class="rg-para"><Bi it="È lo spazio di giustificazione reso visibile: allunga “Realtà” fino alla larghezza di “Giustificata”, come le parole che si stirano per chiudere la riga." en="It is the justification space made visible: it stretches “Realtà” to the width of “Giustificata”, like words stretching to close the line." /></p>
+        </div>
+        <div class="rg-col-rule">
+          <p class="rg-label"><Bi it="B — IL CARATTERE" en="B — THE TYPEFACE" /></p>
+          <p class="rg-para"><Bi it="GC Godthem Bold, interlinea stretta, nessuna spaziatura aggiunta: un blocco compatto, quasi un muro di lettere." en="GC Godthem Bold, tight leading, no added spacing: a compact block, almost a wall of letters." /></p>
+        </div>
+      </div>
+    </div>
+    <span class="rg-bar" aria-hidden="true"></span>
+  </section>
+
+  {/* ── Pagina 06 / 16 · IL SEGNO ──────────────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span><Bi it="IL SEGNO" en="THE SIGN" /></span><span>06 / 16</span></header>
+    <div class="rg-p6">
+      <div class="rg-p6-text">
+        <p class="cs-section-kicker"><Bi it="05 — LO STRATO AUMENTATO" en="05 — THE AUGMENTED LAYER" /></p>
+        <h2 class="cs-section-heading"><Bi it="Sotto le lettere, un’aura che non sta ferma." en="Under the letters, an aura that will not sit still." /></h2>
+        <p class="rg-para rg-justified"><Bi it="La stella di rumore giallo e rosso è l’annotazione sopra il mondo: non ha contorni netti, vibra come un segnale, come un’immagine che sta per diventare spazio. Le sue cinque punte si allungano oltre il bordo e invitano a entrare." en="The star of yellow and red noise is the annotation over the world: it has no sharp outline, it vibrates like a signal, like an image about to become space. Its five points stretch beyond the edge and invite you in." /></p>
+        <div class="rg-col-rule rg-p6-note">
+          <p class="rg-label"><Bi it="IL MARCHIO RIDOTTO" en="THE REDUCED MARK" /></p>
+          <p class="rg-para"><Bi it="Barra + stella bastano da sole: è la firma minima di Realtà Giustificata per avatar, favicon, separatori tra le storie e chiusura di ogni numero." en="Bar plus star are enough on their own: it is the minimal signature of Realtà Giustificata, for avatars, favicons, separators between stories, and the closing of every issue." /></p>
+        </div>
+      </div>
+      <figure class="rg-p6-fig">
+        <img src={img('noise-star-dark.webp')} alt="La stella di rumore giallo e rosso con la barra" loading="lazy" />
+      </figure>
+    </div>
+    <span class="rg-bar" aria-hidden="true"></span>
+  </section>
+
+  {/* ── Pagina 07 / 16 · VARIANTI ──────────────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span><Bi it="VARIANTI" en="VARIANTS" /></span><span>07 / 16</span></header>
+    <p class="cs-section-kicker"><Bi it="06 — SISTEMA DI LOGHI" en="06 — LOGO SYSTEM" /></p>
+    <h2 class="cs-section-heading rg-heading-wide"><Bi it="Tre formati, una sola riga giustificata." en="Three formats, one justified line." /></h2>
+    <div class="rg-p7 rg-mt-lg">
+      <figure class="rg-fig">
+        <img src={img('logo-square-dark.webp')} alt="Logo quadrato" loading="lazy" />
+        <figcaption>
+          <span class="rg-cap-label"><Bi it="LOGO QUADRATO" en="SQUARE LOGO" /></span>
+          <Bi it="Avatar della newsletter e dei profili, immagine di condivisione." en="Newsletter and profile avatar, share image." />
+        </figcaption>
+      </figure>
+      <figure class="rg-fig">
+        <img src={img('logo-horizontal-dark.webp')} alt="Logotipo orizzontale" loading="lazy" />
+        <figcaption>
+          <span class="rg-cap-label"><Bi it="LOGOTIPO ORIZZONTALE" en="HORIZONTAL WORDMARK" /></span>
+          <Bi it="Testata della newsletter, banner dei profili, firma in chiusura di presentazioni." en="Newsletter header, profile banners, closing signature in presentations." />
+        </figcaption>
+      </figure>
+      <figure class="rg-fig">
+        <img src={img('mark-sizes-dark.webp')} alt="Il marchio a 96, 64 e 32 pixel" loading="lazy" />
+        <figcaption>
+          <span class="rg-cap-label"><Bi it="MARCHIO" en="THE MARK" /></span>
+          <Bi it="Favicon, avatar piccoli, separatori." en="Favicon, small avatars, separators." />
+        </figcaption>
+      </figure>
+    </div>
+    <span class="rg-bar" aria-hidden="true"></span>
+  </section>
+
+  {/* ── Pagina 08 / 16 · VARIANTI COLORE ───────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span><Bi it="VARIANTI COLORE" en="COLOUR VARIANTS" /></span><span>08 / 16</span></header>
+    <div class="rg-p8">
+      <div class="rg-p8-text">
+        <p class="cs-section-kicker"><Bi it="07 — VARIANTI COLORE" en="07 — COLOUR VARIANTS" /></p>
+        <h2 class="cs-section-heading"><Bi it="Quando l’aura diventa piena." en="When the aura becomes solid." /></h2>
+        <p class="rg-para rg-justified"><Bi it="Accanto al logo con la stella di rumore, quattro versioni piatte: la stella diventa una forma netta e il logotipo si alleggerisce. Servono dove la texture non regge, cioè stampa, adesivi, merch, formati minuscoli, e quando serve un colore pieno." en="Next to the logo with the noise star, four flat versions: the star becomes a sharp shape and the wordmark lightens. They are for where texture does not hold, that is print, stickers, merch, tiny formats, and whenever a solid colour is needed." /></p>
+        <span class="rg-bar" aria-hidden="true"></span>
+      </div>
+      <div class="rg-p8-grid">
+        <figure class="rg-fig">
+          <img src={img('variant-a-dark.webp')} alt="Variante A, aura su carta" loading="lazy" />
+          <figcaption><span class="rg-cap-label"><Bi it="A — AURA SU CARTA" en="A — AURA ON CARTA" /></span><Bi it="La versione principale piatta." en="The main flat version." /></figcaption>
+        </figure>
+        <figure class="rg-fig">
+          <img src={img('variant-b.jpg')} alt="Variante B, segnale su nero" loading="lazy" />
+          <figcaption><span class="rg-cap-label"><Bi it="B — SEGNALE SU NERO" en="B — SEGNALE ON BLACK" /></span><Bi it="Fondi scuri, chiusure, notte." en="Dark backgrounds, closings, night." /></figcaption>
+        </figure>
+        <figure class="rg-fig">
+          <img src={img('variant-c-dark.webp')} alt="Variante C, contorno" loading="lazy" />
+          <figcaption><span class="rg-cap-label"><Bi it="C — CONTORNO" en="C — OUTLINE" /></span><Bi it="Un colore solo: timbri, incisioni, fax." en="One colour only: stamps, engravings, faxes." /></figcaption>
+        </figure>
+        <figure class="rg-fig">
+          <img src={img('variant-d.jpg')} alt="Variante D, negativo" loading="lazy" />
+          <figcaption><span class="rg-cap-label"><Bi it="D — NEGATIVO" en="D — NEGATIVE" /></span><Bi it="Massimo contrasto su nero." en="Maximum contrast on black." /></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Pagina 09 / 16 · COLORE ────────────────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span><Bi it="COLORE" en="COLOUR" /></span><span>09 / 16</span></header>
+    <p class="cs-section-kicker"><Bi it="08 — PALETTE" en="08 — PALETTE" /></p>
+    <h2 class="cs-section-heading rg-heading-wide"><Bi it="Carta, aura, segnale, inchiostro." en="Carta, aura, segnale, inchiostro." /></h2>
+    <div class="rg-p9 rg-mt-lg">
+      <div class="rg-swatch" style="background:#E1E1E0;color:#141313">
+        <p class="rg-swatch-name">Carta</p>
+        <p class="rg-swatch-role"><Bi it="FONDO · 60%" en="BACKGROUND · 60%" /></p>
+        <p class="rg-swatch-text"><Bi it="Il fondo. Una pagina neutra, non bianca: il mondo prima dell’annotazione." en="The background. A neutral page, not white: the world before the annotation." /></p>
+        <p class="rg-swatch-hex">#E1E1E0</p>
+        <p class="rg-swatch-rgb">RGB 225 225 224</p>
+      </div>
+      <div class="rg-swatch" style="background:#FFEA00;color:#141313">
+        <p class="rg-swatch-name">Aura</p>
+        <p class="rg-swatch-role"><Bi it="ACCENTO · 15%" en="ACCENT · 15%" /></p>
+        <p class="rg-swatch-text"><Bi it="Lo strato aumentato. Evidenzia, illumina, segnala cosa guardare." en="The augmented layer. It highlights, lights up, signals what to look at." /></p>
+        <p class="rg-swatch-hex">#FFEA00</p>
+        <p class="rg-swatch-rgb">RGB 255 234 0</p>
+      </div>
+      <div class="rg-swatch" style="background:#FF0000;color:#FFFFFF">
+        <p class="rg-swatch-name">Segnale</p>
+        <p class="rg-swatch-role"><Bi it="DETTAGLIO · 5%" en="DETAIL · 5%" /></p>
+        <p class="rg-swatch-text"><Bi it="Il rumore dentro l’aura. Note, date, predizioni, dettagli da non perdere." en="The noise inside the aura. Notes, dates, predictions, details not to miss." /></p>
+        <p class="rg-swatch-hex">#FF0000</p>
+        <p class="rg-swatch-rgb">RGB 255 0 0</p>
+      </div>
+      <div class="rg-swatch rg-swatch-ink" style="background:#141313;color:#E1E1E0">
+        <p class="rg-swatch-name">Inchiostro</p>
+        <p class="rg-swatch-role"><Bi it="TESTO · 20%" en="TEXT · 20%" /></p>
+        <p class="rg-swatch-text"><Bi it="Il testo giustificato. Logotipo, titoli, corpo del testo." en="The justified text. Wordmark, titles, body copy." /></p>
+        <p class="rg-swatch-hex">#141313</p>
+        <p class="rg-swatch-rgb">RGB 20 19 19</p>
+      </div>
+    </div>
+    <span class="rg-bar" aria-hidden="true"></span>
+  </section>
+
+  {/* ── Pagina 10 / 16 · TIPOGRAFIA ────────────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span><Bi it="TIPOGRAFIA" en="TYPOGRAPHY" /></span><span>10 / 16</span></header>
+    <p class="cs-section-kicker"><Bi it="09 — TIPOGRAFIA" en="09 — TYPOGRAPHY" /></p>
+    <div class="rg-p10">
+      <div class="rg-type-row">
+        <div><p class="rg-label">GC GODTHEM BOLD</p><p class="rg-type-use"><Bi it="Logotipo e titoli" en="Wordmark and titles" /></p></div>
+        <p class="rg-specimen rg-specimen-strong">Progetto modi di guardare</p>
+      </div>
+      <div class="rg-type-row">
+        <div><p class="rg-label">SPACE GROTESK</p><p class="rg-type-use"><Bi it="Testo, sommari, interfaccia" en="Body text, summaries, interface" /></p></div>
+        <p class="rg-specimen">Tre mestieri che si somigliano più di quanto sembri.</p>
+      </div>
+      <div class="rg-type-row">
+        <div><p class="rg-label">INSTRUMENT SERIF</p><p class="rg-type-use"><Bi it="Voce fuori campo, citazioni, Sibilla" en="Voice-over, quotations, Sibilla" /></p></div>
+        <p class="rg-specimen rg-specimen-serif">I segni parlano volentieri, ma sta a noi decidere quanto credergli.</p>
+      </div>
+      <div class="rg-type-row">
+        <div><p class="rg-label">CASCADIA MONO</p><p class="rg-type-use"><Bi it="Date, numeri, fonti, didascalie" en="Dates, numbers, sources, captions" /></p></div>
+        <p class="rg-specimen rg-specimen-mono"><Bi it="N° 000 · SEGNI · SOGLIE · LIVELLI" en="NO. 000 · SIGNS · THRESHOLDS · LEVELS" /></p>
+      </div>
+      <div class="rg-type-row rg-type-row-end" aria-hidden="true"></div>
+    </div>
+    <span class="rg-bar" aria-hidden="true"></span>
+  </section>
+
+  {/* ── Pagina 11 / 16 · IL FORMATO ────────────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span><Bi it="IL FORMATO" en="THE FORMAT" /></span><span>11 / 16</span></header>
+    <p class="cs-section-kicker"><Bi it="10 — ANATOMIA DI UN NUMERO" en="10 — ANATOMY OF AN ISSUE" /></p>
+    <h2 class="cs-section-heading rg-heading-wide"><Bi it="Ogni venerdì, una puntata." en="Every Friday, an episode." /></h2>
+    <div class="rg-p11 rg-mt-lg">
+      <div class="rg-anatomy">
+        <p class="rg-anatomy-num">01</p>
+        <p class="rg-label"><Bi it="APERTURA" en="OPENING" /></p>
+        <p class="rg-anatomy-title"><Bi it="Il tema della settimana" en="The theme of the week" /></p>
+        <p class="rg-para rg-anatomy-text"><Bi it="La voce fuori campo apre la puntata e dà il tono." en="The voice-over opens the episode and sets the tone." /></p>
+      </div>
+      <div class="rg-anatomy">
+        <p class="rg-anatomy-num">02</p>
+        <p class="rg-label"><Bi it="LE STORIE" en="THE STORIES" /></p>
+        <p class="rg-anatomy-title"><Bi it="Un gioco annunciato, un rebranding, una campagna in città, una tecnologia XR, un progetto di nicchia" en="An announced game, a rebranding, a city campaign, an XR technology, a niche project" /></p>
+        <p class="rg-para rg-anatomy-text"><Bi it="Notizie vere dai tre campi, raccontate come scene." en="True news from the three fields, told as scenes." /></p>
+      </div>
+      <div class="rg-anatomy">
+        <p class="rg-anatomy-num">03</p>
+        <p class="rg-label"><Bi it="IL FILO" en="THE THREAD" /></p>
+        <p class="rg-anatomy-title"><Bi it="Le linee tra i personaggi" en="The lines between the characters" /></p>
+        <p class="rg-para rg-anatomy-text"><Bi it="Le storie si scoprono a parlare della stessa cosa." en="The stories turn out to be talking about the same thing." /></p>
+      </div>
+      <div class="rg-anatomy rg-anatomy-sibilla">
+        <p class="rg-anatomy-num rg-num-segnale">04</p>
+        <p class="rg-label">SIBILLA GRAFICA</p>
+        <p class="rg-anatomy-title"><Bi it="Una predizione" en="A prediction" /></p>
+        <p class="rg-para rg-anatomy-text"><Bi it="Un trend futuro di grafica, branding o tipografia, datato e archiviato." en="A future trend in graphics, branding or typography, dated and archived." /></p>
+      </div>
+    </div>
+    <p class="rg-footnote"><Bi it="IN CODA: LE FONTI DELLA SETTIMANA, CON I LINK" en="AT THE END: THE SOURCES OF THE WEEK, WITH LINKS" /></p>
+    <span class="rg-bar" aria-hidden="true"></span>
+  </section>
+
+  {/* ── Pagina 12 / 16 · IL RACCONTO ───────────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span><Bi it="IL RACCONTO" en="THE STORY" /></span><span>12 / 16</span></header>
+    <p class="cs-section-kicker rg-kicker-aura"><Bi it="11 — PERSONAGGI DI UNA STAGIONE" en="11 — CHARACTERS OF A SEASON" /></p>
+    <h2 class="cs-section-heading rg-heading-wide"><Bi it="Brand, studi, tecnologie e giochi tornano di numero in numero." en="Brands, studios, technologies and games return from issue to issue." /></h2>
+    <div class="rg-p12 rg-mt-lg">
+      <div class="rg-p12-left">
+        <p class="rg-closing-line rg-yellow"><Bi it="Come nelle serie dei primi anni Duemila: una voce fuori campo tiene insieme le storie di tutti, e ogni tanto si scopre che stavano parlando della stessa cosa senza saperlo." en="As in early two-thousands series: a voice-over holds everyone’s stories together, and every so often it turns out they were talking about the same thing without knowing it." /></p>
+        <p class="rg-segni rg-p12-segni"><Bi it="SEGNI · SOGLIE · LIVELLI" en="SIGNS · THRESHOLDS · LEVELS" /></p>
+      </div>
+      <div class="rg-p12-cast">
+        <p class="rg-label"><Bi it="IL CAST DI OGNI STAGIONE" en="THE CAST OF EVERY SEASON" /></p>
+        <div class="rg-cast-row">
+          <p class="rg-cast-label"><Bi it="GIOCHI" en="GAMES" /></p>
+          <p class="rg-cast-text"><Bi it="annunci attesi · remake · giochi piccoli che hanno qualcosa da insegnare" en="expected announcements · remakes · small games with something to teach" /></p>
+        </div>
+        <div class="rg-cast-row">
+          <p class="rg-cast-label"><Bi it="BRAND & ISTITUZIONI" en="BRANDS & INSTITUTIONS" /></p>
+          <p class="rg-cast-text"><Bi it="rebranding · musei · campagne affisse in città" en="rebrandings · museums · campaigns posted around the city" /></p>
+        </div>
+        <div class="rg-cast-row">
+          <p class="rg-cast-label"><Bi it="STUDI" en="STUDIOS" /></p>
+          <p class="rg-cast-text"><Bi it="studi di design · fonderie · sviluppatori" en="design studios · type foundries · developers" /></p>
+        </div>
+        <div class="rg-cast-row">
+          <p class="rg-cast-label"><Bi it="TECNOLOGIE" en="TECHNOLOGIES" /></p>
+          <p class="rg-cast-text"><Bi it="visori · piattaforme XR · interfacce spaziali" en="headsets · XR platforms · spatial interfaces" /></p>
+        </div>
+      </div>
+    </div>
+    <span class="rg-bar rg-bar-aura" aria-hidden="true"></span>
+  </section>
+
+  {/* ── Pagina 13 / 16 · SIBILLA GRAFICA ───────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span>SIBILLA GRAFICA</span><span>13 / 16</span></header>
+    <div class="rg-p13">
+      <div class="rg-p13-text">
+        <p class="cs-section-kicker"><Bi it="12 — LA RUBRICA DI CHIUSURA" en="12 — THE CLOSING COLUMN" /></p>
+        <h2 class="cs-section-heading">Sibilla Grafica</h2>
+        <p class="rg-para rg-justified"><Bi it="Legge i segni emersi nel numero e prova a predire un trend della grafica, del branding o della tipografia. Le predizioni restano archiviate e datate: quando sarà passato abbastanza tempo torneremo a giudicarle insieme." en="She reads the signs that emerged in the issue and tries to predict a trend in graphics, branding or typography. Predictions stay archived and dated: when enough time has passed, we will come back and judge them together." /></p>
+        <p class="rg-closing-line rg-p13-quote"><Bi it="Una profezia che si lascia verificare è più interessante di una che si limita a suonare bene." en="A prophecy that lets itself be verified is more interesting than one that simply sounds good." /></p>
+        <span class="rg-bar" aria-hidden="true"></span>
+      </div>
+      <figure class="rg-p13-fig">
+        <img src={img('sibilla-card.jpg')} alt="Scheda predizione numero 001, stato in arrivo" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  {/* ── Pagina 14 / 16 · APPLICAZIONI ──────────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span><Bi it="APPLICAZIONI" en="APPLICATIONS" /></span><span>14 / 16</span></header>
+    <div class="rg-kicker-row">
+      <p class="cs-section-kicker"><Bi it="13 — DA LEGGERE, DA ASCOLTARE" en="13 — TO READ, TO LISTEN TO" /></p>
+      <p class="rg-ai-note"><Bi it="MOCKUP GENERATI CON AI · INDICATIVI" en="AI-GENERATED MOCKUPS · INDICATIVE" /></p>
+    </div>
+    <h2 class="cs-section-heading rg-heading-wide"><Bi it="La newsletter e la sua voce." en="The newsletter and its voice." /></h2>
+    <div class="rg-p14 rg-mt-lg">
+      <figure class="rg-fig rg-fig-photo">
+        <img src={img('application-substack.jpg')} alt="Substack, testata e pagina del numero" loading="lazy" />
+        <figcaption><span class="rg-cap-label"><Bi it="SUBSTACK · TESTATA E PAGINA DEL NUMERO" en="SUBSTACK · HEADER AND ISSUE PAGE" /></span></figcaption>
+      </figure>
+      <figure class="rg-fig rg-fig-photo">
+        <img src={img('application-podcast.jpg')} alt="Spotify, la newsletter come podcast" loading="lazy" />
+        <figcaption><span class="rg-cap-label"><Bi it="SPOTIFY · LA NEWSLETTER COME PODCAST" en="SPOTIFY · THE NEWSLETTER AS A PODCAST" /></span></figcaption>
+      </figure>
+    </div>
+    <span class="rg-bar" aria-hidden="true"></span>
+  </section>
+
+  {/* ── Pagina 15 / 16 · MERCH ─────────────────────────────────── */}
+  <section class="rg-page">
+    <header class="rg-folio"><span>REALTÀ GIUSTIFICATA — BRAND IDENTITY</span><span>MERCH</span><span>15 / 16</span></header>
+    <div class="rg-kicker-row">
+      <p class="cs-section-kicker"><Bi it="14 — MERCH" en="14 — MERCH" /></p>
+      <p class="rg-ai-note"><Bi it="MOCKUP GENERATI CON AI · INDICATIVI" en="AI-GENERATED MOCKUPS · INDICATIVE" /></p>
+    </div>
+    <h2 class="cs-section-heading rg-heading-wide"><Bi it="Da portare in giro." en="To carry around." /></h2>
+    <div class="rg-p15 rg-mt-lg">
+      <figure class="rg-fig rg-fig-photo">
+        <img src={img('merch-mugs.jpg')} alt="Mug, logo quadrato e marchio" loading="lazy" />
+        <figcaption><span class="rg-cap-label"><Bi it="MUG · LOGO QUADRATO E MARCHIO" en="MUG · SQUARE LOGO AND MARK" /></span></figcaption>
+      </figure>
+      <figure class="rg-fig rg-fig-photo">
+        <img src={img('merch-tote.jpg')} alt="Tote bag, logotipo orizzontale" loading="lazy" />
+        <figcaption><span class="rg-cap-label"><Bi it="TOTE BAG · LOGOTIPO ORIZZONTALE" en="TOTE BAG · HORIZONTAL WORDMARK" /></span></figcaption>
+      </figure>
+    </div>
+    <span class="rg-bar" aria-hidden="true"></span>
+  </section>
+
+  {/* ── Pagina 16 / 16 · Chiusura ──────────────────────────────── */}
+  <section class="rg-page rg-p16">
+    <div class="rg-p16-text">
+      <p class="rg-closing-line rg-p16-line"><Bi it="La realtà è allineata, e adesso proviamo a leggerla." en="Reality is aligned, now let us try to read it." /></p>
+      <div class="rg-col-rule rg-p16-meta">
+        <p class="rg-label"><Bi it="IL NUMERO ZERO È GIÀ ONLINE" en="ISSUE ZERO IS ALREADY ONLINE" /></p>
+        <p class="rg-segni"><Bi it="OGNI VENERDÌ UN NUOVO NUMERO" en="EVERY FRIDAY, A NEW ISSUE" /></p>
+      </div>
+      <p class="rg-footnote">GRAPHIC · XR · GAME DESIGN</p>
+    </div>
+    <figure class="rg-p16-fig">
+      <img src={img('closing-logo-dark.webp')} alt="Il logo completo con la stella di rumore" loading="lazy" />
+    </figure>
+  </section>
+</div>

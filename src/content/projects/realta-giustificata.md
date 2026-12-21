@@ -28,7 +28,9 @@ linkLabel_it: "Leggi la newsletter"
 description_en: "Brand identity for my weekly Substack newsletter on graphic, XR and game design, “Segni, soglie e livelli” (signs, thresholds, levels). The name is the programme: justified text, aligned on both sides, meets augmented reality, a layer of annotations over the world. A black justification bar stretches “Realtà” to the width of “Giustificata”, while a star of yellow-red noise vibrates underneath like a signal. Palette: Carta #E1E1E0, Aura #FFEA00, Segnale #FF0000, Inchiostro #141313; type: GC Godthem Bold, Space Grotesk, Instrument Serif, Cascadia Mono. Each issue connects the week's news like a voice-over, closing with Sibilla Grafica, a column of dated, archived predictions on graphics, branding and typography."
 description_it: "Identità visiva per la mia newsletter settimanale su Substack, dedicata a graphic, XR e game design, «Segni, soglie e livelli». Il nome è il programma: il testo giustificato, allineato da entrambi i lati, incontra la realtà aumentata, uno strato di annotazioni sopra il mondo. Una barra nera di giustificazione allunga «Realtà» fino alla larghezza di «Giustificata», mentre sotto vibra una stella di rumore giallo e rosso, come un segnale. Palette: Carta #E1E1E0, Aura #FFEA00, Segnale #FF0000, Inchiostro #141313; tipografia: GC Godthem Bold, Space Grotesk, Instrument Serif, Cascadia Mono. Ogni numero collega le notizie della settimana come una voce fuori campo e si chiude con Sibilla Grafica, rubrica di predizioni datate e archiviate su grafica, branding e tipografia."
 sample: false
-# Case study nuova, stessa struttura di quelle riciclate dal portfolio attuale.
+# Case study nuova: hero come le altre, corpo dedicato in
+# src/components/RealtaGiustificataBody.astro che replica pagina per
+# pagina l'impaginazione della presentazione brand identity.
 caseStudy:
   # Testi e immagini 1:1 dal PDF brand identity (16 pagine, dicembre 2026),
   # impaginati nel linguaggio case study attuale. Italiano esatto dal PDF,
@@ -58,7 +60,7 @@ caseStudy:
   - label: { it: "Piattaforma", en: "Platform" }
     value: "Substack"
   demoUrl: https://realtagiustificata.substack.com
-  cover: /images/realta-giustificata/cover-brand.jpg
+  cover: /images/realta-giustificata/cover-brand-dark.webp
   gallery: []
   sections:
   # Pagina 02 / 16 · IL NOME

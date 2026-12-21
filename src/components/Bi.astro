@@ -1,0 +1,11 @@
+---
+// Testo bilingue inline: rende entrambe le lingue, il toggle del sito
+// (html[data-lang] + classi .t-en/.t-it in global.css) mostra quella scelta.
+interface Props {
+  it: string;
+  en?: string;
+}
+const { it, en } = Astro.props;
+---
+
+{en ? <><span class="t-it">{it}</span><span class="t-en">{en}</span></> : it}

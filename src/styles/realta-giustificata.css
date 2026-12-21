@@ -1,0 +1,497 @@
+/* Realtà Giustificata: le 16 pagine della presentazione brand identity
+   ricreate dentro la cornice scura delle case study. Ogni .rg-page
+   replica l'impaginazione interna della pagina PDF corrispondente
+   (proporzioni, colonne, accoppiamenti); tipografia e grandezze sono
+   quelle delle case study. Su mobile tutto si impila in ordine di
+   lettura. Accenti: --cs-a Aura #FFEA00, --cs-b Segnale #FF0000. */
+
+.rg {
+  position: relative;
+  z-index: 2;
+}
+
+.rg-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3rem clamp(1.2rem, 5vw, 3rem) 3.4rem;
+  border-top: 1px solid color-mix(in srgb, var(--cs-a) 22%, transparent);
+}
+
+/* Testatina di pagina come nel PDF: brand a sinistra, sezione al
+   centro, numero pagina a destra. */
+.rg-folio {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 55%, transparent);
+  white-space: nowrap;
+}
+.rg-folio span:nth-child(2) { text-align: center; }
+
+.rg-heading-wide { max-width: 88%; }
+.rg-heading-narrow { max-width: 55%; }
+.rg-kicker-aura { color: var(--cs-a); }
+
+.rg-para {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, #f2ecff 85%, transparent);
+}
+.rg-justified { text-align: justify; }
+
+.rg-subhead {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.rg-label {
+  margin: 0 0 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Riga di chiusura "serif" delle pagine PDF, resa con la tipografia
+   case study: più grande del corpo, come nella presentazione. */
+.rg-closing-line {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  line-height: 1.45;
+  color: #fff;
+  max-width: 620px;
+}
+.rg-yellow { color: var(--cs-a); }
+
+/* Barretta di chiusura pagina (nera nel PDF, aura sul fondo scuro). */
+.rg-bar {
+  display: block;
+  width: 44px;
+  height: 8px;
+  margin-top: 2.6rem;
+  background: #f2ecff;
+}
+.rg-bar-aura { background: var(--cs-a); }
+
+.rg-segni {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--cs-b);
+  white-space: nowrap;
+}
+
+.rg-mt { margin-top: 3.4rem; }
+.rg-mt-lg { margin-top: 3.2rem; }
+
+.rg-fig { margin: 0; min-width: 0; }
+.rg-fig img { width: 100%; height: auto; display: block; }
+.rg-fig figcaption {
+  margin-top: 0.8rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, #f2ecff 78%, transparent);
+}
+.rg-cap-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.rg-fig-photo img {
+  border: 1px solid color-mix(in srgb, var(--cs-a) 35%, transparent);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65);
+}
+
+/* Colonne con filetto superiore, come nelle pagine del PDF. */
+.rg-col-rule {
+  border-top: 2px solid color-mix(in srgb, #f2ecff 75%, transparent);
+  padding-top: 1.1rem;
+}
+.rg-cols-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 8vw, 6rem);
+  margin-top: 3.6rem;
+}
+
+/* ── P.01 Copertina: logo grande centrato, filetto, meta a tre,
+      riga di chiusura a sinistra e segni a destra. */
+.rg-p1 { text-align: center; }
+.rg-p1-logo {
+  width: min(74%, 820px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.rg-p1-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.6rem;
+  padding-top: 1rem;
+  border-top: 2px solid color-mix(in srgb, #f2ecff 75%, transparent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: left;
+  color: color-mix(in srgb, #f2ecff 85%, transparent);
+}
+.rg-p1-meta-c { text-align: center; }
+.rg-p1-meta-r { text-align: right; }
+.rg-p1-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+  margin-top: 2.4rem;
+  text-align: left;
+}
+
+/* ── P.03 Chi scrive: testo a sinistra (58%), ritratto alto a
+      destra (33%) con didascalia sotto. */
+.rg-p3 {
+  display: grid;
+  grid-template-columns: 58fr 33fr;
+  gap: clamp(2rem, 7vw, 5.5rem);
+  align-items: start;
+}
+.rg-p3-quote { margin-top: 4.5rem; }
+.rg-p3-fig { margin: 0; }
+.rg-p3-fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid color-mix(in srgb, var(--cs-a) 35%, transparent);
+}
+.rg-p3-fig figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 70%, transparent);
+}
+
+/* ── P.04 Tre mestieri: tre colonne con barra colorata in testa. */
+.rg-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.6rem, 4vw, 3.4rem);
+}
+.rg-trade-bar { display: block; height: 8px; margin-bottom: 1.4rem; }
+.rg-bg-aura { background: var(--cs-a); }
+.rg-bg-segnale { background: var(--cs-b); }
+.rg-bg-carta { background: #E1E1E0; }
+.rg-trade-line {
+  margin: 0 0 2.2rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--cs-a);
+}
+
+/* ── P.05 Logotipo: diagramma grande a sinistra (64%), note A/B
+      impilate a destra (28%). */
+.rg-p5 {
+  display: grid;
+  grid-template-columns: 64fr 28fr;
+  gap: clamp(2rem, 6vw, 4.5rem);
+  align-items: start;
+}
+.rg-p5-fig { margin: 0; }
+.rg-p5-fig img { width: 100%; height: auto; display: block; }
+.rg-p5-notes { display: grid; gap: 3rem; }
+
+/* ── P.06 Il segno: stella grande a sinistra che sborda, testo a
+      destra con nota in basso separata da filetto. */
+.rg-p6 {
+  display: grid;
+  grid-template-columns: 47fr 47fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.rg-p6-fig { margin: 0; order: -1; }
+.rg-p6-fig img {
+  width: 112%;
+  max-width: none;
+  height: auto;
+  display: block;
+  margin-left: -12%;
+}
+.rg-p6-note { margin-top: 4.5rem; }
+
+/* ── P.07 Sistema di loghi: tre riquadri 30 / 48 / 17 con
+      didascalie sotto ciascuno. */
+.rg-p7 {
+  display: grid;
+  grid-template-columns: 30fr 48fr 17fr;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  align-items: start;
+}
+
+/* ── P.08 Varianti colore: testo a sinistra (36%), griglia 2x2 a
+      destra (60%). */
+.rg-p8 {
+  display: grid;
+  grid-template-columns: 36fr 60fr;
+  gap: clamp(2rem, 6vw, 4.5rem);
+  align-items: start;
+}
+.rg-p8-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.2rem, 3vw, 2.2rem);
+}
+
+/* ── P.09 Palette: quattro campioni alti affiancati, nome in alto,
+      testo in basso, hex/RGB in fondo. */
+.rg-p9 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.rg-swatch {
+  min-height: 430px;
+  padding: 1.4rem 1.3rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65);
+}
+.rg-swatch-name { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.rg-swatch-role {
+  margin: 0.9rem 0 0;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.rg-swatch-text { margin: auto 0 0; padding-top: 3rem; font-size: 0.88rem; line-height: 1.6; }
+.rg-swatch-hex { margin: 2.6rem 0 0; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.06em; }
+.rg-swatch-rgb { margin: 0.35rem 0 0; font-size: 0.72rem; letter-spacing: 0.08em; opacity: 0.85; }
+
+/* ── P.10 Tipografia: quattro righe con filetto, etichetta a
+      sinistra (26%), specimen a destra. */
+.rg-p10 { margin-top: 2.6rem; }
+.rg-type-row {
+  display: grid;
+  grid-template-columns: 26fr 70fr;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: start;
+  border-top: 2px solid color-mix(in srgb, #f2ecff 75%, transparent);
+  padding: 1.3rem 0 3.4rem;
+}
+.rg-type-row-end { padding-bottom: 0; }
+.rg-type-use {
+  margin: 0;
+  font-size: 0.78rem;
+  color: color-mix(in srgb, #f2ecff 65%, transparent);
+}
+.rg-specimen {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+  line-height: 1.35;
+  color: #fff;
+}
+.rg-specimen-strong { font-weight: 700; }
+.rg-specimen-serif { font-family: 'Cinzel', 'Tahoma', serif; }
+.rg-specimen-mono { letter-spacing: 0.14em; font-size: clamp(0.95rem, 2vw, 1.25rem); padding-top: 0.4rem; }
+
+/* ── P.11 Anatomia: quattro schede affiancate con freccia tra
+      l'una e l'altra, la quarta gialla. */
+.rg-p11 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.4rem, 3vw, 2.6rem);
+}
+.rg-anatomy {
+  position: relative;
+  min-height: 430px;
+  padding: 1.5rem 1.4rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid color-mix(in srgb, var(--cs-a) 25%, transparent);
+}
+.rg-anatomy:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * clamp(1.4rem, 3vw, 2.6rem) / 2);
+  transform: translate(50%, -50%);
+  font-size: 1.05rem;
+  color: #fff;
+  z-index: 1;
+}
+.rg-anatomy-sibilla { background: var(--cs-a); color: #141313; border-color: transparent; }
+.rg-anatomy-sibilla .rg-label,
+.rg-anatomy-sibilla .rg-anatomy-title { color: #141313; }
+.rg-anatomy-sibilla .rg-para { color: rgba(20, 19, 19, 0.88); }
+.rg-anatomy-num {
+  margin: 0 0 2.6rem;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+.rg-num-segnale { color: var(--cs-b); }
+.rg-anatomy-title {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.45;
+  color: #fff;
+}
+.rg-anatomy-text { margin-top: auto; padding-top: 3rem; font-size: 0.86rem; }
+.rg-footnote {
+  margin: 1.6rem 0 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 65%, transparent);
+}
+
+/* ── P.12 Personaggi: citazione gialla a sinistra (44%), lista del
+      cast a destra con filetti. */
+.rg-p12 {
+  display: grid;
+  grid-template-columns: 44fr 48fr;
+  gap: clamp(2rem, 7vw, 5.5rem);
+  align-items: start;
+}
+.rg-p12-left { display: flex; flex-direction: column; min-height: 100%; }
+.rg-p12-segni { margin-top: 5rem; }
+.rg-cast-row {
+  border-top: 1px solid color-mix(in srgb, #f2ecff 35%, transparent);
+  padding: 1rem 0 1.6rem;
+  margin-top: 1rem;
+}
+.rg-cast-label {
+  margin: 0 0 0.6rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cs-a);
+}
+.rg-cast-text { margin: 0; font-size: 1rem; line-height: 1.55; color: #fff; }
+
+/* ── P.13 Sibilla: testo a sinistra (38%), scheda gialla grande a
+      destra (56%). */
+.rg-p13 {
+  display: grid;
+  grid-template-columns: 38fr 56fr;
+  gap: clamp(2rem, 6vw, 4.5rem);
+  align-items: start;
+}
+.rg-p13-quote { margin-top: 4.5rem; }
+.rg-p13-fig { margin: 0; }
+.rg-p13-fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 24px 50px -16px rgba(0, 0, 0, 0.7);
+}
+
+/* ── P.14 Applicazioni: monitor grande a sinistra (62%), telefono
+      a destra (36%), didascalie sotto. Nota AI in alto a destra. */
+.rg-kicker-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+}
+.rg-ai-note {
+  margin: 0;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: right;
+  color: color-mix(in srgb, #f2ecff 60%, transparent);
+}
+.rg-p14 {
+  display: grid;
+  grid-template-columns: 62fr 36fr;
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+/* ── P.15 Merch: due foto affiancate alla pari. */
+.rg-p15 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+/* ── P.16 Chiusura: frase a sinistra (44%), logo grande a destra
+      (52%), meta sotto filetto, firma in fondo a sinistra. */
+.rg-p16 {
+  display: grid;
+  grid-template-columns: 44fr 52fr;
+  gap: clamp(2rem, 6vw, 4.5rem);
+  align-items: center;
+}
+.rg-p16-line { font-size: clamp(1.4rem, 3vw, 2rem); }
+.rg-p16-meta { margin-top: 3.4rem; }
+.rg-p16-meta .rg-segni { margin-top: 0.8rem; }
+.rg-p16 .rg-footnote { margin-top: 4.5rem; }
+.rg-p16-fig { margin: 0; }
+.rg-p16-fig img { width: 100%; height: auto; display: block; }
+
+/* ── Mobile: impila in ordine di lettura. */
+@media (max-width: 820px) {
+  .rg-folio { margin-bottom: 2.2rem; font-size: 0.56rem; letter-spacing: 0.1em; }
+  .rg-folio span:first-child { display: none; }
+  .rg-heading-wide, .rg-heading-narrow { max-width: 100%; }
+  .rg-p1-logo { width: 100%; }
+  .rg-p1-meta { flex-direction: column; gap: 0.5rem; }
+  .rg-p1-meta-c, .rg-p1-meta-r { text-align: left; }
+  .rg-p1-bottom { flex-direction: column; align-items: start; gap: 1.2rem; }
+  .rg-cols-2, .rg-cols-3, .rg-p3, .rg-p5, .rg-p6, .rg-p7, .rg-p8,
+  .rg-p12, .rg-p13, .rg-p14, .rg-p15, .rg-p16 {
+    grid-template-columns: 1fr;
+  }
+  .rg-p3-quote, .rg-p13-quote { margin-top: 2.6rem; }
+  .rg-p6-fig { order: 0; }
+  .rg-p6-fig img { width: 100%; margin-left: 0; }
+  .rg-p6-note { margin-top: 2.6rem; }
+  .rg-p7 .rg-fig:last-child { max-width: 220px; }
+  .rg-p9 { grid-template-columns: 1fr 1fr; }
+  .rg-swatch { min-height: 320px; }
+  .rg-type-row { grid-template-columns: 1fr; gap: 0.9rem; padding-bottom: 2.2rem; }
+  .rg-p11 { grid-template-columns: 1fr; }
+  .rg-anatomy { min-height: 0; }
+  .rg-anatomy:not(:last-child)::after {
+    content: '↓';
+    top: auto;
+    right: auto;
+    left: 1.4rem;
+    bottom: calc(-1 * clamp(1.4rem, 3vw, 2.6rem) / 2);
+    transform: translateY(50%);
+  }
+  .rg-anatomy-num { margin-bottom: 1.6rem; }
+  .rg-p12-segni { margin-top: 2.6rem; }
+  .rg-kicker-row { flex-direction: column; gap: 0.4rem; }
+  .rg-ai-note { text-align: left; }
+}
+@media (max-width: 480px) {
+  .rg-p8-grid, .rg-p9 { grid-template-columns: 1fr; }
+  .rg-swatch { min-height: 260px; }
+}

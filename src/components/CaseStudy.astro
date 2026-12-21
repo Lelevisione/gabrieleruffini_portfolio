@@ -9,6 +9,7 @@ interface Props {
   base: string;
   active: boolean;
 }
+import RealtaGiustificataBody from './RealtaGiustificataBody.astro';
 const { p, base, active } = Astro.props;
 const cs = p.data.caseStudy;
 const accent = cs?.accent ?? { primary: '#c3bce9', secondary: '#f2c0dc' };
@@ -97,7 +98,9 @@ const bi = (v: any) =>
             </div>
           )}
 
-          {cs.sections.map((section: any) => (
+          {p.id === 'realta-giustificata' && <RealtaGiustificataBody base={base} />}
+
+          {p.id !== 'realta-giustificata' && cs.sections.map((section: any) => (
             <section class="cs-section">
               {section.kicker && <p class="cs-section-kicker">{bi(section.kicker).map((x) => <span class={x.c}>{x.t}</span>)}</p>}
               <h2 class="cs-section-heading">{bi(section.heading).map((x) => <span class={x.c}>{x.t}</span>)}</h2>
