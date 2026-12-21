@@ -1,9 +1,9 @@
 ---
-# PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
+# PROGETTO VERO (inventario 20/12/2026), descrizioni BOZZA da rivedere con Gabriele.
 # Immagini vere da Behance (20/12/2026).
 # Nota inventario: Solo Behance (nov 2026), 14 moduli immagine.
-title_en: "Croccantissimo Podcast — Brand Identity"
-title_it: "Croccantissimo Podcast — Identità visiva"
+title_en: "Croccantissimo Podcast: Brand Identity"
+title_it: "Croccantissimo Podcast: Identità visiva"
 year: 2026
 role_en: "Brand identity"
 role_it: "Identità visiva"
@@ -70,7 +70,7 @@ caseStudy:
       text: Logo, colours and shapes working as one recognisable family.
   quote:
     text: “Crunchy, pop, unmistakable.”
-    attribution: Croccantissimo — brand identity, 2026
+    attribution: Croccantissimo, brand identity, 2026
   tools:
   - Logo design
   - Visual identity

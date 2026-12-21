@@ -1,6 +1,6 @@
 ---
 # ═══════════════════════════════════════════════════════════════════
-# TEMPLATE PROGETTO — questo file è ESCLUSO dalla build (inizia con _).
+# TEMPLATE PROGETTO, questo file è ESCLUSO dalla build (inizia con _).
 # Per aggiungere un progetto:
 #   1. Copia questo file in src/content/projects/nome-progetto.md
 #      (il nome del file diventa l'URL: /projects/nome-progetto/)
@@ -75,7 +75,7 @@ caseStudy:
         - { value: "20", label: "Standard Answers" }
   quote:
     text: "“A line worth remembering.”"
-    attribution: "Project name — 2026"
+    attribution: "Project name, 2026"
     # coda: "Optional italic note under the quote."
   tools: ["Figma", "Illustrator"]
 

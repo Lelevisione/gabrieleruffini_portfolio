@@ -21,7 +21,7 @@ button.cs-back { cursor: pointer; font-family: 'Tahoma', 'Verdana', sans-serif; 
 
 /* The window sits inset within a plain dark "desktop" backdrop (the same void
    colour the 3D room floats in) rather than running flush to the viewport
-   edge — enough margin to read as a window, not so much that it stops
+   edge, enough margin to read as a window, not so much that it stops
    feeling like a dedicated page. */
 .cs-desktop {
   --cs-inset: clamp(10px, 1.8vw, 26px);

@@ -1,5 +1,5 @@
 ---
-# PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
+# PROGETTO VERO (inventario 20/12/2026), descrizioni BOZZA da rivedere con Gabriele.
 # Immagini vere copiate dalla repo del portfolio attuale (ok di Gabriele, 20/12/2026).
 # Nota inventario: Brand per Camilla; anche su Behance.
 title_en: "Psychology Branding"

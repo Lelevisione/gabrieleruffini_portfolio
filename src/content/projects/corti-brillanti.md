@@ -1,9 +1,9 @@
 ---
-# PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
+# PROGETTO VERO (inventario 20/12/2026), descrizioni BOZZA da rivedere con Gabriele.
 # Immagini vere copiate dalla repo del portfolio attuale (ok di Gabriele, 20/12/2026).
 # Nota inventario: Anche su Behance.
-title_en: "Corti Brillanti — Poster Design"
-title_it: "Corti Brillanti — Manifesti"
+title_en: "Corti Brillanti: Poster Design"
+title_it: "Corti Brillanti: Manifesti"
 role_en: "Graphic design"
 role_it: "Graphic design"
 category: { id: "graphic", en: "Graphic Design", it: "Graphic Design" }

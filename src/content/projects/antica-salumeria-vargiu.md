@@ -1,5 +1,5 @@
 ---
-# PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
+# PROGETTO VERO (inventario 20/12/2026), descrizioni BOZZA da rivedere con Gabriele.
 # Immagini vere copiate dalla repo del portfolio attuale (ok di Gabriele, 20/12/2026).
 # Link esterno: slug del case study attuale da verificare (non inventato).
 title_en: "Antica Salumeria Vargiu"

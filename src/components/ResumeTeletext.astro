@@ -3,6 +3,7 @@
    colorati, monospace, fastext in basso. Dati in src/data/resume.ts. */
 import { RESUME } from '../data/resume';
 const R = RESUME;
+const base = import.meta.env.BASE_URL;
 const fastext = [
   { label: 'EMAIL', href: `mailto:${R.email}`, cls: 'tt-fx-red' },
   { label: 'LINKEDIN', href: 'https://www.linkedin.com/in/gabrieleruffini', cls: 'tt-fx-green' },
@@ -23,14 +24,22 @@ const fastext = [
       </div>
       <div class="tt-mosaic" aria-hidden="true"></div>
 
-      <h2 class="tt-name">{R.name}</h2>
-      <p class="tt-role"><span class="t-en">{R.role.en}</span><span class="t-it">{R.role.it}</span></p>
-      <p class="tt-meta">
-        <span class="tt-cyan"><span class="t-en">{R.location.en}</span><span class="t-it">{R.location.it}</span></span>
-        <br />
-        <a class="tt-yellow" href={`mailto:${R.email}`}>{R.email}</a>
-        <span class="tt-dim"> · lelevisione</span>
-      </p>
+      <div class="tt-hero">
+        <div class="tt-hero-text">
+          <h2 class="tt-name">{R.name}</h2>
+          <p class="tt-role"><span class="t-en">{R.role.en}</span><span class="t-it">{R.role.it}</span></p>
+          <p class="tt-meta">
+            <span class="tt-cyan"><span class="t-en">{R.location.en}</span><span class="t-it">{R.location.it}</span></span>
+            <br />
+            <a class="tt-yellow" href={`mailto:${R.email}`}>{R.email}</a>
+            <span class="tt-dim"> · lelevisione</span>
+          </p>
+        </div>
+        <figure class="tt-photo">
+          <img src={`${base}images/gabriele-ruffini.jpg`} alt="Gabriele Ruffini" width="400" height="400" />
+          <figcaption>GABRIELE RUFFINI · P.100</figcaption>
+        </figure>
+      </div>
       <p class="tt-profile"><span class="t-en">{R.profile.en}</span><span class="t-it">{R.profile.it}</span></p>
 
       <h3 class="tt-sec tt-sec-yellow"><span class="t-en">EXPERIENCE</span><span class="t-it">ESPERIENZA</span></h3>
@@ -82,6 +91,13 @@ const fastext = [
       <div class="tt-mosaic tt-mosaic--foot" aria-hidden="true"></div>
       <p class="tt-end">*** <span class="t-en">END OF PAGE 100</span><span class="t-it">FINE PAGINA 100</span> ***</p>
     </div>
+
+    <!-- Download PDF della pagina così com'è, con data/ora del momento -->
+    <button type="button" class="tt-download" id="tt-download" data-tt-noprint>
+      <span aria-hidden="true">▼</span>
+      <span class="t-en">DOWNLOAD PDF</span><span class="t-it">SCARICA PDF</span>
+      <span aria-hidden="true">▼</span>
+    </button>
 
     <!-- Fastext: i quattro tasti colorati -->
     <nav class="tt-fastext" aria-label="Links">

@@ -1,5 +1,5 @@
 /**
- * Tracce del music player — progetto Alinari.
+ * Tracce del music player, progetto Alinari.
  * Per aggiungere una traccia: metti il file audio in
  * public/assets/audio/ e aggiungi una riga qui sotto, es.:
  * { id: 'sala-di-posa', title: 'Sala di posa', artist: 'Gabriele Ruffini', src: 'assets/audio/sala-di-posa.mp3' }

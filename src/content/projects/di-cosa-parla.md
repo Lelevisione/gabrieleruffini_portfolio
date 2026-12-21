@@ -1,5 +1,5 @@
 ---
-# PROGETTO VERO (inventario 20/12/2026) — descrizioni BOZZA da rivedere con Gabriele.
+# PROGETTO VERO (inventario 20/12/2026), descrizioni BOZZA da rivedere con Gabriele.
 # Immagini vere copiate dalla repo del portfolio attuale (ok di Gabriele, 20/12/2026).
 # Link esterno: slug del case study attuale da verificare (non inventato).
 title_en: "Di cosa parla?"
@@ -15,8 +15,8 @@ coverImage: "/images/di-cosa-parla/cover.jpg"
 coverTile: "/images/di-cosa-parla/cover-tile-v2.jpg"
 gallery:
   - { src: "/images/di-cosa-parla/01-wireframe.jpg", caption_en: "Wireframes", caption_it: "Wireframe" }
-description_en: "“What is it about?” — an interface concept for discovering stories and contents through questions, tags and serendipity."
-description_it: "“Di cosa parla?” — un concept di interfaccia per scoprire storie e contenuti attraverso domande, tag e serendipità."
+description_en: "“What is it about?”, an interface concept for discovering stories and contents through questions, tags and serendipity."
+description_it: "“Di cosa parla?”, un concept di interfaccia per scoprire storie e contenuti attraverso domande, tag e serendipità."
 sample: false
 # Case study riciclata 1:1 dal portfolio attuale (testi EN originali).
 caseStudy:
