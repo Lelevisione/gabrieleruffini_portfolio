@@ -210,6 +210,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         <!-- Bento: unico contenitore scorribile (auto + manuale).
              Due set identici impilati per il loop continuo. -->
         <div class="bento" id="bento" hidden={!!active}>
+          <div class="bento-track" id="bento-track">
           {[false, true].map((clone) => (
             <div class={`bento-set${clone ? ' is-clone' : ''}`} aria-hidden={clone ? 'true' : undefined}>
               {projects.map((p) => (
@@ -248,6 +249,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
               ))}
             </div>
           ))}
+          </div>
         </div>
 
         <!-- Gallerie progetto -->
@@ -286,6 +288,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
       const app = document.getElementById('app')!;
       const base = app.dataset.base || '/';
       const bento = document.getElementById('bento')!;
+      const track = document.getElementById('bento-track')!;
       const homeView = document.getElementById('home-view')!;
       let currentFilter = 'all';
 
@@ -387,129 +390,316 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         }),
       );
 
-      /* ── Scroll bento: auto lento + manuale ───
-         Unico contenitore overflow-y:auto con due set identici.
-         L'auto-scroll incrementa scrollTop; raggiunto il secondo
-         set si torna indietro di un set: loop senza salti visibili.
-         Pausa: hover, focus, interazione manuale; ripresa dopo 3s. */
+      /* ── Scroll bento: auto GPU + manuale nativo ──────────────
+         Due modalità con passaggio di consegne invisibile:
+         · AUTO: il track si muove con transform: translate3d (GPU,
+           fluido anche su iOS) e bento.scrollTop resta 0.
+         · MANUALE: transform rimosso, bento.scrollTop = pos e lo
+           scroll è quello nativo (rotella, touch con momentum,
+           drag mouse, tastiera).
+         `pos` è l'offset visivo canonico, sempre modulo l'altezza
+         di un set: i due set sono identici, quindi pos e
+         pos ± altezza-set mostrano esattamente la stessa cosa e
+         i passaggi non saltano (al massimo l'arrotondamento
+         intero di scrollTop, < 1px).
+         Pausa: hover mouse e focus da tastiera fermano l'auto;
+         dopo 3s senza interazione si torna in auto. */
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const SPEED = 18; // px/s
+      const RESUME_AFTER = 3000; // ms di quiete prima di tornare in auto
       let loopHeight = 0;
+      let mode: 'auto' | 'manual' = 'manual';
+      let pos = 0;
       let hovering = false;
       let focused = false;
-      let lastManual = -3000;
+      let touching = false;
+      let dragging = false;
+      let lastManual = performance.now() - RESUME_AFTER;
       let lastTime = performance.now();
-      /* Posizione float accumulata: assegnare scrollTop += 0,3px/frame
-         non basta, perché il browser arrotonda scrollTop a intero a ogni
-         assegnazione e l'incremento frazionario si perde (auto-scroll
-         fermo). Qui la frazione vive in `pos` e scrollTop la segue. */
-      let pos = bento.scrollTop;
-      let lastAutoSet = 0;
-      function measureLoop() {
-        const set = bento.querySelector<HTMLElement>('.bento-set:not(.is-clone)');
-        loopHeight = set ? set.offsetHeight : 0;
-        if (loopHeight && pos >= loopHeight) pos %= loopHeight;
+      /* Eventi scroll generati dalle nostre assegnazioni: da ignorare,
+         altrimenti le due modalità si combattono. */
+      let programmaticUntil = 0;
+      let programmaticValue = 0;
+      let settleTimer: ReturnType<typeof setTimeout> | undefined;
+
+      const isStatic = () => bento.classList.contains('is-static');
+      const canAuto = () =>
+        !isStatic() && !bento.hidden && app.dataset.view !== 'project' &&
+        !reducedMotion.matches && loopHeight > 0;
+      const canonical = (v: number) =>
+        loopHeight > 0 ? ((v % loopHeight) + loopHeight) % loopHeight : v;
+      const markManual = () => { lastManual = performance.now(); };
+
+      function syncModeClass() {
+        bento.classList.toggle('is-auto', mode === 'auto');
+        bento.classList.toggle('is-manual', mode === 'manual');
       }
-      function setScroll() {
-        lastAutoSet = performance.now();
-        bento.scrollTop = pos;
+      function applyTransform() {
+        track.style.transform = `translate3d(0, ${-pos}px, 0)`;
       }
-      function wrapPos() {
-        if (!loopHeight || bento.classList.contains('is-static')) return;
-        if (pos >= loopHeight) pos -= loopHeight;
-        else if (pos < 0) pos += loopHeight;
+      function setScrollTop(v: number) {
+        programmaticUntil = performance.now() + 80;
+        bento.scrollTop = v;
+        programmaticValue = bento.scrollTop;
+      }
+      /* AUTO → MANUALE: stessa posizione visiva, ora è scrollTop a
+         rappresentarla. Tutto nello stesso task: nessun frame
+         intermedio, nessun salto. */
+      function enterManual(mark = true) {
+        if (mode === 'auto') {
+          pos = canonical(pos);
+          track.style.transform = '';
+          mode = 'manual';
+          syncModeClass();
+          setScrollTop(pos);
+        }
+        if (mark) markManual();
+      }
+      /* MANUALE → AUTO: pos riparte da dove l'utente ha lasciato
+         (modulo un set), scrollTop torna 0 e il transform prende
+         il testimone nello stesso task. */
+      function enterAuto() {
+        if (!canAuto()) return;
+        pos = canonical(bento.scrollTop);
+        mode = 'auto';
+        syncModeClass();
+        applyTransform();
+        setScrollTop(0);
       }
       function resetScroll() {
         pos = 0;
-        setScroll();
+        mode = 'manual';
+        track.style.transform = '';
+        syncModeClass();
+        setScrollTop(0);
+        lastManual = performance.now() - RESUME_AFTER;
       }
+      function measureLoop() {
+        const set = bento.querySelector<HTMLElement>('.bento-set:not(.is-clone)');
+        if (set && set.offsetHeight > 0) loopHeight = set.offsetHeight;
+        if (!loopHeight) return;
+        if (mode === 'auto') {
+          pos = canonical(pos);
+          applyTransform();
+        } else if (!isStatic() && !reducedMotion.matches && bento.scrollTop >= loopHeight) {
+          pos = canonical(bento.scrollTop);
+          setScrollTop(pos);
+        }
+      }
+      /* In manuale il wrap oltre un set si fa a scroll fermo
+         (160ms senza eventi): assegnare scrollTop durante il
+         momentum touch lo ucciderebbe. Nel frattempo il secondo
+         set dà spazio, e il wrap è visivamente identico. */
+      function scheduleSettleWrap() {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          if (
+            mode === 'manual' && !touching && !dragging && loopHeight > 0 &&
+            !isStatic() && !reducedMotion.matches && bento.scrollTop >= loopHeight
+          ) {
+            pos = canonical(bento.scrollTop);
+            setScrollTop(pos);
+          }
+        }, 160);
+      }
+
       function tick(now: number) {
         const dt = Math.min(now - lastTime, 50) / 1000;
         lastTime = now;
         const keyboardFocus =
           focused && document.activeElement instanceof HTMLElement &&
           document.activeElement.matches(':focus-visible');
-        const paused =
-          hovering || keyboardFocus || now - lastManual < 3000 ||
-          bento.classList.contains('is-static') || bento.hidden ||
-          app.dataset.view === 'project' || reducedMotion.matches;
-        if (!paused) {
-          pos += SPEED * dt;
-          wrapPos();
-          setScroll();
+        if (mode === 'auto') {
+          if (isStatic() || reducedMotion.matches) {
+            enterManual(false);
+          } else if (canAuto() && !hovering && !keyboardFocus) {
+            pos = canonical(pos + SPEED * dt);
+            applyTransform();
+          }
+          /* hover/focus: auto in pausa, transform congelato */
+        } else if (
+          canAuto() && !hovering && !keyboardFocus && !dragging && !touching &&
+          now - lastManual >= RESUME_AFTER
+        ) {
+          enterAuto();
         }
       }
-      const markManual = () => { lastManual = performance.now(); };
+
+      /* Rotella/trackpad: si entra in manuale prima che il browser
+         applichi il delta allo scroll nativo. Ai bordi del loop si
+         pre-posiziona nel secondo set (visivamente identico) così
+         lo scroll verso l'alto non sbatte sul bordo. */
       bento.addEventListener('wheel', (e) => {
-        markManual();
-        // Scroll manuale verso l'alto dal primo set: salta al secondo
-        // per poter continuare a salire senza sbattere sul bordo.
-        if (e.deltaY < 0 && bento.scrollTop <= 0 && loopHeight && !bento.classList.contains('is-static')) {
-          pos = loopHeight;
-          setScroll();
+        const delta =
+          e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? bento.clientHeight : 1);
+        enterManual();
+        if (!isStatic() && loopHeight > 0 && !reducedMotion.matches) {
+          const st = bento.scrollTop;
+          if (delta < 0 && st + delta < 0) setScrollTop(st + loopHeight);
+          else if (delta > 0 && st >= loopHeight) setScrollTop(st - loopHeight);
         }
-      }, { passive: true });
-      bento.addEventListener('touchstart', markManual, { passive: true });
-      bento.addEventListener('touchmove', markManual, { passive: true });
-      bento.addEventListener('scroll', () => {
-        // Ignora gli eventi generati dalle nostre assegnazioni auto;
-        // per lo scroll nativo dell'utente sincronizza pos, così
-        // l'auto-scroll riprende da dove l'utente ha lasciato.
-        if (performance.now() - lastAutoSet < 80 && Math.abs(bento.scrollTop - pos) < 2) return;
         pos = bento.scrollTop;
-        if (!bento.classList.contains('is-static') && loopHeight && pos >= loopHeight) {
-          pos -= loopHeight;
-          setScroll();
-        }
       }, { passive: true });
+
+      /* Touch: handoff in manuale già al touchstart, così il pan
+         nativo (con momentum) aggancia da scrollTop = pos.
+         Fallback: se il browser non aggancia il pan nativo per
+         questo gesto (scrollTop fermo mentre il dito si muove),
+         il primo touchmove utile prende in mano lo scroll e lo
+         segue col dito fino a fine gesto. */
+      let touchStartY = 0;
+      let touchStartScroll = 0;
+      let touchHandoff = false;
+      let touchAssist = false;
+      bento.addEventListener('touchstart', (e) => {
+        touching = true;
+        touchHandoff = mode === 'auto';
+        enterManual();
+        if (!isStatic() && loopHeight > 0 && !reducedMotion.matches) {
+          const st = bento.scrollTop;
+          if (st >= loopHeight) setScrollTop(st - loopHeight);
+          else if (st < 2) setScrollTop(st + loopHeight);
+        }
+        touchStartY = e.touches[0]?.clientY ?? 0;
+        touchStartScroll = bento.scrollTop;
+        touchAssist = false;
+        pos = touchStartScroll;
+      }, { passive: true });
+      bento.addEventListener('touchmove', (e) => {
+        markManual();
+        if (!touchHandoff || e.touches.length !== 1) return;
+        const dy = e.touches[0].clientY - touchStartY;
+        if (!touchAssist) {
+          if (Math.abs(bento.scrollTop - touchStartScroll) > 1) {
+            touchHandoff = false; // pan nativo agganciato: non disturbare
+            return;
+          }
+          if (Math.abs(dy) <= 10) return;
+          touchAssist = true;
+        }
+        e.preventDefault();
+        let target = touchStartScroll - dy;
+        if (!isStatic() && loopHeight > 0 && !reducedMotion.matches) {
+          target = canonical(target);
+        }
+        setScrollTop(target);
+        pos = target;
+      }, { passive: false });
+      const endTouch = () => {
+        touching = false;
+        touchHandoff = false;
+        touchAssist = false;
+        markManual();
+        scheduleSettleWrap();
+      };
+      bento.addEventListener('touchend', endTouch, { passive: true });
+      bento.addEventListener('touchcancel', endTouch, { passive: true });
+
+      bento.addEventListener('scroll', () => {
+        if (
+          performance.now() < programmaticUntil &&
+          Math.abs(bento.scrollTop - programmaticValue) < 2
+        ) return; // eco di una nostra assegnazione
+        if (mode === 'auto') {
+          /* Scroll nativo inatteso mentre il transform è attivo
+             (es. focus da tastiera): l'offset visivo è pos +
+             scrollTop, lo si adotta in manuale senza salto. */
+          pos = canonical(pos + bento.scrollTop);
+          track.style.transform = '';
+          mode = 'manual';
+          syncModeClass();
+          setScrollTop(pos);
+          markManual();
+          return;
+        }
+        markManual(); // momentum incluso: l'auto aspetta la quiete vera
+        pos = bento.scrollTop;
+        scheduleSettleWrap();
+      }, { passive: true });
+
+      /* Tastiera: entra in manuale prima che il browser scorra. */
+      bento.addEventListener('keydown', (e) => {
+        if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) {
+          enterManual();
+        }
+      });
+
       bento.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
       bento.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') hovering = true; });
       bento.addEventListener('pointerleave', () => { hovering = false; });
-      bento.addEventListener('focusin', () => { focused = true; });
-      bento.addEventListener('focusout', () => { focused = false; });
+      bento.addEventListener('focusin', () => {
+        focused = true;
+        if (
+          document.activeElement instanceof HTMLElement &&
+          document.activeElement.matches(':focus-visible')
+        ) enterManual();
+      });
+      bento.addEventListener('focusout', () => {
+        focused = false;
+        markManual(); // ripresa auto 3s dopo l'uscita del focus
+      });
 
-      /* Drag col mouse per scorrere (soglia: il click resta click) */
-      let dragStartY = 0, dragStartScroll = 0, dragging = false, dragMoved = false;
+      /* Drag col mouse per scorrere (soglia: il click resta click).
+         L'handoff avviene solo quando il drag parte davvero. */
+      let dragStartY = 0, dragStartScroll = 0, dragMoved = false;
       bento.addEventListener('pointerdown', (e) => {
         if (e.pointerType !== 'mouse' || e.button !== 0) return;
-        dragging = true; dragMoved = false;
-        dragStartY = e.clientY; dragStartScroll = pos;
+        dragging = true;
+        dragMoved = false;
+        dragStartY = e.clientY;
+        dragStartScroll = mode === 'auto' ? pos : bento.scrollTop;
       });
       window.addEventListener('pointermove', (e) => {
         if (!dragging) return;
         const dy = e.clientY - dragStartY;
         if (Math.abs(dy) > 6) {
-          dragMoved = true;
+          if (!dragMoved) {
+            dragMoved = true;
+            enterManual(false);
+            bento.classList.add('is-dragging');
+          }
           markManual();
-          bento.classList.add('is-dragging');
-          pos = dragStartScroll - dy;
-          wrapPos();
-          setScroll();
+          let target = dragStartScroll - dy;
+          if (!isStatic() && loopHeight > 0 && !reducedMotion.matches) {
+            target = canonical(target);
+          }
+          setScrollTop(target);
+          pos = target;
         }
       });
       window.addEventListener('pointerup', () => {
+        if (dragMoved) {
+          markManual();
+          scheduleSettleWrap();
+        }
         dragging = false;
         bento.classList.remove('is-dragging');
-        if (dragMoved) markManual();
       });
       // Se è stato un drag, il click sulla tile non deve aprire il progetto.
       bento.addEventListener('click', (e) => {
         if (dragMoved) { e.preventDefault(); e.stopPropagation(); dragMoved = false; }
       }, true);
 
+      reducedMotion.addEventListener?.('change', (e) => {
+        if (e.matches) enterManual(false);
+        else lastManual = performance.now() - RESUME_AFTER;
+      });
+
       let resizeTimer: ReturnType<typeof setTimeout>;
-      window.addEventListener('resize', () => {
+      const onResize = () => {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => { evaluateStatic(); measureLoop(); }, 200);
-      });
+      };
+      window.addEventListener('resize', onResize);
+      window.addEventListener('orientationchange', onResize);
       window.addEventListener('load', measureLoop);
 
       evaluateStatic();
       measureLoop();
-      /* Driver ibrido: requestAnimationFrame per uno scorrimento fluido
+      syncModeClass();
+      /* Driver ibrido: requestAnimationFrame per il transform fluido
          a 60fps; un controllo periodico subentra solo se rAF viene
-         sospeso dal browser (pagina non composta), così l'auto-scroll
-         non resta mai fermo del tutto. */
+         sospeso dal browser (pagina non composta). */
       let lastTickAt = performance.now();
       const drive = (now: number) => {
         lastTickAt = now;

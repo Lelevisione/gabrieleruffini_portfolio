@@ -286,10 +286,12 @@ html[data-lang='it'] .t-en { display: none; }
 }
 
 /* ── Bento: unico contenitore scorribile ────
-   Auto-scroll lento via JS (scrollTop) + scroll manuale
-   (rotella, touch, drag). Due set identici impilati: il loop
-   resetta di un set. Tile in flusso (masonry a colonne CSS):
-   nessuna sovrapposizione possibile, anche su mobile. */
+   Auto-scroll lento via transform GPU sul track + scroll
+   manuale nativo (rotella, touch, drag), con passaggio di
+   consegne invisibile tra le due modalità. Due set identici
+   impilati: il loop resetta di un set. Tile in flusso
+   (masonry a colonne CSS): nessuna sovrapposizione
+   possibile, anche su mobile. */
 .bento {
   position: absolute;
   inset: 0;
@@ -301,18 +303,22 @@ html[data-lang='it'] .t-en { display: none; }
   transition: opacity 0.18s ease;
   cursor: grab;
 }
+.bento.is-auto { scrollbar-width: none; }
+.bento.is-auto::-webkit-scrollbar { display: none; }
 .bento::-webkit-scrollbar { width: 6px; }
 .bento::-webkit-scrollbar-thumb { background: rgba(244, 239, 227, 0.35); border-radius: 999px; }
 .bento.is-dragging { cursor: grabbing; }
 .bento.is-dragging .tile { pointer-events: none; }
 .bento.is-filtering { opacity: 0; }
+.bento-track {
+  padding-top: 84px; /* spazio per la barra glass, fuori dai set */
+  will-change: transform;
+}
 .bento-set {
   columns: 3;
   column-gap: var(--gap);
-  padding: var(--gap);
-  padding-bottom: 0;
+  padding: 0 var(--gap);
 }
-.bento-set:first-child { padding-top: 84px; } /* spazio per la barra glass */
 .bento-set .tile {
   break-inside: avoid;
   margin-bottom: var(--gap);
@@ -320,6 +326,7 @@ html[data-lang='it'] .t-en { display: none; }
 }
 /* Filtro con pochi progetti: griglia statica centrata, niente cloni */
 .bento.is-static { cursor: default; }
+.bento.is-static .bento-track { padding-top: 0; height: 100%; }
 .bento.is-static .bento-set.is-clone { display: none; }
 .bento.is-static .bento-set {
   columns: auto;
@@ -450,8 +457,7 @@ html[data-lang='it'] .t-en { display: none; }
     max-width: calc(100% - 20px);
   }
   .app[data-view='project'] .filter-bar { transform: translateX(-50%) scale(0.94); }
-  .bento-set:first-child { padding-top: var(--gap); }
-  .bento-set.is-clone { padding-bottom: 96px; } /* spazio per la dock glass */
+  .bento-track { padding-top: var(--gap); }
   .bento.is-static .bento-set {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: start;
