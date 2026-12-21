@@ -13,6 +13,14 @@ const { p, base, active } = Astro.props;
 const cs = p.data.caseStudy;
 const accent = cs?.accent ?? { primary: '#c3bce9', secondary: '#f2c0dc' };
 const img = (path: string) => `${base}${path.replace(/^\//, '')}`;
+// Testo bilingue {en,it}: rende entrambe le lingue, il toggle del sito
+// (html[data-lang] + classi .t-en/.t-it) mostra quella scelta. Le stringhe
+// singole restano come sono (case study riciclate, solo inglese).
+const bi = (v: any) =>
+  typeof v === 'string' ? [{ c: undefined, t: v }] : [
+    { c: 't-en', t: v.en },
+    { c: 't-it', t: v.it },
+  ];
 ---
 
 {
@@ -43,23 +51,23 @@ const img = (path: string) => `${base}${path.replace(/^\//, '')}`;
           <div class="cs-scanlines" />
 
           <main class={`cs-hero ${cs.rainbow ? 'cs-hero--rainbow' : ''}`}>
-            <p class="cs-eyebrow">{cs.eyebrow}</p>
+            <p class="cs-eyebrow">{bi(cs.eyebrow).map((x) => <span class={x.c}>{x.t}</span>)}</p>
             <h1 class="cs-title">{cs.title ?? p.data.title_en}</h1>
-            <p class="cs-tagline">{cs.tagline}</p>
-            {cs.subtagline && <p class="cs-subtagline">{cs.subtagline}</p>}
+            <p class="cs-tagline">{bi(cs.tagline).map((x) => <span class={x.c}>{x.t}</span>)}</p>
+            {cs.subtagline && <p class="cs-subtagline">{bi(cs.subtagline).map((x) => <span class={x.c}>{x.t}</span>)}</p>}
 
             <dl class="cs-meta">
               {cs.meta.map((m: any) => (
                 <div class="cs-meta-item">
-                  <dt>{m.label}</dt>
-                  <dd>{m.value}</dd>
+                  <dt>{bi(m.label).map((x) => <span class={x.c}>{x.t}</span>)}</dt>
+                  <dd>{bi(m.value).map((x) => <span class={x.c}>{x.t}</span>)}</dd>
                 </div>
               ))}
             </dl>
 
             {cs.demoUrl && (
               <a class="cs-demo-btn" href={cs.demoUrl} target="_blank" rel="noopener noreferrer">
-                Try it out!
+                {cs.bilingual ? <><span class="t-en">Try it out!</span><span class="t-it">Provala!</span></> : 'Try it out!'}
               </a>
             )}
           </main>
@@ -91,9 +99,9 @@ const img = (path: string) => `${base}${path.replace(/^\//, '')}`;
 
           {cs.sections.map((section: any) => (
             <section class="cs-section">
-              {section.kicker && <p class="cs-section-kicker">{section.kicker}</p>}
-              <h2 class="cs-section-heading">{section.heading}</h2>
-              {section.intro && <p class="cs-section-intro">{section.intro}</p>}
+              {section.kicker && <p class="cs-section-kicker">{bi(section.kicker).map((x) => <span class={x.c}>{x.t}</span>)}</p>}
+              <h2 class="cs-section-heading">{bi(section.heading).map((x) => <span class={x.c}>{x.t}</span>)}</h2>
+              {section.intro && <p class="cs-section-intro">{bi(section.intro).map((x) => <span class={x.c}>{x.t}</span>)}</p>}
 
               {section.stats && (
                 <div class="cs-stats">
@@ -116,22 +124,22 @@ const img = (path: string) => `${base}${path.replace(/^\//, '')}`;
                           style={`--icon: url(${base}assets/icons/pixelart/${it.icon}.svg)`}
                         />
                       )}
-                      <h3 class="cs-item-title">{it.title}</h3>
-                      <p class="cs-item-text">{it.text}</p>
+                      <h3 class="cs-item-title">{bi(it.title).map((x) => <span class={x.c}>{x.t}</span>)}</h3>
+                      <p class="cs-item-text">{bi(it.text).map((x) => <span class={x.c}>{x.t}</span>)}</p>
                     </div>
                   ))}
                 </div>
               )}
 
-              {section.paragraphs?.map((para: string) => <p class="cs-section-para">{para}</p>)}
+              {section.paragraphs?.map((para: any) => <p class="cs-section-para">{bi(para).map((x) => <span class={x.c}>{x.t}</span>)}</p>)}
 
               {section.swatches && (
                 <div class="cs-swatches">
                   {section.swatches.map((s: any) => (
                     <div class="cs-swatch" style={`background: ${s.hex}; color: ${s.ink}`}>
-                      <p class="cs-swatch-name">{s.name}</p>
-                      {s.role && <p class="cs-swatch-role">{s.role}</p>}
-                      {s.text && <p class="cs-swatch-text">{s.text}</p>}
+                      <p class="cs-swatch-name">{bi(s.name).map((x) => <span class={x.c}>{x.t}</span>)}</p>
+                      {s.role && <p class="cs-swatch-role">{bi(s.role).map((x) => <span class={x.c}>{x.t}</span>)}</p>}
+                      {s.text && <p class="cs-swatch-text">{bi(s.text).map((x) => <span class={x.c}>{x.t}</span>)}</p>}
                       <p class="cs-swatch-hex">{s.hex}</p>
                       {s.rgb && <p class="cs-swatch-rgb">RGB {s.rgb}</p>}
                     </div>
@@ -144,7 +152,7 @@ const img = (path: string) => `${base}${path.replace(/^\//, '')}`;
                   {section.media.map((m: any) => (
                     <figure class={`cs-media-fig cs-media-fig--${m.span ?? 'full'}`}>
                       <img src={img(m.src)} alt={m.alt ?? ''} class="cs-media-img" loading="lazy" />
-                      {m.caption && <figcaption class="cs-media-caption">{m.caption}</figcaption>}
+                      {m.caption && <figcaption class="cs-media-caption">{bi(m.caption).map((x) => <span class={x.c}>{x.t}</span>)}</figcaption>}
                     </figure>
                   ))}
                 </div>
@@ -152,20 +160,22 @@ const img = (path: string) => `${base}${path.replace(/^\//, '')}`;
             </section>
           ))}
 
-          <section class="cs-quote">
-            <p class="cs-quote-text">{cs.quote.text}</p>
-            <p class="cs-quote-attr">{cs.quote.attribution}</p>
-            {cs.quote.coda && <p class="cs-quote-coda">{cs.quote.coda}</p>}
-          </section>
+          {cs.quote && (
+            <section class="cs-quote">
+              <p class="cs-quote-text">{bi(cs.quote.text).map((x) => <span class={x.c}>{x.t}</span>)}</p>
+              <p class="cs-quote-attr">{bi(cs.quote.attribution).map((x) => <span class={x.c}>{x.t}</span>)}</p>
+              {cs.quote.coda && <p class="cs-quote-coda">{bi(cs.quote.coda).map((x) => <span class={x.c}>{x.t}</span>)}</p>}
+            </section>
+          )}
 
           <footer class="cs-footer">
             <div class="cs-tools">
               {cs.tools.map((t: string) => (
-                <span class="cs-tool-tag">{t}</span>
+                <span class="cs-tool-tag">{bi(t).map((x) => <span class={x.c}>{x.t}</span>)}</span>
               ))}
             </div>
             <button type="button" class="cs-back" data-close>
-              Back to the portfolio
+              {cs.bilingual ? <><span class="t-en">Back to the portfolio</span><span class="t-it">Torna al portfolio</span></> : 'Back to the portfolio'}
             </button>
           </footer>
         </div>

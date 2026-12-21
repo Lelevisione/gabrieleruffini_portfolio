@@ -12,6 +12,11 @@ const art = z.object({
   ink: z.string().default('#141210'),
 });
 
+// Testo case study: stringa singola (inglese, come le case study
+// riciclate) oppure coppia bilingue completa { en, it } che segue il
+// toggle EN/IT del sito (es. Realtà Giustificata, testi dal PDF).
+const biText = z.union([z.string(), z.object({ en: z.string(), it: z.string() })]);
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/projects' }),
   schema: z.object({
@@ -68,10 +73,10 @@ const projects = defineCollection({
       .object({
         accent: z.object({ primary: z.string(), secondary: z.string() }).optional(),
         title: z.string().optional(), // titolo hero (default: title_en)
-        eyebrow: z.string(),
-        tagline: z.string(),
-        subtagline: z.string().optional(),
-        meta: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+        eyebrow: biText,
+        tagline: biText,
+        subtagline: biText.optional(),
+        meta: z.array(z.object({ label: biText, value: biText })).default([]),
         demoUrl: z.string().url().optional(),
         cover: z.string(), // path in public/, es. "/assets/img/projects/x.jpg"
         gallery: z.array(z.string()).default([]),
@@ -86,23 +91,23 @@ const projects = defineCollection({
         sections: z
           .array(
             z.object({
-              heading: z.string(),
+              heading: biText,
               // Etichetta piccola sopra l'heading (es. "01 · The Name"),
               // per le case study ristrutturate come trasposizione di un
               // documento editoriale pagina per pagina.
-              kicker: z.string().optional(),
-              intro: z.string().optional(),
+              kicker: biText.optional(),
+              intro: biText.optional(),
               stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
               items: z
                 .array(
                   z.object({
                     icon: z.string().optional(),
-                    title: z.string(),
-                    text: z.string(),
+                    title: biText,
+                    text: biText,
                   }),
                 )
                 .optional(),
-              paragraphs: z.array(z.string()).optional(),
+              paragraphs: z.array(biText).optional(),
               // Immagini grandi dentro la sezione, con didascalia.
               // span full = tutta larghezza, half = due per riga.
               media: z
@@ -110,7 +115,7 @@ const projects = defineCollection({
                   z.object({
                     src: z.string(),
                     alt: z.string().default(''),
-                    caption: z.string().optional(),
+                    caption: biText.optional(),
                     span: z.enum(['full', 'half']).default('full'),
                   }),
                 )
@@ -119,11 +124,11 @@ const projects = defineCollection({
               swatches: z
                 .array(
                   z.object({
-                    name: z.string(),
+                    name: biText,
                     hex: z.string(),
                     rgb: z.string().optional(),
-                    role: z.string().optional(),
-                    text: z.string().optional(),
+                    role: biText.optional(),
+                    text: biText.optional(),
                     ink: z.string().default('#141313'),
                   }),
                 )
@@ -131,12 +136,16 @@ const projects = defineCollection({
             }),
           )
           .default([]),
-        quote: z.object({
-          text: z.string(),
-          attribution: z.string(),
-          coda: z.string().optional(),
-        }),
-        tools: z.array(z.string()).default([]),
+        quote: z
+          .object({
+            text: biText,
+            attribution: biText,
+            coda: biText.optional(),
+          })
+          .optional(),
+        tools: z.array(biText).default([]),
+        // true = testi bilingui completi: anche demo/back seguono il toggle.
+        bilingual: z.boolean().default(false),
       })
       .optional(),
     sample: z.boolean().default(false), // true = contenuto campione da sostituire

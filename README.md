@@ -61,7 +61,11 @@ aspetto identici: finestra retro massimizzata su fondo scuro, title bar
 `<slug>.casestudy`, hero centrata (eyebrow, titolo Cinzel Decorative con
 glow RGB, tagline, meta), cover, striscia galleria, eventuale video
 Vimeo, sezioni con heading Press Start 2P e card con icone pixelart,
-quote e footer con tool tag. I testi sono in inglese come nell'originale.
+quote e footer con tool tag. I testi sono in inglese come nell'originale;
+in alternativa ogni testo case study può essere una coppia bilingue
+`{ en: "...", it: "..." }` (con `bilingual: true`) e segue il toggle
+EN/IT del sito, come Realtà Giustificata (italiano esatto dal PDF brand
+identity, inglese traduzione fedele).
 L'accento colore è per categoria e sta in `caseStudy.accent`. Le immagini
 originali stanno in `public/assets/img/projects/`, le icone in
 `public/assets/icons/pixelart/`.
