@@ -879,11 +879,8 @@ button.win-sq-btn { cursor: pointer; }
     rgba(0, 0, 0, 0.08) 60%, rgba(0, 0, 0, 0.4));
 }
 .ebook-pos {
-  position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%);
-  font-family: 'Tahoma', 'Verdana', sans-serif;
-  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
-  color: #f2c0dc; text-shadow: 1px 1px 0 rgba(0,0,0,0.6);
-  white-space: nowrap;
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
 }
 @media (max-width: 860px) {
   .panel-backdrop { padding: 14px; }
