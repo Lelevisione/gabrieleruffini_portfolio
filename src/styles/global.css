@@ -47,7 +47,7 @@ html[data-lang='it'] .t-en { display: none; }
 /* ── Impianto ─────────────────────────────── */
 .app {
   display: grid;
-  grid-template-columns: minmax(360px, 40%) 1fr;
+  grid-template-columns: minmax(420px, 52%) 1fr;
   height: 100dvh;
 }
 .left {
