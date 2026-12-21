@@ -15,6 +15,7 @@ import '../styles/la-casina.css';
 import '../styles/corti-brillanti.css';
 import '../styles/monsters-archive.css';
 import '../styles/aura.css';
+import '../styles/camera-chiara.css';
 import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/fraunces/full-italic.css';
 import '@fontsource-variable/inter';
@@ -505,6 +506,8 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
         document.querySelectorAll<HTMLElement>('[data-casestudy]').forEach((el) => {
           el.hidden = el.dataset.casestudy !== slug;
           if (!el.hidden) el.scrollTop = 0;
+          // Un video lasciato acceso non deve suonare a pagina chiusa.
+          else el.querySelectorAll('video').forEach((v) => v.pause());
         });
         setFloatClose(false);
         syncMobileA11y();
@@ -1333,6 +1336,8 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
           audio.volume = Number(volEl.value) / 100;
           volumeIcon.classList.toggle('is-muted', audio.volume === 0);
         });
+        // Il video di una case study mette in pausa la musica.
+        document.querySelectorAll('video').forEach((v) => v.addEventListener('play', () => audio.pause()));
         load(0);
       }
     </script>

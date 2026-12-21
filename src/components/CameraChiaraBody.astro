@@ -1,0 +1,333 @@
+---
+// Corpo della case study Camera Chiara: Alinari VR. Stessa impaginazione
+// a moduli di Croccantissimo (classi .ck-*), con le aggiunte .cc-* in
+// src/styles/camera-chiara.css. I fatti vengono dalla tesi e dalle note
+// di progetto. Il trailer è un mp4 nel sito: preload="none", perché tutte
+// le case study sono presenti in ogni pagina.
+import Bi from './Bi.astro';
+
+interface Props {
+  base: string;
+}
+const { base } = Astro.props;
+const img = (name: string) => `${base}images/camera-chiara/${name}`;
+const folio = (n: number) => `${String(n).padStart(2, '0')} / 14`;
+
+const steps = [
+  { it: ["L'arrivo", "Giuseppe e Romualdo Alinari accolgono un cliente famoso. Vuole qualcosa di preciso per il suo ritratto, e lo studio non ce l'ha."], en: ['The arrival', 'Giuseppe and Romualdo Alinari welcome a famous client, who wants something specific for the portrait. The studio does not have it.'] },
+  { it: ["La sala d'attesa", 'Oltre la porta aspetta una persona del quartiere. Può procurare lei quello che manca, in cambio di una fotografia.'], en: ['The waiting room', 'Behind the door sits someone from the neighbourhood, who can get the missing piece in exchange for a photograph.'] },
+  { it: ["L'allestimento", 'Nello Studio componi la scena del suo ritratto: mobili, piante, tappeti, ora del giorno. Qui decidi tutto tu.'], en: ['The set', 'In the Studio you compose the scene for that portrait: furniture, plants, rugs, time of day. Here it is all up to you.'] },
+  { it: ['Il primo scatto', "Torni in sala e fotografi il vicino. Se tieni la lastra, l'oggetto promesso compare in una nuvoletta di fumo."], en: ['The first shot', 'Back in the posing room you photograph the neighbour. Keep the plate and the promised object appears in a puff of smoke.'] },
+  { it: ['Il secondo scatto', "Ora il cliente famoso può mettersi in posa: quella della fotografia d'archivio."], en: ['The second shot', 'Now the famous client can strike a pose: the one in the archive photograph.'] },
+  { it: ['Il ritorno', 'Due parole di saluto e si torna al Teatro, dove puoi cercare altre fotografie vere di chi hai appena incontrato.'], en: ['The way back', 'A few words of goodbye, then back to the Theatre, where you can look up more real photographs of the person you just met.'] },
+];
+
+const gestures = [
+  { it: 'Testa sotto il panno', en: 'Head under the cloth' },
+  { it: 'Inquadra', en: 'Frame' },
+  { it: 'Metti a fuoco', en: 'Focus' },
+  { it: 'Esci dal panno', en: 'Come back out' },
+  { it: 'Inserisci la lastra', en: 'Insert the plate' },
+  { it: 'Togli il cappuccio', en: 'Take off the lens cap' },
+  { it: 'Conta i secondi', en: 'Count the seconds' },
+  { it: 'Rimetti il cappuccio', en: 'Put the cap back' },
+  { it: 'Estrai la lastra', en: 'Pull out the plate' },
+];
+
+const episodes = [
+  { name: 'Garibaldi', nameEn: 'Garibaldi', year: '1867', it: ['Assunta, seggiolaia', 'Al generale serve la poltrona rimasta dalla seggiolaia. Assunta la fa arrivare, in cambio di un ritratto per il fratello che sta a Prato.'], en: ['Assunta, chair maker', "The general needs an armchair that is still at the chair maker's. Assunta has it delivered, in exchange for a portrait to send to her brother in Prato."] },
+  { name: 'Rosa Vercellana', nameEn: 'Rosa Vercellana', year: '1868', it: ['Carlin, valletto', 'La contessa vuole una poltrona bianca, intagliata, con i fiori. Carlin ne prende in prestito una dai suoi padroni, e va riportata prima che la cuoca se ne accorga.'], en: ['Carlin, page boy', 'The countess wants a white armchair, carved, with flowers. Carlin borrows one from his employers, and it has to be back before the cook notices.'] },
+  { name: 'Principessa Ruspoli', nameEn: 'Princess Ruspoli', year: '1868', it: ['Zeno, giardiniere', 'La principessa chiede fiori freschi, bianchi come il suo abito. Zeno li porta, se lo fotografi in mezzo a più verde possibile.'], en: ['Zeno, gardener', 'The princess asks for fresh flowers, as white as her dress. Zeno will bring them, if you photograph him surrounded by as much green as possible.'] },
+];
+
+const changes = [
+  { it: ['Via i soldi e la fama', 'Il primo concept era un gestionale, con incassi e reputazione. Metteva fretta, il contrario di quello che cercavo: li ho tolti del tutto, anche dal codice.'], en: ['No more money and fame', 'The first concept was a management game with income and reputation. It added pressure, the opposite of what I was after, so I removed both, code included.'] },
+  { it: ['Da quindici livelli a tre episodi', 'Nel visore ci si stanca presto. Meglio tre storie brevi e complete, da giocare in qualsiasi ordine, di una trama lunga da finire per forza.'], en: ['From fifteen levels to three episodes', 'Headsets are tiring. Three short, complete stories you can play in any order beat one long plot you have to finish.'] },
+  { it: ['Il sole si è fermato', "La luce seguiva un ciclo di quaranta minuti e le ombre delle capriate sembravano nuotare sul pavimento. Ora l'ora la scegli tu, e resta quella."], en: ['The sun stands still', 'Light used to follow a forty-minute cycle, and the shadows of the roof beams seemed to swim across the floor. Now you pick the time and it stays there.'] },
+  { it: ['Comandi rifatti da capo', 'La prima leva sotto il panno sembrava un elastico e la manopola saltava. Le ho sostituite con tasti, un binario e una manopola che si gira col polso.'], en: ['Controls rebuilt from scratch', 'The first lever under the cloth felt like a rubber band and the knob kept jumping. I replaced them with keys, a rail and a knob you turn with your wrist.'] },
+];
+---
+
+<div class="ck cc">
+  {/* ── 01 · Meta e apertura sotto la cover ───────────────────── */}
+  <section class="ck-page ck-p1">
+    <div class="ck-p1-meta">
+      <span><Bi it="GIOCO IN REALTÀ VIRTUALE" en="VIRTUAL REALITY GAME" /></span>
+      <span class="ck-p1-meta-c">ALINARI VR</span>
+      <span class="ck-p1-meta-r">GABRIELE RUFFINI · 2026</span>
+    </div>
+    <div class="ck-p1-bottom">
+      <p class="ck-closing-line"><Bi it="Un gioco VR in cui impari a fare un ritratto come nell'Ottocento: con calma, con le mani e trattenendo il respiro." en="A VR game where you learn to make a portrait the nineteenth-century way: slowly, by hand, holding your breath." /></p>
+    </div>
+  </section>
+
+  {/* ── 02 · Trailer ──────────────────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CAMERA CHIARA · ALINARI VR</span><span>01 · TRAILER</span><span>{folio(2)}</span></header>
+    <p class="cs-section-kicker">01 · TRAILER</p>
+    <h2 class="cs-section-heading"><Bi it="Firenze, XIX secolo" en="Florence, 19th century" /></h2>
+    <video
+      class="cc-video"
+      controls
+      playsinline
+      preload="none"
+      poster={img('trailer-poster.jpg')}
+      width="1920"
+      height="1080"
+      aria-label="Trailer Camera Chiara: Alinari VR"
+      src={img('trailer.mp4')}
+    ></video>
+    <p class="ck-para ck-para-wide"><Bi it="Poco più di un minuto: si vola sui tetti attorno alla cupola del Duomo, si entra in sala di posa e si finisce sotto il panno della macchina fotografica." en="Just over a minute: over the rooftops around the Duomo, into the posing room and finally under the camera's dark cloth. The on-screen titles are in Italian: “Remember their faces”, “Search among the plates”, “Compose the scene”." /></p>
+  </section>
+
+  {/* ── 03 · L'idea ───────────────────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CAMERA CHIARA · ALINARI VR</span><span><Bi it="02 · L'IDEA" en="02 · THE IDEA" /></span><span>{folio(3)}</span></header>
+    <div class="ck-split">
+      <div class="ck-split-text">
+        <p class="cs-section-kicker">02 · <Bi it="L'IDEA" en="THE IDEA" /></p>
+        <h2 class="cs-section-heading ck-heading-big"><Bi it="Dall'altra parte dell'obiettivo" en="The other side of the lens" /></h2>
+        <p class="ck-para"><Bi it="Di un ritratto dell'Ottocento vediamo solo il risultato. Chi ha scelto la sedia, cercato il fuoco sotto un panno nero e contato i secondi in silenzio resta fuori dall'immagine." en="In a nineteenth-century portrait we only see the result. Whoever picked the chair, looked for focus under a black cloth and silently counted the seconds stays out of the picture." /></p>
+        <p class="ck-para"><Bi it="Camera Chiara ti mette lì. Lavori come apprendista nello studio dei Fratelli Alinari, a Firenze, e i ritratti dell'archivio li rifai tu. Il titolo viene dal libro di Roland Barthes sulla fotografia, scritto da chi le foto le guardava. Qui si prova il posto di chi le fa." en="Camera Chiara puts you there. You work as an apprentice in the Fratelli Alinari studio in Florence, remaking the portraits in its archive. The title comes from Roland Barthes's book on photography, written by someone who looked at photographs. Here you try the place of the person who takes them." /></p>
+        <p class="ck-para"><Bi it="È la mia tesi magistrale, sviluppata con la Fondazione Alinari per la Fotografia durante il tirocinio alla Scuola Superiore Sant'Anna di Pisa." en="It is my master's thesis, developed with the Fondazione Alinari per la Fotografia during my internship at Scuola Superiore Sant'Anna in Pisa." /></p>
+      </div>
+      <figure class="ck-fig ck-fig-frame">
+        <img src={img('camera.jpg')} alt="Studio camera on a wooden trolley, 3D model" loading="lazy" />
+        <figcaption><span class="ck-cap-label"><Bi it="LA MACCHINA DA STUDIO" en="THE STUDIO CAMERA" /></span></figcaption>
+      </figure>
+    </div>
+    <div class="cc-stats">
+      <div><strong>3</strong><span><Bi it="episodi, tre ritratti veri" en="episodes, three real portraits" /></span></div>
+      <div><strong>9</strong><span><Bi it="gesti per fare una fotografia" en="gestures to make a photograph" /></span></div>
+      <div><strong>80+</strong><span><Bi it="arredi per comporre la scena" en="pieces to compose the scene" /></span></div>
+      <div><strong>0</strong><span><Bi it="modi per perdere" en="ways to lose" /></span></div>
+    </div>
+  </section>
+
+  {/* ── 04 · La sala di posa ──────────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CAMERA CHIARA · ALINARI VR</span><span><Bi it="03 · LA SALA DI POSA" en="03 · THE POSING ROOM" /></span><span>{folio(4)}</span></header>
+    <div class="ck-head-row">
+      <div>
+        <p class="cs-section-kicker">03 · <Bi it="LA SALA DI POSA" en="THE POSING ROOM" /></p>
+        <h2 class="cs-section-heading"><Bi it="Entrare in una foto del 1899" en="Walking into a photo from 1899" /></h2>
+      </div>
+      <p class="ck-para ck-head-note"><Bi it="La sala è ricostruita da una fotografia d'archivio: le capriate, la grande vetrata, i teli rigati che ammorbidiscono la luce. La attraversi a piedi o col teletrasporto." en="The room is rebuilt from an archive photograph: the roof beams, the great skylight, the striped sheets that soften the light. You cross it on foot or by teleporting." /></p>
+    </div>
+    <figure class="ck-fig cc-wide">
+      <img src={img('archive-vs-game.jpg')} alt="Archive photograph of the Alinari posing room next to its in-game reconstruction" loading="lazy" />
+      <figcaption><span class="ck-cap-label"><Bi it="FOTOGRAFIA D'ARCHIVIO E SALA NEL GIOCO" en="ARCHIVE PHOTOGRAPH AND IN-GAME ROOM" /></span></figcaption>
+    </figure>
+    <div class="ck-cards-2x2 cc-rooms">
+      <figure class="ck-fig"><img src={img('waiting-room.jpg')} alt="Waiting room with sofa and portraits" loading="lazy" /><figcaption><span class="ck-cap-label"><Bi it="LA SALA D'ATTESA" en="THE WAITING ROOM" /></span></figcaption></figure>
+      <figure class="ck-fig"><img src={img('darkroom.jpg')} alt="Lapo, the darkroom assistant, talking to the player" loading="lazy" /><figcaption><span class="ck-cap-label"><Bi it="LAPO, IN CAMERA OSCURA" en="LAPO, IN THE DARKROOM" /></span></figcaption></figure>
+    </div>
+  </section>
+
+  {/* ── 05 · Il ciclo ─────────────────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CAMERA CHIARA · ALINARI VR</span><span><Bi it="04 · COME SI GIOCA" en="04 · HOW IT PLAYS" /></span><span>{folio(5)}</span></header>
+    <p class="cs-section-kicker">04 · <Bi it="COME SI GIOCA" en="HOW IT PLAYS" /></p>
+    <h2 class="cs-section-heading"><Bi it="Due ritratti e uno scambio" en="Two portraits and a trade" /></h2>
+    <ol class="cc-steps">
+      {steps.map((s, i) => (
+        <li>
+          <span class="cc-step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="ck-subhead"><Bi it={s.it[0]} en={s.en[0]} /></h3>
+          <p class="ck-para"><Bi it={s.it[1]} en={s.en[1]} /></p>
+        </li>
+      ))}
+    </ol>
+    <p class="ck-para ck-para-wide"><Bi it="Il primo ritratto è libero e serve a provare. Il secondo segue la fotografia vera. In mezzo c'è uno scambio che mette sullo stesso piano Garibaldi e la seggiolaia che gli procura la poltrona." en="The first portrait is free, a place to experiment. The second follows the real photograph. In between, a trade puts Garibaldi on the same level as the chair maker who finds him an armchair." /></p>
+  </section>
+
+  {/* ── 06 · Il Teatro della mente ────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CAMERA CHIARA · ALINARI VR</span><span><Bi it="05 · IL TEATRO DELLA MENTE" en="05 · THE THEATRE OF THE MIND" /></span><span>{folio(6)}</span></header>
+    <div class="ck-head-row">
+      <div>
+        <p class="cs-section-kicker">05 · <Bi it="IL TEATRO DELLA MENTE" en="THE THEATRE OF THE MIND" /></p>
+        <h2 class="cs-section-heading"><Bi it="Un menu con le quinte di velluto" en="A menu with velvet curtains" /></h2>
+      </div>
+      <p class="ck-para ck-head-note"><Bi it="Si comincia in un piccolo teatro. I ritratti pendono da una giostra: la fai girare, ne scegli uno ed entri nella sua storia." en="You start in a small theatre. The portraits hang from a carousel: spin it, pick one and step into its story." /></p>
+    </div>
+    <figure class="ck-fig cc-wide">
+      <img src={img('theatre.jpg')} alt="Theatre of the Mind with Garibaldi's portrait in a golden frame" loading="lazy" />
+    </figure>
+    <div class="ck-split cc-sharp">
+      <div class="ck-split-text">
+        <h3 class="ck-subhead"><Bi it="Una foto sola, tre dimensioni" en="One photo, three dimensions" /></h3>
+        <p class="ck-para"><Bi it="Quando una cornice ti arriva davanti, la foto prende profondità: muovi la testa e Garibaldi si stacca dal fondale. Si parte da una sola immagine, quindi la profondità la stima SHARP, un modello di Apple che trasforma una fotografia in una scena di Gaussian splatting." en="When a frame stops in front of you, the photo gains depth: move your head and Garibaldi lifts off the backdrop. It all starts from a single image, so the depth is estimated by SHARP, an Apple model that turns one photograph into a Gaussian splatting scene." /></p>
+        <p class="ck-para"><Bi it="Ogni ritratto nasce con quasi 1,2 milioni di punti, troppi per un visore. Una pipeline fatta apposta li porta a 115.000: tiene il dettaglio su volti e pizzi e semplifica lo sfondo. È un'ipotesi di profondità, non una misura, e la cornice serve anche a ricordarlo." en="Each portrait starts out with almost 1.2 million points, too many for a headset. A custom pipeline brings them down to 115,000, keeping detail on faces and lace and simplifying the background. The depth is a hypothesis, not a measurement, and the frame is there to remind you." /></p>
+      </div>
+      <figure class="ck-fig">
+        <img src={img('sharp-relief.jpg')} alt="Garibaldi's portrait in relief, seen from four angles" loading="lazy" />
+        <figcaption><span class="ck-cap-label"><Bi it="LO STESSO RITRATTO DA QUATTRO PUNTI DI VISTA" en="THE SAME PORTRAIT FROM FOUR VIEWPOINTS" /></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {/* ── 07 · Lo Studio ────────────────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CAMERA CHIARA · ALINARI VR</span><span><Bi it="06 · LO STUDIO" en="06 · THE STUDIO" /></span><span>{folio(7)}</span></header>
+    <div class="ck-head-row">
+      <div>
+        <p class="cs-section-kicker">06 · <Bi it="LO STUDIO" en="THE STUDIO" /></p>
+        <h2 class="cs-section-heading"><Bi it="Arredare con la testa fra le nuvole" en="Decorating with your head in the clouds" /></h2>
+      </div>
+      <p class="ck-para ck-head-note"><Bi it="Spostare armadi in VR è scomodo anche se non pesano. Così la scena si compone da seduti, in miniatura, su una scrivania sospesa nel cielo." en="Moving wardrobes in VR is awkward even when they weigh nothing. So you compose the scene sitting down, in miniature, at a desk floating in the sky." /></p>
+    </div>
+    <figure class="ck-fig cc-wide">
+      <img src={img('desk.jpg')} alt="Studio desk with grid sheet, plants and floating catalogue book" loading="lazy" />
+    </figure>
+    <div class="cc-notes">
+      <div class="ck-note"><p class="ck-note-head"><span class="ck-num">1</span> <Bi it="Il libro" en="The book" /></p><p class="ck-para"><Bi it="Un catalogo di oltre ottanta pezzi, incollati come fotografie in un album. Ne prendi uno dalla pagina e lo porti sul foglio." en="A catalogue of over eighty pieces, mounted like photographs in an album. Take one off the page and carry it to the sheet." /></p></div>
+      <div class="ck-note"><p class="ck-note-head"><span class="ck-num">2</span> <Bi it="Il foglio" en="The sheet" /></p><p class="ck-para"><Bi it="La pianta della sala in scala, a quadretti. Verde se il pezzo ci sta, rosso se no." en="A gridded scale plan of the room. Green if the piece fits, red if it does not." /></p></div>
+      <div class="ck-note"><p class="ck-note-head"><span class="ck-num">3</span> <Bi it="La ceralacca" en="The wax seal" /></p><p class="ck-para"><Bi it="Premi il sigillo e torni in sala: ritrovi tutto al suo posto, a grandezza naturale." en="Press the seal and you are back in the room, with everything in place at full size." /></p></div>
+    </div>
+    <div class="ck-cards-2x2">
+      <figure class="ck-fig"><img src={img('sundial-day.jpg')} alt="Sundial set to 15:30, daylight" loading="lazy" /><figcaption><span class="ck-cap-label"><Bi it="ORE 15:30" en="3:30 PM" /></span></figcaption></figure>
+      <figure class="ck-fig"><img src={img('sundial-dusk.jpg')} alt="Sundial set to 17:07, dusk light" loading="lazy" /><figcaption><span class="ck-cap-label"><Bi it="ORE 17:07" en="5:07 PM" /></span></figcaption></figure>
+    </div>
+    <p class="ck-para ck-para-wide"><Bi it="La meridiana di carta decide l'ora della seduta. Con meno luce la posa deve durare di più, e il soggetto deve stare fermo più a lungo." en="The paper sundial sets the time of the sitting. With less light the exposure has to be longer, and your sitter has to keep still for longer too." /></p>
+  </section>
+
+  {/* ── 08 · Sotto il panno ───────────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CAMERA CHIARA · ALINARI VR</span><span><Bi it="07 · LO SCATTO" en="07 · THE SHOT" /></span><span>{folio(8)}</span></header>
+    <div class="ck-split cc-shot">
+      <figure class="ck-fig ck-fig-frame">
+        <img src={img('under-cloth.jpg')} alt="View under the dark cloth: upside-down image on the ground glass" loading="lazy" />
+        <figcaption><span class="ck-cap-label"><Bi it="IL VETRO SMERIGLIATO, NEL GIOCO" en="THE GROUND GLASS, IN GAME" /></span></figcaption>
+      </figure>
+      <div class="ck-split-text">
+        <p class="cs-section-kicker">07 · <Bi it="LO SCATTO" en="THE SHOT" /></p>
+        <h2 class="cs-section-heading ck-heading-big"><Bi it="Il mondo è a testa in giù" en="The world is upside down" /></h2>
+        <p class="ck-para"><Bi it="Chini davvero la testa, entri sotto il panno e la sala sparisce. Resta il vetro smerigliato, con l'immagine capovolta come nelle macchine vere." en="You really do duck your head, slip under the cloth, and the room is gone. What is left is the ground glass, with the image upside down as in a real camera." /></p>
+        <p class="ck-para"><Bi it="Quattro tasti per inquadrare, un binario per la distanza, una manopola che si gira col polso per il fuoco. La gemma in alto si accende quando l'immagine è nitida. E se parli, chi è in posa si volta verso l'obiettivo." en="Four keys to frame, a rail for distance, a knob you turn with your wrist to focus. The gem at the top lights up when the image is sharp. And if you speak, your sitter turns towards the lens." /></p>
+      </div>
+    </div>
+    <ol class="cc-gestures">
+      {gestures.map((g, i) => <li><span aria-hidden="true">{i + 1}</span><p><Bi it={g.it} en={g.en} /></p></li>)}
+    </ol>
+    <p class="ck-para ck-para-wide"><Bi it="La sequenza riprende un manuale del 1864, quello di John Towler. La chimica della lastra l'ho lasciata fuori: la racconta Lapo, il garzone della camera oscura, che non ti dà la mano perché ha le dita sporche d'argento." en="The sequence draws on John Towler's photography manual from 1864. I left out the chemistry of the plate: Lapo, the darkroom assistant, tells you about it. He will not shake your hand, because his fingers are covered in silver." /></p>
+    <div class="ck-cards-2x2">
+      <figure class="ck-fig cc-crop"><img src={img('controls.jpg')} alt="Camera controls: framing keys, distance rail, focus knob" loading="lazy" /><figcaption><span class="ck-cap-label"><Bi it="I COMANDI" en="THE CONTROLS" /></span></figcaption></figure>
+      <figure class="ck-fig cc-crop"><img src={img('watch.jpg')} alt="Pocket watch 3D model" loading="lazy" /><figcaption><span class="ck-cap-label"><Bi it="L'OROLOGIO CHE VIBRA A OGNI SECONDO" en="THE WATCH THAT BUZZES EVERY SECOND" /></span></figcaption></figure>
+    </div>
+  </section>
+
+  {/* ── 09 · Il giudizio ──────────────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CAMERA CHIARA · ALINARI VR</span><span><Bi it="08 · IL GIUDIZIO" en="08 · THE VERDICT" /></span><span>{folio(9)}</span></header>
+    <div class="cc-verdict">
+      <img class="cc-stamp" src={img('stamp.webp')} alt="Five-star stamp" loading="lazy" />
+      <div>
+        <p class="cs-section-kicker">08 · <Bi it="IL GIUDIZIO" en="THE VERDICT" /></p>
+        <h2 class="cs-section-heading ck-heading-big"><Bi it="Venuta male? Si rifà" en="Bad shot? Do it again" /></h2>
+        <p class="ck-para"><Bi it="La lastra sviluppata riceve un timbro, da «appena leggibile» a «magnifica», e due osservazioni scritte in parole semplici. Troppo buia, la posa era corta. Slavata, era lunga." en="The developed plate gets a stamp, from “barely legible” to “magnificent”, and two notes in plain words. Too dark means the exposure was short. Washed out means it was long." /></p>
+        <p class="ck-para"><Bi it="Rifare è gratis e puoi tenere anche il ritratto peggiore: la storia va avanti lo stesso. Il voto serve a capire la fotografia, non a fermarti." en="Retakes are free, and you can keep even your worst portrait: the story goes on anyway. The score is there to help you read the photograph, not to stop you." /></p>
+      </div>
+    </div>
+  </section>
+
+  {/* ── 10 · Gli episodi ──────────────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CAMERA CHIARA · ALINARI VR</span><span><Bi it="09 · GLI EPISODI" en="09 · THE EPISODES" /></span><span>{folio(10)}</span></header>
+    <p class="cs-section-kicker">09 · <Bi it="GLI EPISODI" en="THE EPISODES" /></p>
+    <h2 class="cs-section-heading"><Bi it="Ogni posa ha una storia" en="Every pose has a story" /></h2>
+    <div class="ck-cards-2x2">
+      <figure class="ck-fig cc-crop cc-cast"><img src={img('sitters.jpg')} alt="Garibaldi, Rosa Vercellana and Princess Ruspoli in their archive poses" loading="lazy" /><figcaption><span class="ck-cap-label"><Bi it="I CLIENTI, NELLE POSE D'ARCHIVIO" en="THE CLIENTS, IN THEIR ARCHIVE POSES" /></span></figcaption></figure>
+      <figure class="ck-fig cc-crop cc-cast"><img src={img('neighbours.jpg')} alt="Assunta, Carlin and Zeno" loading="lazy" /><figcaption><span class="ck-cap-label"><Bi it="I VICINI: ASSUNTA, CARLIN, ZENO" en="THE NEIGHBOURS: ASSUNTA, CARLIN, ZENO" /></span></figcaption></figure>
+    </div>
+    <div class="cc-episodes">
+      {episodes.map((e) => (
+        <article>
+          <p class="cc-year">{e.year}</p>
+          <h3 class="ck-subhead"><Bi it={e.name} en={e.nameEn} /></h3>
+          <p class="cc-with">+ <Bi it={e.it[0]} en={e.en[0]} /></p>
+          <p class="ck-para"><Bi it={e.it[1]} en={e.en[1]} /></p>
+        </article>
+      ))}
+    </div>
+    <p class="ck-para ck-para-wide"><Bi it="Le pose e gli oggetti principali vengono dalle fotografie. I vicini, gli scambi e i dialoghi sono inventati, e un registro tiene separate le due cose. I personaggi partono da modelli generati con Meshy; quasi tutte le voci sono state registrate da persone vere." en="The poses and main objects come from the photographs. The neighbours, the trades and the dialogue are invented, and a register keeps the two apart. The characters start from models generated with Meshy; almost all the voices were recorded by real people." /></p>
+  </section>
+
+  {/* ── 11 · Lo stile ─────────────────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CAMERA CHIARA · ALINARI VR</span><span><Bi it="10 · LO STILE" en="10 · THE LOOK" /></span><span>{folio(11)}</span></header>
+    <div class="ck-head-row">
+      <div>
+        <p class="cs-section-kicker">10 · <Bi it="LO STILE" en="THE LOOK" /></p>
+        <h2 class="cs-section-heading"><Bi it="Giocattoli di legno, colorati a matita" en="Wooden toys, coloured in pencil" /></h2>
+      </div>
+      <p class="ck-para ck-head-note"><Bi it="Assi spesse, angoli morbidi, tratto a matita, grana di carta e un velo di seppia. Niente realismo: nel visore, un volto quasi vero mette a disagio." en="Thick planks, soft corners, pencil strokes, paper grain and a veil of sepia. No realism: in a headset, an almost-real face is unsettling." /></p>
+    </div>
+    <figure class="ck-fig cc-wide">
+      <img src={img('seats.jpg')} alt="Twenty-four chairs, armchairs and stools in the game's style" loading="lazy" />
+      <figcaption><span class="ck-cap-label"><Bi it="UNA FAMIGLIA DI SEDUTE" en="A FAMILY OF SEATS" /></span></figcaption>
+    </figure>
+    <div class="ck-cards-3 cc-evolution">
+      <figure class="ck-fig cc-square"><img src={img('v1.jpg')} alt="First version of the sideboard" loading="lazy" /><figcaption><span class="ck-cap-label"><Bi it="CREDENZA, SETTEMBRE" en="SIDEBOARD, SEPTEMBER" /></span></figcaption></figure>
+      <figure class="ck-fig cc-square"><img src={img('v2.jpg')} alt="Current version of the sideboard" loading="lazy" /><figcaption><span class="ck-cap-label"><Bi it="CREDENZA, OTTOBRE" en="SIDEBOARD, OCTOBER" /></span></figcaption></figure>
+      <div>
+        <p class="ck-para"><Bi it="Gli arredi sono stati rifatti due volte. Prima erano troppo scuri e seri, poi troppo sottili. Nascono in Blender da script Python, uno per oggetto, ed è quello che ha permesso di cambiare idea su intere famiglie di mobili." en="The furniture was redone twice. First it was too dark and serious, then too thin. The pieces are generated in Blender by Python scripts, one per object, which is what made it possible to change my mind about whole families of furniture." /></p>
+        <p class="ck-para"><Bi it="Una regola vale per tutti: ogni oggetto deve poter essere contemporaneo ai fratelli Alinari. Quindi niente lampadine." en="One rule applies to all of them: every object must be plausible in the Alinari brothers' lifetime. So, no light bulbs." /></p>
+      </div>
+    </div>
+    <figure class="ck-fig cc-wide"><img src={img('cabinets.jpg')} alt="Eight wardrobes, sideboards and chests of drawers" loading="lazy" /></figure>
+  </section>
+
+  {/* ── 12 · L'archivio ───────────────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CAMERA CHIARA · ALINARI VR</span><span><Bi it="11 · L'ARCHIVIO" en="11 · THE ARCHIVE" /></span><span>{folio(12)}</span></header>
+    <div class="ck-head-row">
+      <div>
+        <p class="cs-section-kicker">11 · <Bi it="L'ARCHIVIO" en="THE ARCHIVE" /></p>
+        <h2 class="cs-section-heading"><Bi it="Chiedi, e piovono fotografie" en="Ask, and photographs rain down" /></h2>
+      </div>
+      <p class="ck-para ck-head-note"><Bi it="Tiri la leva e dici ad alta voce «mostrami i ritratti di Garibaldi». Il gioco cerca nel catalogo online della Fondazione Alinari e le fotografie scendono dall'alto, in cornice." en="Pull the lever and say out loud “show me the portraits of Garibaldi”. The game searches the Fondazione Alinari's online catalogue and the photographs come down from above, framed." /></p>
+    </div>
+    <div class="ck-cards-2x2">
+      <figure class="ck-fig"><img src={img('archive-table.jpg')} alt="Archive table with brass horn, slate and lever" loading="lazy" /><figcaption><span class="ck-cap-label"><Bi it="LA LEVA, LA TROMBA, LA LAVAGNETTA" en="THE LEVER, THE HORN, THE SLATE" /></span></figcaption></figure>
+      <figure class="ck-fig"><img src={img('theatre-frames.jpg')} alt="Archive photographs descending into the theatre" loading="lazy" /><figcaption><span class="ck-cap-label"><Bi it="I RISULTATI DELLA RICERCA" en="THE SEARCH RESULTS" /></span></figcaption></figure>
+    </div>
+  </section>
+
+  {/* ── 13 · Il processo ──────────────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CAMERA CHIARA · ALINARI VR</span><span><Bi it="12 · IL PROCESSO" en="12 · THE PROCESS" /></span><span>{folio(13)}</span></header>
+    <p class="cs-section-kicker">12 · <Bi it="IL PROCESSO" en="THE PROCESS" /></p>
+    <h2 class="cs-section-heading"><Bi it="Quello che ho buttato via" en="What I threw away" /></h2>
+    <div class="cc-changes">
+      {changes.map((c) => (
+        <div>
+          <h3 class="ck-subhead"><Bi it={c.it[0]} en={c.en[0]} /></h3>
+          <p class="ck-para"><Bi it={c.it[1]} en={c.en[1]} /></p>
+        </div>
+      ))}
+    </div>
+    <h3 class="ck-subhead cc-making"><Bi it="Dietro il trailer" en="Behind the trailer" /></h3>
+    <div class="ck-cards-3 cc-trailer-cards">
+      <figure class="ck-fig"><img src={img('florence.jpg')} alt="Florence and the Duomo, rebuilt in Blender" loading="lazy" /></figure>
+      <figure class="ck-fig"><img src={img('trailer-garibaldi.jpg')} alt="Garibaldi in the trailer" loading="lazy" /></figure>
+      <figure class="ck-fig"><img src={img('trailer-brothers.jpg')} alt="The three Alinari brothers in the trailer" loading="lazy" /></figure>
+    </div>
+    <p class="ck-para ck-para-wide"><Bi it="La Firenze del volo iniziale è un modello in Blender che parte da dati geografici aperti e dal rilievo del Comune, poi ridisegnato nello stile del gioco. I personaggi ritrovano la posa della loro fotografia, così il 3D può dissolversi nello scatto originale." en="The Florence of the opening flight is a Blender model based on open geographic data and the city's terrain survey, then redrawn in the style of the game. The characters settle into the pose of their photograph, so the 3D can dissolve into the original shot." /></p>
+    <p class="cc-credit">© OpenStreetMap contributors · <Bi it="Modello del terreno: Comune di Firenze, CC BY 4.0" en="Terrain model: Comune di Firenze, CC BY 4.0" /></p>
+  </section>
+
+  {/* ── 14 · Chiusura ─────────────────────────────────────────── */}
+  <section class="ck-page ck-closing">
+    <figure class="ck-closing-logo">
+      <img src={img('logo-white.webp')} alt="Camera Chiara, Alinari VR" loading="lazy" />
+    </figure>
+    <div class="ck-closing-text">
+      <h2 class="cs-section-heading ck-heading-big"><Bi it="Ora, fermi così" en="Now, hold still" /></h2>
+      <p class="ck-para"><Bi it="I tre episodi ci sono. Il prossimo passo sono le prove con i partecipanti, per capire che cosa resta di un mestiere quando lo fai con le tue mani. Per ora i ritratti in 3D del Teatro richiedono il visore collegato al PC." en="The three episodes are in place. Next come the sessions with participants, to find out what stays with you when you practise a craft with your own hands. For now, the Theatre's 3D portraits need the headset connected to a PC." /></p>
+      <p class="cc-credit"><Bi it="Voci: I Postumi Teatro, compagnia teatrale." en="Voices: I Postumi Teatro, theatre company." /><br /><Bi it="Sound engineering delle voci: The Loft Studio." en="Voice sound engineering: The Loft Studio." /></p>
+      <p class="cc-credit"><Bi it="Fotografie d'archivio: Fondazione Alinari per la Fotografia, Firenze." en="Archive photographs: Fondazione Alinari per la Fotografia, Florence." /></p>
+      <p class="ck-closing-meta"><Bi it="GABRIELE RUFFINI · DICEMBRE 2026" en="GABRIELE RUFFINI · DECEMBER 2026" /></p>
+    </div>
+  </section>
+</div>

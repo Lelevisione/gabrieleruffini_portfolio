@@ -1,0 +1,155 @@
+/* Camera Chiara: Alinari VR. Riusa la griglia a moduli di Croccantissimo
+   (.ck-*); qui solo ciò che serve in più. Accenti: --cs-a rosso velluto
+   #C4452F, --cs-b ottone #F0B94A. */
+
+.cc .ck-num { background: var(--cs-b); color: #2a1208; }
+.cc .ck-split-text .ck-para + .ck-para,
+.cc-evolution .ck-para + .ck-para { margin-top: 1.1rem; }
+.cc .ck-cap-label { line-height: 1.5; }
+
+.cc-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-top: 2.2rem;
+  background: #000;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--cs-b) 45%, transparent);
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.7),
+    0 0 60px -10px color-mix(in srgb, var(--cs-a) 60%, transparent);
+}
+
+.cc-wide { margin-top: 2.8rem; }
+.cc-crop img { aspect-ratio: 16 / 9; object-fit: cover; }
+.cc-square img { aspect-ratio: 1; object-fit: cover; }
+.cc-rooms img { aspect-ratio: 3 / 2; object-fit: cover; }
+.cc-sharp { margin-top: 3.4rem; grid-template-columns: 1fr 1.15fr; align-items: center; }
+.cc-shot { grid-template-columns: 1fr 1.1fr; align-items: center; }
+
+/* Numeri */
+.cc-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  margin-top: 3.6rem;
+}
+.cc-stats > div { padding-top: 1.1rem; border-top: 2px solid var(--cs-b); }
+.cc-stats strong {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-family: 'Press Start 2P', monospace;
+  font-weight: 400;
+  font-size: 1.7rem;
+  color: var(--cs-b);
+}
+.cc-stats > div > span {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, #f2ecff 85%, transparent);
+}
+
+/* Sei passi dell'episodio */
+.cc-steps {
+  list-style: none;
+  margin: 2.8rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+.cc-steps li { padding: 1.5rem 1.5rem 1.7rem; border-radius: 18px; background: #fbf1dc; }
+.cc-steps .ck-subhead { color: #3a180c; }
+.cc-steps .ck-para { color: #5a3a2a; }
+.cc-step-num {
+  display: block;
+  margin-bottom: 1.1rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.05rem;
+  color: #b03a26;
+}
+
+/* Note dello Studio */
+.cc-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  margin-top: 2.2rem;
+}
+
+/* Nove gesti, da leggere riga per riga */
+.cc-gestures {
+  list-style: none;
+  margin: 3rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 clamp(1.2rem, 3vw, 2.4rem);
+}
+.cc-gestures li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid color-mix(in srgb, #f2ecff 22%, transparent);
+}
+.cc-gestures p { margin: 0; font-size: 0.98rem; font-weight: 700; color: #fff; }
+.cc-gestures li > span {
+  flex: none;
+  width: 1.4em;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  color: var(--cs-b);
+}
+
+/* Giudizio */
+.cc-verdict {
+  display: grid;
+  grid-template-columns: minmax(180px, 300px) 1fr;
+  gap: clamp(1.6rem, 6vw, 5rem);
+  align-items: center;
+}
+.cc-stamp { width: 100%; height: auto; display: block; transform: rotate(-9deg); }
+.cc-verdict .ck-para { max-width: 600px; margin-top: 1.4rem; }
+
+/* Episodi e processo */
+.cc-episodes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  margin-top: 2.8rem;
+}
+.cc-episodes article { padding-top: 1.2rem; border-top: 2px solid var(--cs-a); }
+.cc-year {
+  margin: 0 0 0.9rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  color: var(--cs-b);
+}
+.cc-episodes .ck-subhead { margin-bottom: 0.3rem; }
+.cc-with { margin: 0 0 0.9rem; font-size: 0.88rem; font-weight: 700; color: var(--cs-b); }
+
+.cc-changes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.2rem clamp(1.6rem, 5vw, 4rem);
+  margin-top: 2.6rem;
+}
+.cc-making { margin: 3.8rem 0 0; }
+.cc-trailer-cards { margin-top: 1.4rem; }
+.cc-credit {
+  margin: 1.4rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, #f2ecff 65%, transparent);
+}
+
+@media (max-width: 860px) {
+  .cc-stats { grid-template-columns: 1fr 1fr; }
+  .cc-steps, .cc-notes, .cc-gestures, .cc-episodes, .cc-changes,
+  .cc-sharp, .cc-shot, .cc-verdict { grid-template-columns: 1fr; }
+  .cc-stamp { width: 170px; }
+}
+
+/* I personaggi: formato intero, senza tagliare chi sta ai lati. */
+.cc-crop.cc-cast img { aspect-ratio: 2 / 1; }
