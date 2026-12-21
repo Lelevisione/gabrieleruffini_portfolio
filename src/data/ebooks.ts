@@ -2,7 +2,8 @@
 export interface Ebook {
   id: string; title: string; subtitle_en: string; subtitle_it: string;
   cover: string; pageCount: number; kind: 'xhtml' | 'image'; layout: 'single' | 'paired';
-  pageWidth?: number; pageHeight?: number; basePath: string; pagePattern: string;
+  pageWidth?: number; pageHeight?: number; pageSizes?: [number, number][];
+  basePath: string; pagePattern: string;
 }
 export const EBOOKS: Ebook[] = [
   {
@@ -16,6 +17,8 @@ export const EBOOKS: Ebook[] = [
     id: 'la-casina-guide', title: "Wanderer's Guide",
     subtitle_en: 'La Casina B&B', subtitle_it: 'La Casina B&B',
     cover: 'assets/ebook/la-casina-guide/page-1.jpg', pageCount: 9, kind: 'image', layout: 'single',
+    pageSizes: [[923, 1310], [1846, 1310], [1846, 1310], [1846, 1310], [1846, 1310],
+      [1846, 1310], [1846, 1310], [1846, 1310], [923, 1310]],
     basePath: 'assets/ebook/la-casina-guide', pagePattern: 'page-{n}.jpg',
   },
 ];

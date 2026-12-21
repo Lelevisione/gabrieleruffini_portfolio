@@ -305,9 +305,8 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
 
     <!-- Widget evocati dalle pillole in testata: estetica identica al
          portfolio attuale (music player a disco, library.exe, libro) -->
-    <div class="panel-backdrop" id="panel-backdrop" hidden>
-      <section class="mp-root" id="panel-music" role="dialog" aria-modal="true" aria-label="Music player" hidden>
-        <button type="button" class="mp-close" data-close-panel aria-label="Close / Chiudi">×</button>
+      <section class="mp-root" id="panel-music" role="dialog" aria-modal="false" aria-label="Music player" hidden>
+        <button type="button" class="mp-close" data-close-music aria-label="Close / Chiudi">×</button>
         <div class="mp-shape">
           <button type="button" class="mp-play" id="player-toggle" aria-label="Play / Pause" disabled={TRACKS.length === 0}>
             <span class="mp-play-icon" id="player-toggle-icon"></span>
@@ -345,7 +344,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           </div>
         </div>
       </section>
-
+    <div class="panel-backdrop" id="panel-backdrop" hidden>
       <section class="win-raised win-window win-window--library" id="panel-reader" role="dialog" aria-modal="true" aria-label="library.exe" hidden>
         <div class="win-titlebar">
           <span class="win-titlebar-text">library.exe</span>
@@ -825,37 +824,108 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         reader: document.getElementById('panel-reader')!,
         book: document.getElementById('panel-book')!,
       };
-      function syncHeadPills(open: string | null) {
+      /* Stato widget: il player è una finestra flottante non modale
+         (trascinabile, home interattiva sotto); libreria e libro
+         restano overlay modali. Il player resta visibile sopra
+         l'overlay libreria (z-index più alto) e si può trascinare
+         anche mentre la libreria è aperta. */
+      let musicOpen = false;
+      let modalOpen: string | null = null;
+      function syncHeadPills() {
         document.querySelectorAll<HTMLElement>('[data-open-panel]').forEach((b) => {
-          const on = b.dataset.openPanel === open || (open === 'book' && b.dataset.openPanel === 'reader');
+          const on = b.dataset.openPanel === 'music'
+            ? musicOpen
+            : modalOpen === 'reader' || modalOpen === 'book';
           b.classList.toggle('is-active', on);
           b.setAttribute('aria-pressed', String(on));
         });
       }
-      function openPanel(name: string) {
-        Object.entries(panels).forEach(([k, el]) => { el.hidden = k !== name; });
+      function setMusic(open: boolean) {
+        musicOpen = open;
+        panels.music.hidden = !open;
+        if (open) placePlayer();
+        syncHeadPills();
+      }
+      function openModal(name: string) {
+        modalOpen = name;
+        panels.reader.hidden = name !== 'reader';
+        panels.book.hidden = name !== 'book';
         backdrop.hidden = false;
-        syncHeadPills(name);
+        syncHeadPills();
         panels[name].querySelector<HTMLElement>('[data-close-panel]')?.focus();
       }
-      function closePanels() {
+      function closeModal() {
+        modalOpen = null;
         backdrop.hidden = true;
-        Object.values(panels).forEach((el) => { el.hidden = true; });
-        syncHeadPills(null);
+        panels.reader.hidden = true;
+        panels.book.hidden = true;
+        syncHeadPills();
       }
       document.querySelectorAll('[data-open-panel]').forEach((b) =>
-        b.addEventListener('click', () => openPanel((b as HTMLElement).dataset.openPanel!)));
+        b.addEventListener('click', () => {
+          const name = (b as HTMLElement).dataset.openPanel!;
+          if (name === 'music') setMusic(!musicOpen);
+          else openModal(name);
+        }));
       document.querySelectorAll('[data-close-panel]').forEach((b) =>
-        b.addEventListener('click', closePanels));
-      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closePanels(); });
+        b.addEventListener('click', closeModal));
+      document.querySelector('[data-close-music]')!.addEventListener('click', () => setMusic(false));
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModal(); });
       document.addEventListener('keydown', (e) => {
-        if (backdrop.hidden) return;
-        if (e.key === 'Escape') closePanels();
-        if (!readerEl.hidden) {
+        if (e.key === 'Escape') {
+          if (modalOpen) closeModal();
+          else if (musicOpen) setMusic(false);
+          return;
+        }
+        if (modalOpen === 'book' && !readerEl.hidden) {
           if (e.key === 'ArrowRight') readerGo(1);
           if (e.key === 'ArrowLeft') readerGo(-1);
         }
       });
+
+      /* Music player trascinabile (mouse + touch), confinato nel viewport.
+         I controlli (bottoni, slider) non avviano mai il drag. */
+      const playerEl = panels.music;
+      let playerPlaced = false;
+      function clampPlayer() {
+        const w = playerEl.offsetWidth, h = playerEl.offsetHeight;
+        const maxX = Math.max(8, window.innerWidth - w - 8);
+        const maxY = Math.max(8, window.innerHeight - h - 8);
+        const x = Math.min(Math.max(8, playerEl.offsetLeft), maxX);
+        const y = Math.min(Math.max(8, playerEl.offsetTop), maxY);
+        playerEl.style.left = `${x}px`;
+        playerEl.style.top = `${y}px`;
+      }
+      function placePlayer() {
+        if (!playerPlaced) {
+          playerPlaced = true;
+          const bottomGap = window.innerWidth <= 860 ? 92 : 24;
+          playerEl.style.left = '24px';
+          playerEl.style.top = `${window.innerHeight - playerEl.offsetHeight - bottomGap}px`;
+        }
+        clampPlayer();
+      }
+      let drag: { dx: number; dy: number; id: number } | null = null;
+      playerEl.addEventListener('pointerdown', (e) => {
+        if ((e.target as HTMLElement).closest('button, input, a')) return;
+        drag = { dx: e.clientX - playerEl.offsetLeft, dy: e.clientY - playerEl.offsetTop, id: e.pointerId };
+        playerEl.setPointerCapture(e.pointerId);
+        playerEl.classList.add('is-dragging');
+      });
+      playerEl.addEventListener('pointermove', (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        playerEl.style.left = `${e.clientX - drag.dx}px`;
+        playerEl.style.top = `${e.clientY - drag.dy}px`;
+        clampPlayer();
+      });
+      const endDrag = (e: PointerEvent) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        drag = null;
+        playerEl.classList.remove('is-dragging');
+      };
+      playerEl.addEventListener('pointerup', endDrag);
+      playerEl.addEventListener('pointercancel', endDrag);
+      window.addEventListener('resize', () => { if (musicOpen) clampPlayer(); });
 
       /* E-reader: libreria + lettura a doppia pagina (come l'originale) */
       const readerEl = document.getElementById('panel-book')!;
@@ -874,6 +944,32 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           s.push([n, n + 1 <= book.pageCount ? n + 1 : null]);
         return s;
       }
+      /* Il lettore si ridimensiona sul contenuto: la larghezza è la
+         minore tra tetto estetico, spazio orizzontale (frecce incluse)
+         e quella che l'altezza disponibile consente secondo le
+         proporzioni della doppia/pagina singola. Mai scroll: se la
+         pagina è alta, il libro si rimpicciolisce. */
+      function spreadAspect(l: number | null, r: number | null) {
+        if (!curBook) return 1;
+        if (curBook.layout === 'single') {
+          const sz = l ? curBook.pageSizes?.[l - 1] : undefined;
+          return sz ? sz[0] / sz[1] : 0.75;
+        }
+        const pw = curBook.pageWidth!, ph = curBook.pageHeight!;
+        return (2 * pw + 14) / ph;
+      }
+      function fitReader() {
+        if (!curBook) return;
+        const [l, r] = spreads[spreadIdx];
+        const aspect = spreadAspect(l, r);
+        const mobile = window.innerWidth <= 860;
+        const arrowsSpace = mobile ? 92 : 130;
+        const availW = window.innerWidth - arrowsSpace;
+        const availH = window.innerHeight - 40;
+        const cap = curBook.layout === 'single' ? 760 : 980;
+        const w = Math.max(240, Math.min(cap, availW, availH * aspect));
+        readerEl.style.width = `${Math.floor(w)}px`;
+      }
       function renderSpread() {
         if (!curBook) return;
         const [l, r] = spreads[spreadIdx];
@@ -883,8 +979,11 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
             const w = curBook!.pageWidth!, h = curBook!.pageHeight!;
             return `<div class="ebook-page ebook-page-xhtml" style="aspect-ratio:${w}/${h}"><iframe class="ebook-page-frame" src="${pageUrl(n)}" title="${curBook!.title}, ${n}" loading="lazy" style="width:${w}px;height:${h}px"></iframe></div>`;
           }
-          return `<div class="ebook-page"><img class="ebook-page-img" src="${pageUrl(n)}" alt="${curBook!.title}, ${n}" /></div>`;
+          const sz = curBook!.pageSizes?.[n - 1];
+          const ar = sz ? ` style="aspect-ratio:${sz[0]}/${sz[1]}"` : '';
+          return `<div class="ebook-page"${ar}><img class="ebook-page-img" src="${pageUrl(n)}" alt="${curBook!.title}, ${n}" /></div>`;
         };
+        fitReader();
         spreadEl.innerHTML = curBook.layout === 'single' ? page(l) : page(l) + '<div class="ebook-gutter"></div>' + page(r);
         readerEl.classList.toggle('ebook-root--single', curBook.layout === 'single');
         // Scala gli iframe XHTML alla larghezza reale della pagina
@@ -916,7 +1015,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
       const openBook = (id: string) => {
         curBook = EBOOKS.find((x) => x.id === id)!;
         spreads = buildSpreads(curBook); spreadIdx = 0;
-        openPanel('book');
+        openModal('book');
         renderSpread();
       };
       document.querySelectorAll('[data-book]').forEach((b) => {
@@ -927,7 +1026,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
       });
       document.getElementById('reader-prev')!.addEventListener('click', () => readerGo(-1));
       document.getElementById('reader-next')!.addEventListener('click', () => readerGo(1));
-      window.addEventListener('resize', () => { if (!readerEl.hidden) renderSpread(); });
+      window.addEventListener('resize', () => { if (!readerEl.hidden) fitReader(); });
 
       /* Music player (tracce Alinari da src/data/tracks.ts) */
       if (TRACKS.length > 0) {
