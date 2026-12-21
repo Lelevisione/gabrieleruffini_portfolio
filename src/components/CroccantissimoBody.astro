@@ -1,0 +1,301 @@
+---
+// Corpo della case study Croccantissimo Podcast: i 14 moduli della
+// presentazione Behance (novembre 2026, numerati /15 nell'originale,
+// manca la pagina 13) ricreati uno a uno dentro la cornice scura delle
+// case study, con lo stesso metodo di Realtà Giustificata. Ogni sezione
+// replica l'impaginazione interna del modulo: posizioni, proporzioni
+// testo/immagine, griglie e accoppiamenti come nella presentazione.
+// Tipografia e grandezze sono quelle delle case study. Testi esatti
+// dalla presentazione in inglese (lingua originale), italiano traduzione
+// fedele e completa col toggle EN/IT del sito.
+// Immagini ritagliate pulite dai moduli Behance a 1920px; logo ed
+// elementi decorativi hanno lo sfondo rimosso (versioni .webp) per
+// leggersi sul fondo scuro.
+import Bi from './Bi.astro';
+
+interface Props {
+  base: string;
+}
+const { base } = Astro.props;
+const img = (name: string) => `${base}images/croccantissimo-podcast/${name}`;
+---
+
+<div class="ck">
+  {/* ── Modulo 01 / 15 · Copertina: il logo è già la cover hero,
+        qui restano solo meta e riga di chiusura, subito sotto. ── */}
+  <section class="ck-page ck-p1">
+    <div class="ck-p1-meta">
+      <span>BRAND IDENTITY</span>
+      <span class="ck-p1-meta-c">PODCAST · <Bi it="STAGIONE 1" en="SEASON 1" /></span>
+      <span class="ck-p1-meta-r"><Bi it="GABRIELE RUFFINI · NOVEMBRE 2026" en="GABRIELE RUFFINI · NOVEMBER 2026" /></span>
+    </div>
+    <div class="ck-p1-bottom">
+      <p class="ck-closing-line"><Bi it="Un logo da sgranocchiare." en="A logo you can crunch." /></p>
+      <p class="ck-tag"><Bi it="PODCAST · STAGIONE 1" en="PODCAST · SEASON 1" /></p>
+    </div>
+  </section>
+
+  {/* ── Modulo 02 / 15 · 01 THE IDEA ───────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CROCCANTISSIMO · LELEVISIONE</span><span><Bi it="01 · L'IDEA" en="01 · THE IDEA" /></span><span>02 / 15</span></header>
+    <div class="ck-split ck-split-idea">
+      <div class="ck-split-text">
+        <p class="cs-section-kicker">01 · <Bi it="L'IDEA" en="THE IDEA" /></p>
+        <h2 class="cs-section-heading ck-heading-big"><Bi it="Poche briciole, ma buone" en="Just a few crumbs, but good ones" /></h2>
+        <p class="ck-para"><Bi it="Il brief chiedeva un logo molto giocoso, così l'ho preso alla lettera, fino a un certo punto. Il logo gioca in due punti: il morso nella C e la O finale. Tutto il resto vive fuori, così può cambiare ogni stagione e il lettering resta leggibile." en="The brief asked for a very playful logo, so I took it at its word, up to a point. The logo plays in two places: the bite out of the C and the final O. Everything else lives outside, so it can change every season and the lettering stays readable." /></p>
+      </div>
+      <figure class="ck-fig ck-fig-frame ck-idea-fig">
+        <img src={img('poster-idea.jpg')} alt="Croccantissimo poster, logo on pink pattern" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  {/* ── Modulo 03 / 15 · 02 THE LOGO ───────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CROCCANTISSIMO · LELEVISIONE</span><span><Bi it="02 · IL LOGO" en="02 · THE LOGO" /></span><span>03 / 15</span></header>
+    <p class="cs-section-kicker">02 · <Bi it="IL LOGO" en="THE LOGO" /></p>
+    <h2 class="cs-section-heading"><Bi it="Il logo, morso incluso" en="The logo, bite included" /></h2>
+    <div class="ck-logo-grid">
+      <div class="ck-logo-left">
+        <img class="ck-deco ck-deco-candy" src={img('candy-icon.webp')} alt="" loading="lazy" />
+        <div class="ck-note">
+          <p class="ck-note-head"><span class="ck-num">4</span> <Bi it="La profondità" en="The depth" /></p>
+          <p class="ck-para"><Bi it="Uno strato giallo e uno arancione stanno sotto il rosa." en="A yellow and an orange layer sit under the pink." /></p>
+        </div>
+        <img class="ck-deco ck-deco-cookie" src={img('cookie-icon.webp')} alt="" loading="lazy" />
+      </div>
+      <figure class="ck-logo-main">
+        <img src={img('logo-main.webp')} alt="Croccantissimo logo" loading="lazy" />
+      </figure>
+      <div class="ck-logo-notes">
+        <div class="ck-note">
+          <p class="ck-note-head"><span class="ck-num">1</span> <Bi it="Il morso" en="The bite" /></p>
+          <p class="ck-para"><Bi it="Una O ha dato un morso ed è diventata la C di CROC." en="One O took a bite and became the C of CROC." /></p>
+        </div>
+        <div class="ck-note">
+          <p class="ck-note-head"><span class="ck-num">2</span> <Bi it="Le briciole" en="The crumbs" /></p>
+          <p class="ck-para"><Bi it="Sono rimaste dove sono cadute." en="They stayed where they fell." /></p>
+        </div>
+        <div class="ck-note ck-note-lollipop">
+          <p class="ck-note-head"><span class="ck-num">3</span> <Bi it="Il lecca-lecca" en="The lollipop" /></p>
+          <p class="ck-para"><Bi it="La O finale si fa crescere un bastoncino e una spirale." en="The final O grows a stick and a spiral." /></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Modulo 04 / 15 · 03 THE PROCESS ────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CROCCANTISSIMO · LELEVISIONE</span><span><Bi it="03 · IL PROCESSO" en="03 · THE PROCESS" /></span><span>04 / 15</span></header>
+    <p class="cs-section-kicker">03 · <Bi it="IL PROCESSO" en="THE PROCESS" /></p>
+    <h2 class="cs-section-heading"><Bi it="Una O, tre gusti" en="One O, three flavors" /></h2>
+    <div class="ck-cards-3">
+      <figure class="ck-fig">
+        <img src={img('flavor-cookie.jpg')} alt="Logo with cookie O" loading="lazy" />
+        <figcaption><span class="ck-cap-label">COOKIE</span></figcaption>
+      </figure>
+      <figure class="ck-fig ck-fig-onair">
+        <span class="ck-onair">ON AIR</span>
+        <img src={img('flavor-lollipop.jpg')} alt="Logo with lollipop O" loading="lazy" />
+        <figcaption><span class="ck-cap-label">LOLLIPOP</span></figcaption>
+      </figure>
+      <figure class="ck-fig">
+        <img src={img('flavor-candy.jpg')} alt="Logo with candy O" loading="lazy" />
+        <figcaption><span class="ck-cap-label">CANDY</span></figcaption>
+      </figure>
+    </div>
+    <p class="ck-para ck-para-wide"><Bi it="Ho disegnato la O finale tre volte: un cookie con un morso, una caramella incartata e un lecca-lecca. Il lecca-lecca è andato in onda. Cookie e caramella hanno comunque una casa nelle storie in evidenza di Instagram." en="I drew the final O three times: a cookie with a bite out of it, a wrapped candy and a lollipop. The lollipop made it on air. Cookie and candy still have a home in the Instagram highlights." /></p>
+  </section>
+
+  {/* ── Modulo 05 / 15 · 04 VERSIONS ───────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CROCCANTISSIMO · LELEVISIONE</span><span><Bi it="04 · VERSIONI" en="04 · VERSIONS" /></span><span>05 / 15</span></header>
+    <div class="ck-head-row">
+      <div>
+        <p class="cs-section-kicker">04 · <Bi it="VERSIONI" en="VERSIONS" /></p>
+        <h2 class="cs-section-heading"><Bi it="Il logo a dieta" en="The logo on a diet" /></h2>
+      </div>
+      <p class="ck-para ck-head-note"><Bi it="Niente strati d'ombra, per quando lo spazio è stretto o lo sfondo sta già facendo festa." en="No shadow layers, for when space is tight or the background is already throwing a party." /></p>
+    </div>
+    <div class="ck-cards-2x2">
+      <figure class="ck-fig"><img src={img('version-pink.jpg')} alt="Pink logo version" loading="lazy" /><figcaption><span class="ck-cap-label">PINK</span></figcaption></figure>
+      <figure class="ck-fig"><img src={img('version-black.jpg')} alt="Black logo version" loading="lazy" /><figcaption><span class="ck-cap-label">BLACK</span></figcaption></figure>
+      <figure class="ck-fig"><img src={img('version-pink-dark.jpg')} alt="Pink on dark logo version" loading="lazy" /><figcaption><span class="ck-cap-label">PINK, ON DARK</span></figcaption></figure>
+      <figure class="ck-fig"><img src={img('version-cream-dark.jpg')} alt="Cream on dark logo version" loading="lazy" /><figcaption><span class="ck-cap-label">CREAM, ON DARK</span></figcaption></figure>
+    </div>
+  </section>
+
+  {/* ── Modulo 06 / 15 · 05 COLOUR ─────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CROCCANTISSIMO · LELEVISIONE</span><span><Bi it="05 · COLORE" en="05 · COLOUR" /></span><span>06 / 15</span></header>
+    <div class="ck-head-row">
+      <div>
+        <p class="cs-section-kicker">05 · <Bi it="COLORE" en="COLOUR" /></p>
+        <h2 class="cs-section-heading"><Bi it="Il rosa guida, il resto tiene il passo" en="Pink leads, the rest keeps up" /></h2>
+        <p class="ck-para ck-para-wide"><Bi it="Giallo e arancione costruiscono la profondità sotto il rosa. Il blu c'è per le stagioni che hanno bisogno di una pausa fresca, crema e nero tengono la pagina." en="Yellow and orange build the depth under the pink. Blue is there for the seasons that need a cool break, cream and black hold the page." /></p>
+      </div>
+      <img class="ck-deco ck-deco-head" src={img('lollipop-icon.webp')} alt="" loading="lazy" />
+    </div>
+    <div class="ck-palette">
+      <div class="ck-swatch" style="background:#FD138C;color:#fff;--h:100%"><p class="ck-swatch-name">Pink</p><p class="ck-swatch-hex">#FD138C</p></div>
+      <div class="ck-swatch" style="background:#FFBF1E;color:#1E1E1E;--h:88%"><p class="ck-swatch-name"><Bi it="Giallo" en="Yellow" /></p><p class="ck-swatch-hex">#FFBF1E</p></div>
+      <div class="ck-swatch" style="background:#FC6041;color:#fff;--h:94%"><p class="ck-swatch-name"><Bi it="Arancione" en="Orange" /></p><p class="ck-swatch-hex">#FC6041</p></div>
+      <div class="ck-swatch" style="background:#3D9BD4;color:#fff;--h:80%"><p class="ck-swatch-name"><Bi it="Blu" en="Blue" /></p><p class="ck-swatch-hex">#3D9BD4</p></div>
+      <div class="ck-swatch" style="background:#FFF2E7;color:#1E1E1E;--h:92%"><p class="ck-swatch-name"><Bi it="Crema" en="Cream" /></p><p class="ck-swatch-hex">#FFF2E7</p></div>
+      <div class="ck-swatch ck-swatch-outline" style="background:#1E1E1E;color:#fff;--h:86%"><p class="ck-swatch-name"><Bi it="Nero" en="Black" /></p><p class="ck-swatch-hex">#1E1E1E</p></div>
+    </div>
+  </section>
+
+  {/* ── Modulo 07 / 15 · 06 PATTERN ────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CROCCANTISSIMO · LELEVISIONE</span><span>06 · PATTERN</span><span>07 / 15</span></header>
+    <div class="ck-head-row">
+      <div>
+        <p class="cs-section-kicker">06 · PATTERN</p>
+        <h2 class="cs-section-heading"><Bi it="Briciole in ripetizione" en="Crumbs on repeat" /></h2>
+      </div>
+      <p class="ck-para ck-head-note"><Bi it="Un cookie, una caramella e un lecca-lecca, con qualche briciola in mezzo. La tile si ripete senza cuciture e arriva in rosa, crema e trasparente, così può stare su ogni colore della palette." en="A cookie, a candy and a lollipop, with a few crumbs left in between. The tile repeats without seams and comes in pink, cream and transparent, so it can sit on any colour of the palette." /></p>
+    </div>
+    <div class="ck-cards-3">
+      <figure class="ck-fig"><img src={img('pattern-pink.jpg')} alt="Pink pattern tile" loading="lazy" /><figcaption><span class="ck-cap-label">PINK TILE</span></figcaption></figure>
+      <figure class="ck-fig"><img src={img('pattern-cream.jpg')} alt="Cream pattern tile" loading="lazy" /><figcaption><span class="ck-cap-label">CREAM TILE</span></figcaption></figure>
+      <figure class="ck-fig"><img src={img('pattern-transparent.jpg')} alt="Transparent pattern on pink" loading="lazy" /><figcaption><span class="ck-cap-label">TRANSPARENT, ON PINK</span></figcaption></figure>
+    </div>
+  </section>
+
+  {/* ── Modulo 08 / 15 · 07 THE SYSTEM ─────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CROCCANTISSIMO · LELEVISIONE</span><span><Bi it="07 · IL SISTEMA" en="07 · THE SYSTEM" /></span><span>08 / 15</span></header>
+    <p class="cs-section-kicker">07 · <Bi it="IL SISTEMA" en="THE SYSTEM" /></p>
+    <h2 class="cs-section-heading"><Bi it="Squadra che vince non si cambia" en="Never change a winning logo" /></h2>
+    <div class="ck-system">
+      <div class="ck-system-card">
+        <p class="ck-system-num">01</p>
+        <h3 class="ck-subhead"><Bi it="Resta fermo" en="It stays put" /></h3>
+        <p class="ck-para"><Bi it="Logo, rosa e lettering sono sempre gli stessi, così le persone riconoscono il podcast al primo sguardo." en="Logo, pink and lettering are always the same, so people recognize the podcast at first glance." /></p>
+        <img class="ck-system-img" src={img('system-logo.webp')} alt="" loading="lazy" />
+      </div>
+      <div class="ck-system-card">
+        <p class="ck-system-num">02</p>
+        <h3 class="ck-subhead"><Bi it="Cambia ogni stagione" en="It changes every season" /></h3>
+        <p class="ck-para"><Bi it="Ogni stagione porta il suo mondo di oggetti. Tutte le cose giocose che non stanno nel logo vivono qui." en="Each season brings its own world of objects. All the playful things that do not fit in the logo live here." /></p>
+        <img class="ck-system-img ck-system-img-sm" src={img('system-candy.webp')} alt="" loading="lazy" />
+      </div>
+      <div class="ck-system-card">
+        <p class="ck-system-num">03</p>
+        <h3 class="ck-subhead"><Bi it="Viaggia" en="It travels" /></h3>
+        <p class="ck-para"><Bi it="Gli oggetti della stagione lasciano la cover e compaiono in post, sticker e tutto il resto." en="The season's objects leave the cover and show up in posts, stickers and everything else." /></p>
+        <img class="ck-system-img ck-system-img-sm" src={img('system-lollipop.webp')} alt="" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  {/* ── Modulo 09 / 15 · 08 SEASON 1 ───────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CROCCANTISSIMO · LELEVISIONE</span><span><Bi it="08 · STAGIONE 1" en="08 · SEASON 1" /></span><span>09 / 15</span></header>
+    <div class="ck-season">
+      <div class="ck-season-text">
+        <p class="cs-section-kicker">08 · <Bi it="STAGIONE 1" en="SEASON 1" /></p>
+        <h2 class="cs-section-heading ck-heading-big"><Bi it="Gemme, cuori e stelle" en="Gems, hearts and stars" /></h2>
+        <p class="ck-para"><Bi it="Il primo mondo di oggetti: gemme, cuori e stelle su un tavolo rosa. Gli stessi pezzi riempiono la cover del podcast e il banner YouTube." en="The first world of objects: gems, hearts and stars on a pink table. The same pieces fill the podcast cover and the YouTube banner." /></p>
+        <figure class="ck-fig ck-season-banner">
+          <img src={img('youtube-banner.jpg')} alt="YouTube banner, season 1" loading="lazy" />
+          <figcaption><span class="ck-cap-label">YOUTUBE BANNER</span></figcaption>
+        </figure>
+      </div>
+      <figure class="ck-fig ck-season-cover">
+        <img src={img('spotify-cover.jpg')} alt="Spotify cover, season 1" loading="lazy" />
+        <figcaption><span class="ck-cap-label">SPOTIFY COVER</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {/* ── Modulo 10 / 15 · 09 MOCKUPS ────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CROCCANTISSIMO · LELEVISIONE</span><span>09 · MOCKUPS</span><span>10 / 15</span></header>
+    <div class="ck-split ck-split-press">
+      <div class="ck-split-text">
+        <p class="cs-section-kicker">09 · MOCKUPS</p>
+        <h2 class="cs-section-heading ck-heading-big"><Bi it="Premi play" en="Press play" /></h2>
+        <p class="ck-para"><Bi it="La Stagione 1 dove le persone la troveranno: la pagina del canale YouTube e il player Spotify." en="Season 1 where people will find it: the YouTube channel page and the Spotify player." /></p>
+        <figure class="ck-fig ck-press-yt">
+          <img src={img('youtube-channel.jpg')} alt="YouTube channel page" loading="lazy" />
+          <figcaption><span class="ck-cap-label">YOUTUBE CHANNEL</span></figcaption>
+        </figure>
+      </div>
+      <figure class="ck-fig ck-press-phone">
+        <img src={img('spotify-player.jpg')} alt="Spotify player on phone" loading="lazy" />
+        <figcaption><span class="ck-cap-label">SPOTIFY PLAYER</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  {/* ── Modulo 11 / 15 · 10 SOCIAL ─────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CROCCANTISSIMO · LELEVISIONE</span><span>10 · SOCIAL</span><span>11 / 15</span></header>
+    <div class="ck-social">
+      <figure class="ck-fig ck-fig-frame ck-social-poster">
+        <img src={img('social-poster.jpg')} alt="Instagram post, season 1 objects" loading="lazy" />
+      </figure>
+      <div class="ck-social-text">
+        <p class="cs-section-kicker">10 · SOCIAL</p>
+        <h2 class="cs-section-heading ck-heading-big"><Bi it="Dammi le briciole" en="Feed me crumbs" /></h2>
+        <div class="ck-social-box">
+          <h3 class="ck-subhead ck-subhead-pink">Instagram posts</h3>
+          <p class="ck-para"><Bi it="Gli oggetti fanno da cornice e sfondo, e il logo piatto firma ogni post." en="The objects work as frame and background, and the flat logo signs each post." /></p>
+        </div>
+        <div class="ck-social-box ck-social-highlights">
+          <div>
+            <h3 class="ck-subhead ck-subhead-pink">Highlights</h3>
+            <p class="ck-para"><Bi it="Un cookie, una caramella e un lecca-lecca, ognuno nel suo cerchio." en="A cookie, a candy and a lollipop, each in its own circle." /></p>
+          </div>
+          <img class="ck-highlights-img" src={img('highlights-icons.webp')} alt="Highlight icons: cookie, candy, lollipop" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Modulo 12 / 15 · 11 MOCKUPS ────────────────────────────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CROCCANTISSIMO · LELEVISIONE</span><span>11 · MOCKUPS</span><span>12 / 15</span></header>
+    <div class="ck-head-row">
+      <div>
+        <p class="cs-section-kicker">11 · MOCKUPS</p>
+        <h2 class="cs-section-heading"><Bi it="In giro per il mondo" en="Out in the wild" /></h2>
+      </div>
+      <p class="ck-para ck-head-note"><Bi it="L'identità in strada, sul muro e in una bustina di plastica: un poster, un'insegna neon e un pacchetto di sticker." en="The identity on the street, on the wall and in a plastic bag: a poster, a neon sign and a sticker pack." /></p>
+    </div>
+    <div class="ck-cards-3 ck-cards-mockups">
+      <figure class="ck-fig"><img src={img('mockup-poster.jpg')} alt="Street poster mockup" loading="lazy" /><figcaption><span class="ck-cap-label">STREET POSTER</span></figcaption></figure>
+      <figure class="ck-fig"><img src={img('mockup-neon.jpg')} alt="Neon sign mockup" loading="lazy" /><figcaption><span class="ck-cap-label">NEON SIGN</span></figcaption></figure>
+      <figure class="ck-fig"><img src={img('mockup-stickers.jpg')} alt="Sticker pack mockup" loading="lazy" /><figcaption><span class="ck-cap-label">STICKER PACK</span></figcaption></figure>
+    </div>
+  </section>
+
+  {/* ── Modulo 13 · 13 THE LAUNCH (14 / 15 nell'originale) ─────── */}
+  <section class="ck-page">
+    <header class="ck-folio"><span>CROCCANTISSIMO · LELEVISIONE</span><span><Bi it="13 · IL LANCIO" en="13 · THE LAUNCH" /></span><span>14 / 15</span></header>
+    <div class="ck-split ck-split-launch">
+      <div class="ck-split-text">
+        <p class="cs-section-kicker">13 · <Bi it="IL LANCIO" en="THE LAUNCH" /></p>
+        <h2 class="cs-section-heading ck-heading-big"><Bi it="La Stagione 1 va in onda" en="Season 1 goes on air" /></h2>
+        <p class="ck-para ck-launch-para"><Bi it="Per il lancio gli oggetti hanno lasciato la cover e sono atterrati sui volti degli host. Ogni gemma e ogni dolcetto può staccarsi e funzionare come sticker da solo." en="For the launch the objects left the cover and landed on the hosts' faces. Every gem and every sweet can peel off and work as a sticker on its own." /></p>
+      </div>
+      <figure class="ck-fig ck-fig-frame ck-launch-fig">
+        <img src={img('hosts-photo.jpg')} alt="Gli Host, season 1 launch" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  {/* ── Modulo 14 · Chiusura (15 / 15) ─────────────────────────── */}
+  <section class="ck-page ck-closing">
+    <figure class="ck-closing-logo">
+      <img src={img('closing-logo.webp')} alt="Croccantissimo logo" loading="lazy" />
+    </figure>
+    <div class="ck-closing-text">
+      <h2 class="cs-section-heading ck-heading-big"><Bi it="Restate sintonizzati" en="Stay tuned" /></h2>
+      <p class="ck-para"><Bi it="Identità visiva Croccantissimo, di Lelevisione." en="Croccantissimo visual identity, by Lelevisione." /></p>
+      <p class="ck-closing-meta"><Bi it="GABRIELE RUFFINI · NOVEMBRE 2026" en="GABRIELE RUFFINI · NOVEMBER 2026" /></p>
+    </div>
+  </section>
+</div>

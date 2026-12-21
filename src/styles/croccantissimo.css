@@ -1,0 +1,340 @@
+/* Croccantissimo Podcast: i 14 moduli della presentazione Behance
+   ricreati dentro la cornice scura delle case study, stesso metodo di
+   Realtà Giustificata. Ogni .ck-page replica l'impaginazione interna
+   del modulo (proporzioni, colonne, accoppiamenti); tipografia e
+   grandezze sono quelle delle case study. Su mobile tutto si impila
+   in ordine di lettura. Accenti: --cs-a rosa #FD138C, --cs-b giallo
+   #FFBF1E. */
+
+.ck {
+  position: relative;
+  z-index: 2;
+}
+
+.ck-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3rem clamp(1.2rem, 5vw, 3rem) 3.4rem;
+  border-top: 1px solid color-mix(in srgb, var(--cs-a) 22%, transparent);
+}
+
+.ck-folio {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 55%, transparent);
+  white-space: nowrap;
+}
+.ck-folio span:nth-child(2) { text-align: center; }
+
+.ck-heading-big { max-width: 92%; }
+
+.ck-para {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, #f2ecff 85%, transparent);
+}
+.ck-para-wide { max-width: 760px; margin-top: 2.2rem; }
+
+.ck-subhead {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+.ck-subhead-pink { color: var(--cs-a); }
+
+.ck-closing-line {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  line-height: 1.45;
+  color: #fff;
+  max-width: 620px;
+}
+
+.ck-tag {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--cs-a);
+  white-space: nowrap;
+}
+
+.ck-fig { margin: 0; min-width: 0; position: relative; }
+.ck-fig img { width: 100%; height: auto; display: block; border-radius: 14px; }
+.ck-fig figcaption { margin-top: 0.8rem; }
+.ck-cap-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+  text-align: center;
+}
+.ck-fig-frame img {
+  border: 2px solid color-mix(in srgb, var(--cs-a) 55%, transparent);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.65);
+}
+
+.ck-deco { display: block; height: auto; }
+
+/* Pagina 01: meta e chiusura subito sotto la cover hero */
+.ck-p1 { border-top: none; padding-top: 0.4rem; margin-top: -1.6rem; }
+.ck-p1-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid color-mix(in srgb, #f2ecff 35%, transparent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 80%, transparent);
+  white-space: nowrap;
+}
+.ck-p1-meta-c { text-align: center; }
+.ck-p1-meta-r { text-align: right; }
+.ck-p1-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+
+/* Split testo/immagine (idea, press play, lancio) */
+.ck-split {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: start;
+}
+.ck-split-text .ck-para { margin-top: 1.8rem; max-width: 560px; }
+.ck-idea-fig { max-width: 460px; justify-self: end; width: 100%; }
+
+/* Pagina logo: note ai lati, logo al centro */
+.ck-logo-grid {
+  display: grid;
+  grid-template-columns: 1fr 2.1fr 1.15fr;
+  gap: clamp(1.2rem, 4vw, 3rem);
+  align-items: start;
+  margin-top: 2.6rem;
+}
+.ck-logo-main { margin: 0; }
+.ck-logo-main img { width: 100%; height: auto; display: block; }
+.ck-logo-left { display: flex; flex-direction: column; gap: 2.4rem; }
+.ck-deco-candy { width: 46%; }
+.ck-deco-cookie { width: 62%; }
+.ck-logo-notes { display: flex; flex-direction: column; gap: 2.6rem; padding-top: 0.4rem; }
+.ck-note-lollipop { margin-top: 3.2rem; }
+.ck-note-head {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.ck-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--cs-a);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Card in fila / griglia */
+.ck-cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 2.8rem;
+  align-items: start;
+}
+.ck-cards-2x2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 2.8rem;
+}
+.ck-fig-onair { margin-top: -1.1rem; }
+.ck-onair {
+  position: absolute;
+  top: -0.65rem;
+  right: 1.4rem;
+  z-index: 2;
+  padding: 0.28rem 0.9rem;
+  border-radius: 999px;
+  background: var(--cs-a);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* Testata con nota a destra */
+.ck-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(1.6rem, 5vw, 4rem);
+}
+.ck-head-note { max-width: 420px; padding-top: 2.6rem; }
+.ck-deco-head { width: 130px; flex: none; }
+
+/* Palette: pillole alte come nel modulo */
+.ck-palette {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(0.7rem, 2vw, 1.4rem);
+  align-items: end;
+  margin-top: 3rem;
+  height: 430px;
+}
+.ck-swatch {
+  height: var(--h, 100%);
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 2.6rem;
+  text-align: center;
+}
+.ck-swatch-outline { border: 2px solid #f2ecff; }
+.ck-swatch-name { margin: 0; font-size: 1.05rem; font-weight: 700; }
+.ck-swatch-hex { margin: 0.45rem 0 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; }
+
+/* Sistema: tre card crema come nel modulo */
+.ck-system {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 2.8rem;
+}
+.ck-system-card {
+  background: #FFF2E7;
+  color: #1E1E1E;
+  border: 3px solid #1E1E1E;
+  border-radius: 26px;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55);
+  padding: 1.8rem 1.7rem 2rem;
+  display: flex;
+  flex-direction: column;
+}
+.ck-system-card .ck-subhead { color: #1E1E1E; }
+.ck-system-card .ck-para { color: rgba(30, 30, 30, 0.85); }
+.ck-system-num {
+  margin: 0 0 1.4rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.9rem;
+  color: var(--cs-a);
+  text-shadow: 3px 3px 0 var(--cs-b);
+}
+.ck-system-img { margin-top: auto; padding-top: 1.8rem; width: 58%; height: auto; align-self: flex-end; }
+.ck-system-img-sm { width: 38%; }
+
+/* Season 1: testo e banner a sinistra, cover a destra */
+.ck-season {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: start;
+}
+.ck-season-text .ck-para { margin-top: 1.8rem; max-width: 520px; }
+.ck-season-banner { margin-top: 3rem; }
+.ck-season-banner .ck-cap-label { text-align: left; }
+.ck-season-cover { max-width: 520px; justify-self: end; width: 100%; }
+
+/* Press play */
+.ck-split-press { grid-template-columns: 1.35fr 1fr; }
+.ck-press-yt { margin-top: 2.6rem; }
+.ck-press-yt .ck-cap-label, .ck-press-phone .ck-cap-label { text-align: left; }
+
+/* Social: poster a sinistra, box a destra */
+.ck-social {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: start;
+}
+.ck-social-poster { max-width: 440px; width: 100%; }
+.ck-social-box {
+  margin-top: 1.6rem;
+  border: 2px solid color-mix(in srgb, #f2ecff 75%, transparent);
+  border-radius: 18px;
+  padding: 1.4rem 1.6rem;
+  box-shadow: 6px 6px 0 color-mix(in srgb, var(--cs-a) 65%, transparent);
+}
+.ck-social-highlights {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+.ck-highlights-img { width: 42%; height: auto; flex: none; }
+
+/* Lancio */
+.ck-split-launch { grid-template-columns: 1.1fr 1fr; }
+.ck-launch-para { margin-top: 4.5rem; }
+.ck-launch-fig { max-width: 540px; justify-self: end; width: 100%; }
+
+/* Chiusura: logo a sinistra, testo a destra come nella card */
+.ck-closing {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  align-items: center;
+}
+.ck-closing-logo { margin: 0; }
+.ck-closing-logo img { width: 100%; height: auto; display: block; }
+.ck-closing-text .ck-para { margin-top: 1.6rem; }
+.ck-closing-meta {
+  margin: 4.5rem 0 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #f2ecff 70%, transparent);
+}
+
+@media (max-width: 860px) {
+  .ck-folio { white-space: normal; }
+  .ck-p1-meta { flex-wrap: wrap; white-space: normal; }
+  .ck-p1-bottom { flex-direction: column; align-items: flex-start; }
+  .ck-split, .ck-season, .ck-social, .ck-closing, .ck-logo-grid {
+    grid-template-columns: 1fr;
+  }
+  .ck-idea-fig, .ck-season-cover, .ck-launch-fig, .ck-social-poster {
+    justify-self: start;
+  }
+  .ck-logo-left { flex-direction: row; align-items: flex-start; }
+  .ck-deco-candy, .ck-deco-cookie { width: 90px; }
+  .ck-note-lollipop { margin-top: 0; }
+  .ck-cards-3, .ck-system { grid-template-columns: 1fr; }
+  .ck-cards-2x2 { grid-template-columns: 1fr; }
+  .ck-fig-onair { margin-top: 0; }
+  .ck-head-row { flex-direction: column; }
+  .ck-head-note { padding-top: 0; }
+  .ck-deco-head { width: 90px; }
+  .ck-palette { grid-template-columns: repeat(3, 1fr); height: auto; }
+  .ck-swatch { height: 240px; }
+  .ck-social-highlights { flex-direction: column; align-items: flex-start; }
+  .ck-highlights-img { width: 70%; }
+  .ck-launch-para { margin-top: 1.8rem; }
+  .ck-closing-meta { margin-top: 2.4rem; }
+}
