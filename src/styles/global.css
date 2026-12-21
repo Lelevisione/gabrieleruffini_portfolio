@@ -304,10 +304,6 @@ html[data-lang='it'] .t-en { display: none; }
   .filter-bar { background: rgba(250, 246, 236, 0.94); }
 }
 /* In vista progetto la barra si fa un filo più discreta, ma resta lì. */
-.app[data-view='project'] .filter-bar {
-  transform: translateX(-50%) scale(0.94);
-  opacity: 0.94;
-}
 .pill {
   flex: none;
   padding: 7px 10px;
@@ -471,8 +467,6 @@ html[data-lang='it'] .t-en { display: none; }
   .colophon { display: none; }
 
   /* Vista progetto mobile: insight sopra (scorrevole), galleria sotto */
-  .app[data-view='project'] { grid-template-rows: minmax(0, 48dvh) 1fr; }
-  .app[data-view='project'] .left-scroll { overflow-y: auto; }
   .insight-cat { margin-top: 18px; }
   .insight-title { font-size: 2rem; }
   .insight-desc { font-size: 1rem; }
@@ -486,8 +480,7 @@ html[data-lang='it'] .t-en { display: none; }
     bottom: 14px;
     max-width: calc(100% - 20px);
   }
-  .app[data-view='project'] .filter-bar { transform: translateX(-50%) scale(0.94); }
-  .bento-track { padding-top: var(--gap); }
+    .bento-track { padding-top: var(--gap); }
   .bento.is-static .bento-set {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: start;

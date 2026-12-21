@@ -43,6 +43,42 @@ linkLabel_it: "Vedi su Behance"
 description_en: "Two or three sentences about the project: context, idea, result."
 description_it: "Due o tre frasi sul progetto: contesto, idea, risultato."
 
+# ── CASE STUDY (pagina progetto a tutto schermo) ─────────────────────
+# Struttura riciclata 1:1 dal portfolio attuale: finestra retro, hero,
+# cover, galleria, video opzionale, sezioni, quote, footer con tool.
+# Testi in inglese, come nell'originale. accent = colori della categoria
+# (uiux ciano/magenta, graphic verde brat, social rosa, xr azzurro/lavanda,
+# branding rosa). Le icone item sono nomi di file in
+# public/assets/icons/pixelart/ (senza .svg).
+caseStudy:
+  accent: { primary: "#ff2ea6", secondary: "#ffb3e0" }
+  eyebrow: "BRANDING · VISUAL IDENTITY"
+  tagline: "One strong line that sums up the project."
+  # subtagline: "Optional italic line under the tagline."
+  meta:
+    - { label: "Year", value: "2026" }
+    - { label: "Role", value: "Brand identity" }
+  # demoUrl: "https://…"        # bottone "Try it out!" opzionale
+  cover: "/images/nome-progetto/cover.jpg"
+  gallery: ["/images/nome-progetto/01.jpg", "/images/nome-progetto/02.jpg"]
+  # video: { id: "123456789", orientation: "portrait" }  # Vimeo, opzionale
+  # rainbow: true               # titolo hero arcobaleno (progetti playful)
+  sections:
+    - heading: "The Idea"
+      intro: "Short intro to the section."
+      items:
+        - { icon: "sparkles", title: "First point", text: "What it is and why it matters." }
+        - { icon: "eye", title: "Second point", text: "…" }
+      paragraphs: ["Optional closing paragraph."]
+    - heading: "Numbers"
+      stats:
+        - { value: "20", label: "Standard Answers" }
+  quote:
+    text: "“A line worth remembering.”"
+    attribution: "Project name — 2026"
+    # coda: "Optional italic note under the quote."
+  tools: ["Figma", "Illustrator"]
+
 sample: false      # true solo per i progetti campione del prototipo
 draft: false       # true = nascosto dal sito
 ---

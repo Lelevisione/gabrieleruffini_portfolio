@@ -1,0 +1,147 @@
+---
+// Case study a tutto schermo, riciclata 1:1 dal portfolio attuale
+// (ProjectCaseStudy.tsx): finestra retro massimizzata su "desktop" scuro,
+// title bar sticky, hero centrata, cover, galleria, video, sezioni con
+// stats/item pixelart, quote e footer con tool tag + back.
+// I contenuti vivono nel frontmatter del progetto (campo caseStudy).
+interface Props {
+  p: any;
+  base: string;
+  active: boolean;
+}
+const { p, base, active } = Astro.props;
+const cs = p.data.caseStudy;
+const accent = cs?.accent ?? { primary: '#c3bce9', secondary: '#f2c0dc' };
+const img = (path: string) => `${base}${path.replace(/^\//, '')}`;
+---
+
+{
+  cs && (
+    <section
+      class="cs-desktop"
+      data-casestudy={p.id}
+      hidden={!active}
+      aria-label={cs.title ?? p.data.title_en}
+    >
+      <div
+        class="win-raised cs-window"
+        style={`--cs-a: ${accent.primary}; --cs-b: ${accent.secondary}`}
+      >
+        <div class="win-titlebar cs-titlebar">
+          <span class="win-titlebar-text">{p.id}.casestudy</span>
+          <div class="win-titlebar-controls">
+            <span class="win-raised win-sq-btn" aria-hidden="true">_</span>
+            <span class="win-raised win-sq-btn" aria-hidden="true">□</span>
+            <button type="button" class="win-raised win-sq-btn" data-close aria-label="Close">
+              ×
+            </button>
+          </div>
+        </div>
+
+        <div class="win-sunken cs-body">
+          <div class="cs-grid-floor" />
+          <div class="cs-scanlines" />
+
+          <main class={`cs-hero ${cs.rainbow ? 'cs-hero--rainbow' : ''}`}>
+            <p class="cs-eyebrow">{cs.eyebrow}</p>
+            <h1 class="cs-title">{cs.title ?? p.data.title_en}</h1>
+            <p class="cs-tagline">{cs.tagline}</p>
+            {cs.subtagline && <p class="cs-subtagline">{cs.subtagline}</p>}
+
+            <dl class="cs-meta">
+              {cs.meta.map((m: any) => (
+                <div class="cs-meta-item">
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {cs.demoUrl && (
+              <a class="cs-demo-btn" href={cs.demoUrl} target="_blank" rel="noopener noreferrer">
+                Try it out!
+              </a>
+            )}
+          </main>
+
+          <div class="cs-cover-frame">
+            <img src={img(cs.cover)} alt={cs.title ?? p.data.title_en} class="cs-cover" loading={active ? 'eager' : 'lazy'} />
+          </div>
+
+          {cs.gallery.length > 0 && (
+            <div class="cs-gallery">
+              {cs.gallery.map((file: string) => (
+                <img src={img(file)} alt="" class="cs-gallery-img" loading="lazy" />
+              ))}
+            </div>
+          )}
+
+          {cs.video && (
+            <div class={`cs-video-frame ${cs.video.orientation === 'portrait' ? 'cs-video-frame--portrait' : ''}`}>
+              <iframe
+                class="cs-video"
+                src={`https://player.vimeo.com/video/${cs.video.id}?title=0&byline=0&portrait=0&fl=tl&fe=ec`}
+                title={`${cs.title ?? p.data.title_en} video`}
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              />
+            </div>
+          )}
+
+          {cs.sections.map((section: any) => (
+            <section class="cs-section">
+              <h2 class="cs-section-heading">{section.heading}</h2>
+              {section.intro && <p class="cs-section-intro">{section.intro}</p>}
+
+              {section.stats && (
+                <div class="cs-stats">
+                  {section.stats.map((s: any) => (
+                    <div class="cs-stat">
+                      <span class="cs-stat-value">{s.value}</span>
+                      <span class="cs-stat-label">{s.label}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {section.items && (
+                <div class="cs-items">
+                  {section.items.map((it: any) => (
+                    <div class="cs-item">
+                      <span
+                        class="cs-item-icon"
+                        style={`--icon: url(${base}assets/icons/pixelart/${it.icon}.svg)`}
+                      />
+                      <h3 class="cs-item-title">{it.title}</h3>
+                      <p class="cs-item-text">{it.text}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {section.paragraphs?.map((para: string) => <p class="cs-section-para">{para}</p>)}
+            </section>
+          ))}
+
+          <section class="cs-quote">
+            <p class="cs-quote-text">{cs.quote.text}</p>
+            <p class="cs-quote-attr">{cs.quote.attribution}</p>
+            {cs.quote.coda && <p class="cs-quote-coda">{cs.quote.coda}</p>}
+          </section>
+
+          <footer class="cs-footer">
+            <div class="cs-tools">
+              {cs.tools.map((t: string) => (
+                <span class="cs-tool-tag">{t}</span>
+              ))}
+            </div>
+            <button type="button" class="cs-back" data-close>
+              Back to the portfolio
+            </button>
+          </footer>
+        </div>
+      </div>
+    </section>
+  )
+}

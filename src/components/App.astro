@@ -1,9 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import CoverArt from './CoverArt.astro';
+import CaseStudy from './CaseStudy.astro';
 import { EBOOKS } from '../data/ebooks';
 import { TRACKS } from '../data/tracks';
 import '../styles/global.css';
+import '../styles/case-study.css';
 import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/fraunces/full-italic.css';
 import '@fontsource-variable/inter';
@@ -52,6 +54,12 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
       content="Portfolio of Gabriele Ruffini, XR developer and graphic designer working where art history meets digital technology."
     />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
     <script is:inline>
       // Lingua prima del paint: scelta salvata > lingua del browser > EN.
       try {
@@ -127,84 +135,6 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
             <p class="colophon">© 2026 Gabriele Ruffini — <span class="t-en">Tuscany, Italy</span><span class="t-it">Toscana, Italia</span></p>
           </section>
 
-          <!-- Vista insight progetto (una per progetto, mostrata quella attiva) -->
-          {
-            projects.map((p) => (
-              <section
-                class="insight"
-                data-insight={p.id}
-                hidden={p.id !== activeSlug}
-                aria-label={p.data.title_en}
-              >
-                <header class="left-top">
-                  <button type="button" class="close-btn" data-close>
-                    <span aria-hidden="true">←</span>
-                    <span class="t-en">All projects</span>
-                    <span class="t-it">Tutti i progetti</span>
-                  </button>
-                  <div class="lang-toggle" role="group" aria-label="Language / Lingua">
-                    <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-                    <span aria-hidden="true">/</span>
-                    <button type="button" data-set-lang="it" aria-pressed="false">IT</button>
-                  </div>
-                </header>
-
-                <p class="insight-cat">
-                  <span class="t-en">{p.data.category.en}</span>
-                  <span class="t-it">{p.data.category.it}</span>
-                  {p.data.year && (
-                    <>
-                      <span class="dot" aria-hidden="true"> · </span>
-                      {p.data.year}
-                    </>
-                  )}
-                </p>
-                <h2 class="insight-title">
-                  <span class="t-en">{p.data.title_en}</span>
-                  <span class="t-it">{p.data.title_it}</span>
-                </h2>
-
-                <dl class="meta">
-                  <div>
-                    <dt><span class="t-en">Role</span><span class="t-it">Ruolo</span></dt>
-                    <dd>
-                      <span class="t-en">{p.data.role_en}</span>
-                      <span class="t-it">{p.data.role_it}</span>
-                    </dd>
-                  </div>
-                  {p.data.year && (
-                    <div>
-                      <dt><span class="t-en">Year</span><span class="t-it">Anno</span></dt>
-                      <dd>{p.data.year}</dd>
-                    </div>
-                  )}
-                  {p.data.tags.length > 0 && (
-                    <div>
-                      <dt>Tags</dt>
-                      <dd class="tags">
-                        {p.data.tags.map((t) => (
-                          <span class="tag">{t}</span>
-                        ))}
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-
-                <p class="insight-desc">
-                  <span class="t-en">{p.data.description_en}</span>
-                  <span class="t-it">{p.data.description_it}</span>
-                </p>
-
-                {p.data.link && (
-                  <a class="ext-link" href={p.data.link} target="_blank" rel="noopener">
-                    <span class="t-en">{p.data.linkLabel_en}</span>
-                    <span class="t-it">{p.data.linkLabel_it}</span>
-                    <span aria-hidden="true"> ↗</span>
-                  </a>
-                )}
-              </section>
-            ))
-          }
         </div>
       </aside>
 
@@ -227,7 +157,7 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
 
         <!-- Bento: unico contenitore scorribile (auto + manuale).
              Due set identici impilati per il loop continuo. -->
-        <div class="bento" id="bento" hidden={!!active}>
+        <div class="bento" id="bento">
           <div class="bento-track" id="bento-track">
           {[false, true].map((clone) => (
             <div class={`bento-set${clone ? ' is-clone' : ''}`} aria-hidden={clone ? 'true' : undefined}>
@@ -270,38 +200,13 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           </div>
         </div>
 
-        <!-- Gallerie progetto -->
-        {
-          projects.map((p) => (
-            <section class="gallery" data-gallery={p.id} hidden={p.id !== activeSlug}>
-              <figure class="gallery-hero">
-                {p.data.coverImage ? (
-                  <img src={`${base}${p.data.coverImage.replace(/^\//, '')}`} alt="" />
-                ) : (
-                  <CoverArt {...p.data.cover} letter={p.data.title_en.charAt(0)} uid={`hero-${p.id}`} />
-                )}
-              </figure>
-              {p.data.gallery.map((g, i) => (
-                <figure class="gallery-item">
-                  {g.src ? (
-                    <img src={`${base}${g.src.replace(/^\//, '')}`} alt="" loading="lazy" />
-                  ) : (
-                    <CoverArt from={g.from} to={g.to} motif={g.motif} ink={g.ink} uid={`gal-${p.id}-${i}`} />
-                  )}
-                  {(g.caption_en || g.caption_it) && (
-                    <figcaption>
-                      <span class="t-en">{g.caption_en}</span>
-                      <span class="t-it">{g.caption_it}</span>
-                    </figcaption>
-                  )}
-                </figure>
-              ))}
-            </section>
-          ))
-        }
       </main>
     </div>
 
+
+    <!-- Pagine progetto: case study a tutto schermo riciclate 1:1 dal
+         portfolio attuale; si aprono/chiudono con la transizione ripple. -->
+    {projects.map((p) => <CaseStudy p={p} base={base} active={p.id === activeSlug} />)}
 
     <!-- Widget evocati dalle pillole in testata: estetica identica al
          portfolio attuale (music player a disco, library.exe, libro) -->
@@ -512,16 +417,10 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         const isProject = !!slug;
         app.dataset.view = isProject ? 'project' : 'home';
         app.dataset.active = slug;
-        homeView.hidden = isProject;
-        bento.hidden = isProject;
-        document.querySelectorAll<HTMLElement>('[data-insight]').forEach((el) => {
-          el.hidden = el.dataset.insight !== slug;
-        });
-        document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((el) => {
-          el.hidden = el.dataset.gallery !== slug;
+        document.querySelectorAll<HTMLElement>('[data-casestudy]').forEach((el) => {
+          el.hidden = el.dataset.casestudy !== slug;
           if (!el.hidden) el.scrollTop = 0;
         });
-        document.getElementById('left-scroll')!.scrollTop = 0;
         // Riavvia l'animazione di transizione
         app.classList.remove('is-switching');
         void app.offsetWidth;

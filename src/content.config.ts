@@ -60,6 +60,50 @@ const projects = defineCollection({
     linkLabel_it: z.string().default('Vedi il progetto'),
     description_en: z.string(),
     description_it: z.string(),
+    // Case study a tutto schermo, struttura riciclata 1:1 dal portfolio
+    // attuale (finestra retro, hero, cover, galleria, video, sezioni, quote,
+    // footer tool). Testi in inglese come nell'originale. Se assente, la
+    // pagina usa descrizione e galleria qui sopra come fallback.
+    caseStudy: z
+      .object({
+        accent: z.object({ primary: z.string(), secondary: z.string() }).optional(),
+        title: z.string().optional(), // titolo hero (default: title_en)
+        eyebrow: z.string(),
+        tagline: z.string(),
+        subtagline: z.string().optional(),
+        meta: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+        demoUrl: z.string().url().optional(),
+        cover: z.string(), // path in public/, es. "/assets/img/projects/x.jpg"
+        gallery: z.array(z.string()).default([]),
+        video: z
+          .object({
+            provider: z.literal('vimeo').default('vimeo'),
+            id: z.string(),
+            orientation: z.enum(['landscape', 'portrait']).optional(),
+          })
+          .optional(),
+        rainbow: z.boolean().default(false),
+        sections: z
+          .array(
+            z.object({
+              heading: z.string(),
+              intro: z.string().optional(),
+              stats: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
+              items: z
+                .array(z.object({ icon: z.string(), title: z.string(), text: z.string() }))
+                .optional(),
+              paragraphs: z.array(z.string()).optional(),
+            }),
+          )
+          .default([]),
+        quote: z.object({
+          text: z.string(),
+          attribution: z.string(),
+          coda: z.string().optional(),
+        }),
+        tools: z.array(z.string()).default([]),
+      })
+      .optional(),
     sample: z.boolean().default(false), // true = contenuto campione da sostituire
     draft: z.boolean().default(false),
   }),

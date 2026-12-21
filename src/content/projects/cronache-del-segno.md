@@ -22,4 +22,58 @@ gallery:
 description_en: "An ebook on the history of graphic design, designed as a visual chronicle: typography, images and stories of the signs that shaped visual culture."
 description_it: "Un ebook sulla storia del graphic design, progettato come una cronaca visiva: tipografia, immagini e storie dei segni che hanno formato la cultura visiva."
 sample: false
+# Case study riciclata 1:1 dal portfolio attuale (testi EN originali).
+caseStudy:
+  accent:
+    primary: '#8ace00'
+    secondary: '#c6ff5c'
+  title: Cronache del Segno
+  eyebrow: GRAPHIC DESIGN · EDITORIAL DESIGN
+  tagline: An interactive eBook that changes its own visual language chapter by chapter.
+  subtagline: 'Cronache del Segno: a small history of graphic design.'
+  meta:
+  - label: Year
+    value: '2023'
+  - label: Role
+    value: Editorial & Interaction Design
+  cover: /assets/img/projects/graphic-design-ebook.jpg
+  gallery:
+  - /assets/img/projects/graphic-design-ebook-halftone.jpg
+  - /assets/img/projects/graphic-design-ebook-bauhaus.jpg
+  - /assets/img/projects/graphic-design-ebook-mullerbrockmann.jpg
+  - /assets/img/projects/graphic-design-ebook-digitalage.jpg
+  sections:
+  - heading: A Visual Metamorphosis
+    intro: Built for a Digital Publishing course at the University of Pisa, developed from a bachelor's
+      thesis. The book is a chameleon, reflecting each era's spirit through its own layout.
+    items:
+    - icon: leaf
+      title: Arts & Crafts, 1880 to 1910
+      text: William Morris. Intricate nature-inspired patterns and humanist type, celebrating craft.
+    - icon: grid-3x3
+      title: Bauhaus & Swiss Style, 1920 to 1960
+      text: Josef Müller-Brockmann. A rigid grid, white space as protagonist, geometric rigour.
+    - icon: blocks
+      title: Post-Modernism, 1980 to 2000
+      text: Paula Scher. Controlled chaos, bold typographic overlays, rules broken on purpose.
+    - icon: zap
+      title: Digital Age, 2000 to today
+      text: Beeple. Acid colours, digital glitches, and the aesthetic of technological imperfection.
+  - heading: Technique & Interactivity
+    stats:
+    - value: EPUB 3
+      label: Fixed Layout
+    - value: 100%
+      label: Interactive
+    - value: 4+
+      label: Unique Layouts
+    paragraphs:
+    - A navigable timeline lets the reader tap specific years to reveal contextual detail, turning the
+      reading itself into an act of discovery rather than passive scrolling.
+  quote:
+    text: 'This project is a manifesto of my method: uniting academic research with visual experimentation.'
+    attribution: Design note
+  tools:
+  - EPUB 3
+  - Editorial design
 ---

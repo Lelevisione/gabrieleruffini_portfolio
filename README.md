@@ -6,7 +6,9 @@ GitHub Pages (`lelevisione.github.io/gabrieleruffini_portfolio/`).
 Layout: colonna sinistra editoriale fissa (nome, ruolo, about, social, toggle
 EN/IT); a destra bento grid di progetti che scorre da sola lentamente, con barra
 filtro in vetro smerigliato (glass matte) fluttuante sopra le tile. Click su una
-tile → la sinistra diventa l'insight del progetto, la destra la sua galleria.
+tile → transizione pixel-glitch dal punto cliccato e pagina case study a
+tutto schermo, riciclata 1:1 dal portfolio precedente (finestra retro,
+hero, cover, galleria, sezioni, quote).
 Ogni progetto ha un URL proprio: `/projects/<slug>/`.
 
 ## Avvio in locale
@@ -41,8 +43,23 @@ Un progetto = **un file**. Non devi toccare layout, griglia o filtri.
    con `coverImage: "/images/nome-progetto/cover.jpg"` e, in galleria,
    `src: "/images/nome-progetto/01.jpg"`. Senza immagini, cover e galleria
    vengono generate da gradiente + motivo (campo `cover` / voci `gallery`).
-4. Fatto: tile nella bento, pagina progetto e — se la categoria è nuova —
+4. Compila il blocco `caseStudy:` nel frontmatter (vedi `_template.md`):
+   eyebrow, tagline, meta, cover, galleria, sezioni con item/stats,
+   quote e tool. La pagina progetto si genera identica per tutti.
+5. Fatto: tile nella bento, pagina progetto e — se la categoria è nuova —
    pillola filtro compaiono automaticamente.
+
+### Case study
+
+La pagina progetto è la stessa del portfolio precedente, struttura e
+aspetto identici: finestra retro massimizzata su fondo scuro, title bar
+`<slug>.casestudy`, hero centrata (eyebrow, titolo Cinzel Decorative con
+glow RGB, tagline, meta), cover, striscia galleria, eventuale video
+Vimeo, sezioni con heading Press Start 2P e card con icone pixelart,
+quote e footer con tool tag. I testi sono in inglese come nell'originale.
+L'accento colore è per categoria e sta in `caseStudy.accent`. Le immagini
+originali stanno in `public/assets/img/projects/`, le icone in
+`public/assets/icons/pixelart/`.
 
 ### Categorie e pillole filtro
 

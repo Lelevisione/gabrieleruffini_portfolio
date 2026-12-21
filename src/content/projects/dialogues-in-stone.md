@@ -20,4 +20,56 @@ gallery:
 description_en: "Social media storytelling about stone, heritage and craftsmanship: slow images and short texts that let materials speak."
 description_it: "Storytelling social su pietra, patrimonio e artigianalità: immagini lente e testi brevi che lasciano parlare i materiali."
 sample: false
+# Case study riciclata 1:1 dal portfolio attuale (testi EN originali).
+caseStudy:
+  accent:
+    primary: '#ff2ea6'
+    secondary: '#ffb3e0'
+  title: 'Dialogues in Stone: mudaC'
+  eyebrow: SOCIAL MEDIA · VIDEOMAKING · MUSEUM CAMPAIGN
+  tagline: A short film for mudaC, where the mountain becomes sculpture and history crystallizes in absolute
+    white.
+  subtagline: Shot for mudaC's "Lo visito" campaign, Museum of Arts in Carrara.
+  meta:
+  - label: Year
+    value: '2024'
+  - label: Role
+    value: Videomaking
+  cover: /assets/img/projects/mudac.jpg
+  gallery:
+  - /assets/img/projects/mudac-artist1.jpg
+  - /assets/img/projects/mudac-artist2.jpg
+  - /assets/img/projects/mudac-artist3.jpg
+  video:
+    provider: vimeo
+    id: '1066576328'
+  sections:
+  - heading: The Concept
+    intro: 'Carrara is a state of matter: the goal was to capture an atmosphere suspended in time.'
+    paragraphs:
+    - 'A choral narrative celebrates the dialogue between a millennial marble tradition and irreverent
+      contemporary art, narrated by active witnesses moved by beauty. The campaign''s own title, Lo visito
+      (I visit it), affirms belonging: the museum as a sensory experience.'
+  - heading: Narrative Architecture
+    intro: Four pillars of emotional communication.
+    items:
+    - icon: building-community
+      title: Carrara's Essence
+      text: The mountain becomes sculpture, history crystallised in absolute white.
+    - icon: video
+      title: Visual Direction
+      text: Polished classical sculpture meets modern installation, each frame composed like a painting.
+    - icon: eye
+      title: New Generation
+      text: Young protagonists framed as active witnesses, not passive viewers.
+    - icon: heart
+      title: Emotional Belonging
+      text: A sensory experience that makes you feel part of something larger than yourself.
+  quote:
+    text: Visiting the museum is a sensory experience that nourishes passion and makes you feel part of
+      an extraordinary story.
+    attribution: mudaC campaign philosophy
+  tools:
+  - Videography
+  - Editing
 ---

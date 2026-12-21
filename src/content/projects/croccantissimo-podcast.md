@@ -25,4 +25,54 @@ linkLabel_it: "Vedi su Behance"
 description_en: "Brand identity for the Croccantissimo podcast: a crunchy, pop visual system designed to stand out in podcast feeds and social formats."
 description_it: "Identità visiva per il podcast Croccantissimo: un sistema visivo pop e “croccante”, pensato per farsi notare nei feed dei podcast e nei formati social."
 sample: false
+# Case study nuova, stessa struttura di quelle riciclate dal portfolio attuale.
+caseStudy:
+  accent:
+    primary: '#ff2ea6'
+    secondary: '#ffb3e0'
+  title: Croccantissimo Podcast
+  eyebrow: BRANDING · PODCAST · VISUAL IDENTITY
+  tagline: A crunchy, pop visual system designed to stand out in podcast feeds and social formats.
+  meta:
+  - label: Year
+    value: '2026'
+  - label: Role
+    value: Brand identity
+  - label: Type
+    value: Podcast identity
+  - label: Formats
+    value: Feed & social
+  demoUrl: https://www.behance.net/gallery/258693521
+  cover: /images/croccantissimo-podcast/cover.jpg
+  gallery:
+  - /images/croccantissimo-podcast/01.jpg
+  - /images/croccantissimo-podcast/02.jpg
+  - /images/croccantissimo-podcast/03.jpg
+  - /images/croccantissimo-podcast/04.jpg
+  sections:
+  - heading: The Identity
+    intro: 'A brand identity for the Croccantissimo podcast: pop, crunchy and immediately recognisable
+      at thumbnail size.'
+    paragraphs:
+    - 'The system is built to survive the smallest square in the feed and expand into social formats without
+      losing its bite: a bold logo, a loud palette and layouts that keep the crunch in every crop.'
+  - heading: Applications
+    intro: From the episode cover to the social kit, one visual voice across every format.
+    items:
+    - icon: mic
+      title: Podcast Feed
+      text: A cover that reads instantly among rows of competing thumbnails.
+    - icon: share
+      title: Social Formats
+      text: Templates that carry the same pop energy into posts and stories.
+    - icon: colors-swatch
+      title: Visual System
+      text: Logo, colours and shapes working as one recognisable family.
+  quote:
+    text: “Crunchy, pop, unmistakable.”
+    attribution: Croccantissimo — brand identity, 2026
+  tools:
+  - Logo design
+  - Visual identity
+  - Social formats
 ---
