@@ -1,0 +1,303 @@
+---
+// Corpo della case study WP Meetup Graphics Kit: le 12 pagine della
+// presentazione PDF (LinkedIn IT, novembre 2026) ricreate una a una
+// dentro la cornice scura delle case study, stesso metodo di Realtà
+// Giustificata e Croccantissimo. Ogni sezione replica l'impaginazione
+// interna della pagina: posizioni, proporzioni testo/immagine,
+// griglie e accoppiamenti come nella presentazione.
+// Tipografia e grandezze sono quelle delle case study. Testi esatti
+// dal PDF in italiano (lingua originale), inglese traduzione fedele e
+// completa col toggle EN/IT del sito.
+// Immagini estrapolate una a una dal PDF a 150dpi, ritagliate pulite;
+// Wapuu, forme e composizione telefono hanno lo sfondo rimosso
+// (versioni .webp) per leggersi sul fondo scuro.
+// Progetto di Gabriele Ruffini ed Elisa Puddu, WordCamp Pisa 2026,
+// template CC BY 4.0.
+import Bi from './Bi.astro';
+
+interface Props {
+  base: string;
+}
+const { base } = Astro.props;
+const img = (name: string) => `${base}images/wp-meetup-graphics-kit/${name}`;
+---
+
+<div class="wk">
+  {/* ── Pagina 01 / 12 · Copertina: titolo e composizione sono già
+        hero e cover, qui restano solo meta e riga di chiusura. ── */}
+  <section class="wk-page wk-p1">
+    <div class="wk-p1-meta">
+      <span><Bi it="34 TEMPLATE" en="34 TEMPLATES" /></span>
+      <span class="wk-p1-meta-c"><Bi it="CANVA, PDF E AFFINITY" en="CANVA, PDF AND AFFINITY" /></span>
+      <span class="wk-p1-meta-r">CC BY 4.0</span>
+    </div>
+    <div class="wk-p1-bottom">
+      <p class="wk-closing-line"><Bi it="Gabriele Ruffini · WordPress Pisa Meetup" en="Gabriele Ruffini · WordPress Pisa Meetup" /></p>
+      <img class="wk-p1-wapuu" src={img('wapuu.webp')} alt="Wapuu" loading="lazy" />
+    </div>
+  </section>
+
+  {/* ── Pagina 02 / 12 · IL PUNTO DI PARTENZA ──────────────────── */}
+  <section class="wk-page">
+    <header class="wk-folio"><span>WP MEETUP GRAPHICS KIT</span><span><Bi it="IL PUNTO DI PARTENZA" en="THE STARTING POINT" /></span><span>02 / 12</span></header>
+    <p class="cs-section-kicker"><Bi it="IL PUNTO DI PARTENZA" en="THE STARTING POINT" /></p>
+    <h2 class="cs-section-heading wk-heading-big"><Bi it="Prima e dopo" en="Before and after" /></h2>
+    <p class="wk-intro"><Bi it="La vecchia grafica funzionava. Guardata da vicino, faceva fatica in tre punti." en="The old graphics worked. Looked at up close, they struggled in three places." /></p>
+    <div class="wk-before-after">
+      <figure class="wk-fig wk-ba-before">
+        <figcaption class="wk-chip"><Bi it="Prima · feb 2024" en="Before · Feb 2024" /></figcaption>
+        <img src={img('before.jpg')} alt="Vecchia grafica del meetup, febbraio 2024" loading="lazy" />
+      </figure>
+      <span class="wk-arrow" aria-hidden="true">→</span>
+      <figure class="wk-fig wk-ba-after">
+        <figcaption class="wk-chip wk-chip-dark"><Bi it="Dopo · mag 2026" en="After · May 2026" /></figcaption>
+        <img src={img('after.jpg')} alt="Nuova grafica del meetup, maggio 2026" loading="lazy" />
+      </figure>
+      <div class="wk-ba-notes">
+        <div class="wk-note">
+          <p class="wk-note-head"><span class="wk-num">1</span> <Bi it="Leggibilità" en="Readability" /></p>
+          <p class="wk-para"><Bi it="Le maiuscole piccole nascondevano la data e gli sponsor sembravano una nota a piè di pagina. Ora la data guida e gli sponsor hanno una fascia tutta loro." en="The small caps hid the date and the sponsors looked like a footnote. Now the date leads and the sponsors have a strip of their own." /></p>
+        </div>
+        <div class="wk-note">
+          <p class="wk-note-head"><span class="wk-num">2</span> <Bi it="La foto" en="The photo" /></p>
+          <p class="wk-para"><Bi it="Un volto in bianco e nero in un cerchio tagliato restava lontano. Ora la persona è a colori, dentro una forma morbida più grande." en="A black-and-white face in a cropped circle felt distant. Now the person is in colour, inside a bigger, softer shape." /></p>
+        </div>
+        <div class="wk-note">
+          <p class="wk-note-head"><span class="wk-num">3</span> <Bi it="Lo spazio" en="The space" /></p>
+          <p class="wk-para"><Bi it="Il punto migliore era del nome del meetup, che chi segue il meetup legge già sopra il post. Ora il nome è piccolo e il titolo si appoggia sulla forma." en="The best spot belonged to the meetup name, which followers already read above the post. Now the name is small and the title rests on the shape." /></p>
+        </div>
+      </div>
+    </div>
+    <p class="wk-foot-line"><Bi it="Il quadrato 1:1 è diventato un 4:5 verticale: più schermo del telefono." en="The 1:1 square became a vertical 4:5: more phone screen." /></p>
+  </section>
+
+  {/* ── Pagina 03 / 12 · SCELTE DI DESIGN ──────────────────────── */}
+  <section class="wk-page">
+    <header class="wk-folio"><span>WP MEETUP GRAPHICS KIT</span><span><Bi it="SCELTE DI DESIGN" en="DESIGN CHOICES" /></span><span>03 / 12</span></header>
+    <p class="cs-section-kicker"><Bi it="SCELTE DI DESIGN" en="DESIGN CHOICES" /></p>
+    <h2 class="cs-section-heading wk-heading-big"><Bi it="Regole che stanno in testa" en="Rules you can keep in your head" /></h2>
+    <p class="wk-intro"><Bi it="La grafica del mese si fa nella serata libera di qualcuno, quindi le regole dovevano funzionare senza manuale." en="The month's graphic gets made on someone's free evening, so the rules had to work without a manual." /></p>
+    <div class="wk-cards-3">
+      <div class="wk-card">
+        <div class="wk-bars">
+          <span class="wk-bar" style="background:#FEC022"><Bi it="QUANDO" en="WHEN" /></span>
+          <span class="wk-bar" style="background:#FCA94C"><Bi it="CHI" en="WHO" /></span>
+          <span class="wk-bar" style="background:#FC7A4C"><Bi it="COSA" en="WHAT" /></span>
+          <span class="wk-bar" style="background:#F84A6B"><Bi it="DOVE" en="WHERE" /></span>
+        </div>
+        <h3 class="wk-subhead"><Bi it="Ogni informazione ha una casa" en="Every piece of information has a home" /></h3>
+        <p class="wk-para"><Bi it="Data, titolo, luogo e sponsor hanno ciascuno il proprio contenitore. L'ordine di lettura segue le domande di chi scrolla: quando, chi, cosa, dove." en="Date, title, place and sponsors each have their own container. The reading order follows the questions of whoever is scrolling: when, who, what, where." /></p>
+      </div>
+      <div class="wk-card">
+        <div class="wk-specimen" aria-hidden="true">
+          <p class="wk-spec-bold">Gotham Bold</p>
+          <p class="wk-spec-medium">Gotham Medium</p>
+          <p class="wk-spec-book">Gotham Book</p>
+        </div>
+        <h3 class="wk-subhead"><Bi it="Il peso fa la gerarchia" en="Weight makes the hierarchy" /></h3>
+        <p class="wk-para"><Bi it="Una sola famiglia di caratteri in pesi diversi: Bold e Black per titoli e date, Book per il resto. Gotham è gratis dentro Canva; i PDF usano Montserrat, a licenza aperta." en="A single type family in different weights: Bold and Black for titles and dates, Book for the rest. Gotham is free inside Canva; the PDFs use Montserrat, openly licensed." /></p>
+      </div>
+      <div class="wk-card">
+        <div class="wk-swatches">
+          <figure><span class="wk-swatch" style="background:#FEC022"></span><figcaption><strong><Bi it="Arancione dorato" en="Golden orange" /></strong><br />#FEC022</figcaption></figure>
+          <figure><span class="wk-swatch" style="background:#DCD0C4"></span><figcaption><strong><Bi it="Grigio tortora" en="Dove grey" /></strong><br />#DCD0C4</figcaption></figure>
+          <figure><span class="wk-swatch" style="background:#FCF1EC"></span><figcaption><strong><Bi it="Rosa chiaro" en="Pale pink" /></strong><br />#FCF1EC</figcaption></figure>
+        </div>
+        <h3 class="wk-subhead"><Bi it="Tre colori" en="Three colours" /></h3>
+        <p class="wk-para"><Bi it="Arancione dorato, grigio tortora, rosa chiaro. Ogni colore in più è una decisione in più per chi farà la prossima grafica." en="Golden orange, dove grey, pale pink. Every extra colour is one more decision for whoever makes the next graphic." /></p>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Pagina 04 / 12 · RISULTATI ─────────────────────────────── */}
+  <section class="wk-page">
+    <header class="wk-folio"><span>WP MEETUP GRAPHICS KIT</span><span><Bi it="RISULTATI" en="RESULTS" /></span><span>04 / 12</span></header>
+    <p class="cs-section-kicker"><Bi it="RISULTATI" en="RESULTS" /></p>
+    <h2 class="cs-section-heading wk-heading-big"><Bi it="Il primo mese, in numeri" en="The first month, in numbers" /></h2>
+    <p class="wk-intro"><Bi it="Aprile 2026, rispetto al mese precedente." en="April 2026, compared with the previous month." /></p>
+    <div class="wk-stats">
+      <div class="wk-stat"><p class="wk-stat-value">+55,2%</p><p class="wk-stat-label"><Bi it="copertura" en="reach" /></p></div>
+      <div class="wk-stat"><p class="wk-stat-value">934</p><p class="wk-stat-label"><Bi it="account raggiunti" en="accounts reached" /></p></div>
+      <div class="wk-stat"><p class="wk-stat-value">3.998</p><p class="wk-stat-label"><Bi it="visualizzazioni" en="views" /></p></div>
+      <div class="wk-stat"><p class="wk-stat-value">+463%</p><p class="wk-stat-label"><Bi it="visite al profilo" en="profile visits" /></p></div>
+      <div class="wk-stat"><p class="wk-stat-value">+71,3%</p><p class="wk-stat-label"><Bi it="interazioni con le storie su Meta: sticker e countdown" en="interactions with Meta stories: stickers and countdowns" /></p></div>
+      <div class="wk-stat"><p class="wk-stat-value">+335%</p><p class="wk-stat-label"><Bi it="impressioni su LinkedIn" en="LinkedIn impressions" /></p></div>
+    </div>
+    <p class="wk-banner"><Bi it="Più di 1 visualizzazione su 2 arriva da chi ancora non segue il meetup." en="More than 1 in 2 views comes from people who do not follow the meetup yet." /></p>
+    <p class="wk-para wk-para-wide"><Bi it="Da numeri piccoli le percentuali schizzano, e quel mese il meetup ha anche pubblicato di più. La grafica ha la sua parte di merito." en="From small numbers percentages shoot up, and that month the meetup also posted more. The graphics deserve their share of the credit." /></p>
+  </section>
+
+  {/* ── Pagina 05 / 12 · IL REBRANDING ─────────────────────────── */}
+  <section class="wk-page">
+    <header class="wk-folio"><span>WP MEETUP GRAPHICS KIT</span><span><Bi it="IL REBRANDING · SVELATO AL WORDCAMP PISA 2026" en="THE REBRANDING · UNVEILED AT WORDCAMP PISA 2026" /></span><span>05 / 12</span></header>
+    <div class="wk-split wk-split-circle">
+      <div class="wk-split-text">
+        <p class="cs-section-kicker"><Bi it="IL REBRANDING · SVELATO AL WORDCAMP PISA 2026" en="THE REBRANDING · UNVEILED AT WORDCAMP PISA 2026" /></p>
+        <h2 class="cs-section-heading wk-heading-big"><Bi it="Tutto parte da un cerchio" en="It all starts with a circle" /></h2>
+        <p class="wk-para"><Bi it="Una community si siede in cerchio: nessun capotavola, tutti alla stessa distanza dal centro. Il cerchio si allarga anche quando arriva qualcuno di nuovo. Ne ho fatto la base della nuova identità." en="A community sits in a circle: no head of the table, everyone at the same distance from the centre. The circle widens when someone new arrives, too. I made it the basis of the new identity." /></p>
+        <p class="wk-para"><Bi it="Mettendo insieme più cerchi nasce una nuvola, poi un fiore: un germoglio che cresce con il meetup. Ogni persona nuova, un petalo in più." en="Put several circles together and a cloud is born, then a flower: a sprout that grows with the meetup. Every new person, one more petal." /></p>
+        <p class="wk-para"><Bi it="Il colore va dal giallo del Wapuu all'arancio, al rosa, al viola. Così la regola dei tre colori si piega: una sfumatura conta come un colore solo." en="The colour runs from Wapuu yellow to orange, to pink, to purple. That is how the three-colour rule bends: a gradient counts as a single colour." /></p>
+      </div>
+      <div class="wk-shapes">
+        <img src={img('shapes.webp')} alt="Cerchi, nuvola, fiore" loading="lazy" />
+        <div class="wk-shapes-labels">
+          <span><Bi it="Cerchi" en="Circles" /></span>
+          <span><Bi it="Nuvola" en="Cloud" /></span>
+          <span><Bi it="Fiore" en="Flower" /></span>
+        </div>
+        <div class="wk-gradient" aria-hidden="true"></div>
+        <p class="wk-gradient-label"><Bi it="Giallo Wapuu → arancio → rosa → viola" en="Wapuu yellow → orange → pink → purple" /></p>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Pagina 06 / 12 · FEED E STORIE, SAVE THE DATE ──────────── */}
+  <section class="wk-page">
+    <header class="wk-folio"><span>WP MEETUP GRAPHICS KIT</span><span><Bi it="FEED E STORIE" en="FEED AND STORIES" /></span><span>06 / 12</span></header>
+    <p class="cs-section-kicker"><Bi it="FEED E STORIE" en="FEED AND STORIES" /></p>
+    <h2 class="cs-section-heading wk-heading-big"><Bi it="Save the date: quattro layout" en="Save the date: four layouts" /></h2>
+    <div class="wk-std">
+      <figure class="wk-fig wk-std-grid">
+        <img src={img('save-date-grid.jpg')} alt="Otto save the date, quattro layout" loading="lazy" />
+      </figure>
+      <figure class="wk-fig wk-std-phone">
+        <img src={img('save-date-phone.webp')} alt="Save the date sul telefono" loading="lazy" />
+      </figure>
+    </div>
+    <div class="wk-cols-3">
+      <p class="wk-para"><Bi it="Una sfumatura piena per fermare il pollice, e un layout nuovo a ogni uscita: il feed smette di sembrare una fila di gemelli." en="A full gradient to stop the thumb, and a new layout every time: the feed stops looking like a row of twins." /></p>
+      <p class="wk-para"><Bi it="Quattro versioni in base alla foto: verticale, quadrata, orizzontale o solo tipografia. Post 4:5, storie 9:16." en="Four versions depending on the photo: vertical, square, horizontal or type only. Posts 4:5, stories 9:16." /></p>
+      <p class="wk-para"><Bi it="L'ordine di lettura resta lo stesso: titolo, speaker, data e ora, luogo, sponsor." en="The reading order stays the same: title, speaker, date and time, place, sponsors." /></p>
+    </div>
+  </section>
+
+  {/* ── Pagina 07 / 12 · FEED E STORIE, REMINDER ───────────────── */}
+  <section class="wk-page">
+    <header class="wk-folio"><span>WP MEETUP GRAPHICS KIT</span><span><Bi it="FEED E STORIE" en="FEED AND STORIES" /></span><span>07 / 12</span></header>
+    <p class="cs-section-kicker"><Bi it="FEED E STORIE" en="FEED AND STORIES" /></p>
+    <h2 class="cs-section-heading wk-heading-big"><Bi it="Reminder: più chiaro di proposito" en="Reminder: lighter on purpose" /></h2>
+    <div class="wk-split wk-split-reminder">
+      <figure class="wk-fig wk-reminder-fig">
+        <img src={img('reminder-phones.jpg')} alt="Otto reminder in formato storia" loading="lazy" />
+      </figure>
+      <div class="wk-reminder-notes">
+        <p class="wk-para wk-note-bar" style="--bar:#FEC022"><Bi it="Il fondo diventa quasi bianco e il colore pieno si raccoglie in grandi cerchi. Chi ha visto il save the date capisce che è il secondo richiamo prima ancora di leggere." en="The background turns almost white and the solid colour gathers into big circles. Whoever saw the save the date understands it is the second call before even reading." /></p>
+        <p class="wk-para wk-note-bar" style="--bar:#FC7A4C"><Bi it="Stesse quattro versioni in base alla foto. In alcune la foto entra in un cerchio con un anello arancione: il cerchio di partenza, preso alla lettera." en="The same four versions depending on the photo. In some of them the photo sits in a circle with an orange ring: the starting circle, taken literally." /></p>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Pagina 08 / 12 · DOPO L'EVENTO · IN BACHECA ────────────── */}
+  <section class="wk-page">
+    <header class="wk-folio"><span>WP MEETUP GRAPHICS KIT</span><span><Bi it="DOPO L'EVENTO · IN BACHECA" en="AFTER THE EVENT · ON THE BOARD" /></span><span>08 / 12</span></header>
+    <p class="cs-section-kicker"><Bi it="DOPO L'EVENTO · IN BACHECA" en="AFTER THE EVENT · ON THE BOARD" /></p>
+    <h2 class="cs-section-heading wk-heading-big"><Bi it="Carosello e locandine" en="Carousel and posters" /></h2>
+    <div class="wk-cols-2">
+      <div>
+        <figure class="wk-fig"><img src={img('carousel.jpg')} alt="Carosello recap WordCamp Europe Cracovia" loading="lazy" /></figure>
+        <p class="wk-para wk-under"><Bi it="Una striscia orizzontale unica tagliata in slide: scorrendo, l'immagine continua. Qui con il recap di WordCamp Europe a Cracovia." en="A single horizontal strip cut into slides: as you scroll, the image continues. Here with the WordCamp Europe recap in Krakow." /></p>
+      </div>
+      <div>
+        <figure class="wk-fig"><img src={img('poster-mockup.jpg')} alt="Locandina stampata in bacheca" loading="lazy" /></figure>
+        <p class="wk-para wk-under"><Bi it="A4, A3 e A2, nelle stesse quattro versioni del save the date. Per la bacheca dell'università, una vetrina amica o il coworking che vi ospita." en="A4, A3 and A2, in the same four versions as the save the date. For the university notice board, a friendly shop window or the coworking space hosting you." /></p>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Pagina 09 / 12 · KIT PROFILO ───────────────────────────── */}
+  <section class="wk-page">
+    <header class="wk-folio"><span>WP MEETUP GRAPHICS KIT</span><span><Bi it="KIT PROFILO" en="PROFILE KIT" /></span><span>09 / 12</span></header>
+    <p class="cs-section-kicker"><Bi it="KIT PROFILO" en="PROFILE KIT" /></p>
+    <h2 class="cs-section-heading wk-heading-big"><Bi it="Avatar e copertine" en="Avatars and covers" /></h2>
+    <div class="wk-profile">
+      <div>
+        <figure class="wk-fig"><img src={img('avatar-laptop.jpg')} alt="Profilo LinkedIn con avatar e copertina del kit" loading="lazy" /></figure>
+        <h3 class="wk-subhead wk-under-head">Avatar</h3>
+        <p class="wk-para"><Bi it="La foto dentro un fiore o un cerchio, con il Wapuu che sbuca dal bordo. Lo speaker del mese può usarlo sul suo profilo." en="The photo inside a flower or a circle, with the Wapuu peeking out from the edge. The speaker of the month can use it on their profile." /></p>
+      </div>
+      <div>
+        <figure class="wk-fig"><img src={img('covers-board.jpg')} alt="Copertine e avatar del kit profilo" loading="lazy" /></figure>
+        <h3 class="wk-subhead wk-under-head"><Bi it="Copertine" en="Covers" /></h3>
+        <p class="wk-para"><Bi it="Banner LinkedIn, copertina Facebook e copertina evento di Meetup.com. Testo a sinistra e persona nel fiore a destra, pronte per annunciare il prossimo evento." en="LinkedIn banner, Facebook cover and Meetup.com event cover. Text on the left and the person in the flower on the right, ready to announce the next event." /></p>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Pagina 10 / 12 · SU GITHUB ─────────────────────────────── */}
+  <section class="wk-page">
+    <header class="wk-folio"><span>WP MEETUP GRAPHICS KIT</span><span><Bi it="SU GITHUB" en="ON GITHUB" /></span><span>10 / 12</span></header>
+    <p class="cs-section-kicker"><Bi it="SU GITHUB" en="ON GITHUB" /></p>
+    <h2 class="cs-section-heading wk-heading-big"><Bi it="Scaricalo senza saper usare git" en="Download it without knowing git" /></h2>
+    <div class="wk-split wk-split-github">
+      <div class="wk-github-text">
+        <p class="wk-step"><span class="wk-step-num">1</span> <Bi it="Clicca sul pulsante verde Code" en="Click the green Code button" /></p>
+        <p class="wk-step"><span class="wk-step-num">2</span> <Bi it="Scegli Download ZIP" en="Choose Download ZIP" /></p>
+        <p class="wk-step"><span class="wk-step-num">3</span> <Bi it="Decomprimi: c'è tutto" en="Unzip it: everything is in there" /></p>
+        <ul class="wk-bullets">
+          <li><Bi it="34 template tra link Canva, PDF e file Affinity" en="34 templates across Canva links, PDFs and Affinity files" /></li>
+          <li><Bi it="Un'anteprima per ogni template" en="A preview for every template" /></li>
+          <li><Bi it="README in italiano e in inglese, più una guida PDF per chi non usa GitHub" en="README in Italian and English, plus a PDF guide for anyone who does not use GitHub" /></li>
+        </ul>
+      </div>
+      <div>
+        <figure class="wk-fig"><img src={img('github-repo.jpg')} alt="La repo GitHub del kit" loading="lazy" /></figure>
+        <div class="wk-folders">
+          <span>pdf/</span><span>template-affinity/</span><span>anteprime/</span><span>assets/</span>
+        </div>
+        <p class="wk-repo-link"><a href="https://github.com/Lelevisione/wp-meetup-graphics-kit" target="_blank" rel="noopener noreferrer">github.com/Lelevisione/wp-meetup-graphics-kit</a></p>
+      </div>
+    </div>
+  </section>
+
+  {/* ── Pagina 11 / 12 · LICENZA ───────────────────────────────── */}
+  <section class="wk-page">
+    <header class="wk-folio"><span>WP MEETUP GRAPHICS KIT</span><span><Bi it="LICENZA" en="LICENSE" /></span><span>11 / 12</span></header>
+    <p class="cs-section-kicker"><Bi it="LICENZA" en="LICENSE" /></p>
+    <h2 class="cs-section-heading wk-heading-big"><Bi it="Aperto fin dall'inizio" en="Open from the start" /></h2>
+    <div class="wk-cards-2x2">
+      <div class="wk-card">
+        <h3 class="wk-subhead">CC BY 4.0</h3>
+        <p class="wk-para"><Bi it="Usa, modifica e condividi, anche per progetti commerciali. Una sola condizione: cita la fonte. Basta una riga." en="Use, modify and share, even for commercial projects. One condition only: credit the source. One line is enough." /></p>
+      </div>
+      <div class="wk-card">
+        <h3 class="wk-subhead"><Bi it="Solo font aperti" en="Open fonts only" /></h3>
+        <p class="wk-para"><Bi it="Nella cartella ci sono solo font con licenza aperta. Per quelli commerciali trovi il link al sito ufficiale, e per Gotham un'alternativa gratuita." en="The folder only contains openly licensed fonts. For the commercial ones you will find a link to the official site, and for Gotham a free alternative." /></p>
+      </div>
+      <div class="wk-card">
+        <h3 class="wk-subhead"><Bi it="I Wapuu tengono la loro licenza" en="The Wapuus keep their own license" /></h3>
+        <p class="wk-para"><Bi it="GPL v2 o successiva, con il nome di chi li ha disegnati. Il Wapuu originale è di Kazuko Kaneuchi; la serie di PNG è di Michelle Schulp Hunt." en="GPL v2 or later, with the name of whoever drew them. The original Wapuu is by Kazuko Kaneuchi; the PNG series is by Michelle Schulp Hunt." /></p>
+      </div>
+      <div class="wk-card">
+        <h3 class="wk-subhead"><Bi it="Aperto ai contributi" en="Open to contributions" /></h3>
+        <p class="wk-para"><Bi it="Fai un fork e apri una pull request, oppure apri una issue con i tuoi file in allegato." en="Fork it and open a pull request, or open an issue with your files attached." /></p>
+      </div>
+    </div>
+    <div class="wk-credit">
+      <span class="wk-credit-chip"><Bi it="Riga di credito" en="Credit line" /></span>
+      <p class="wk-credit-text"><Bi it="Grafiche dal WP Meetup Graphics Kit di Gabriele Ruffini ed Elisa Puddu (WordPress Pisa Meetup), CC BY 4.0" en="Graphics from the WP Meetup Graphics Kit by Gabriele Ruffini and Elisa Puddu (WordPress Pisa Meetup), CC BY 4.0" /></p>
+      <img class="wk-credit-wapuu" src={img('wapuu-duo.webp')} alt="Due Wapuu" loading="lazy" />
+    </div>
+    <p class="wk-para wk-fine"><Bi it="WordPress e WordCamp sono marchi della WordPress Foundation. Il kit è un progetto della community e non un prodotto ufficiale." en="WordPress and WordCamp are trademarks of the WordPress Foundation. The kit is a community project, not an official product." /></p>
+  </section>
+
+  {/* ── Pagina 12 / 12 · PRENDI IL KIT ─────────────────────────── */}
+  <section class="wk-page wk-closing">
+    <div class="wk-closing-text">
+      <p class="cs-section-kicker"><Bi it="PRENDI IL KIT" en="GET THE KIT" /></p>
+      <h2 class="cs-section-heading wk-heading-big"><Bi it="Organizzi un meetup? Mandalo in onda." en="Organising a meetup? Put it on air." /></h2>
+      <p class="wk-closing-link"><a href="https://github.com/Lelevisione/wp-meetup-graphics-kit" target="_blank" rel="noopener noreferrer">github.com/Lelevisione/wp-meetup-graphics-kit</a></p>
+      <div class="wk-closing-sign">
+        <p class="wk-sign-name">Gabriele Ruffini</p>
+        <p class="wk-para"><Bi it="Graphic designer e social media manager, WordPress Pisa Meetup" en="Graphic designer and social media manager, WordPress Pisa Meetup" /></p>
+        <p class="wk-sign-tag"><Bi it="Lelevisione = Gabriele + televisione" en="Lelevisione = Gabriele + television" /></p>
+      </div>
+    </div>
+    <div class="wk-qr">
+      <img class="wk-qr-wapuu" src={img('wapuu.webp')} alt="" loading="lazy" />
+      <figure class="wk-fig wk-qr-card">
+        <img src={img('qr-card.jpg')} alt="QR per scaricare il kit" loading="lazy" />
+        <figcaption><span class="wk-cap-label"><Bi it="INQUADRA PER SCARICARE" en="SCAN TO DOWNLOAD" /></span></figcaption>
+      </figure>
+    </div>
+  </section>
+</div>

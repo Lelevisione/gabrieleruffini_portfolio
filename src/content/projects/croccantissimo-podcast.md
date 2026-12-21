@@ -53,7 +53,6 @@ caseStudy:
     value: { en: "Podcast identity", it: "Identità per podcast" }
   - label: { en: "Season", it: "Stagione" }
     value: "1"
-  demoUrl: https://www.behance.net/gallery/258693521
   cover: /images/croccantissimo-podcast/cover-hero.jpg
   gallery: []
   sections: []
