@@ -92,6 +92,10 @@ html[data-lang='it'] .t-en { display: none; }
   animation: view-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Bottoni solo mobile (Progetti / Indietro): su desktop non esistono
+   visivamente, il layout resta pixel-identico. */
+.head-pill.mobile-projects-btn, .mobile-back-btn { display: none; }
+
 /* ── Colonna sinistra: home ───────────────── */
 .left-top {
   display: flex;
@@ -544,6 +548,99 @@ html[data-lang='it'] .t-en { display: none; }
     padding-bottom: 96px;
   }
   .tile-title { font-size: 1rem; }
+
+  /* ── Mobile a due schermate ───────────────────
+     Schermata iniziale: sezione sinistra a tutto schermo.
+     Bottone Progetti: la bento entra da destra a tutta pagina,
+     con dock filtri in basso e pillola Indietro in alto. */
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .left, .right {
+    grid-area: 1 / 1;
+    height: 100dvh;
+    min-height: 0;
+    min-width: 0;
+  }
+  .left {
+    border-bottom: none;
+    overflow: hidden;
+    z-index: 1;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  }
+  .left-scroll {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+  .right {
+    z-index: 2;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.5s;
+  }
+  .app[data-mobile-view='projects'] .right {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+  }
+  .app[data-mobile-view='projects'] .left {
+    transform: translateX(-18%) scale(0.985);
+    opacity: 0.4;
+  }
+  .head-pill.mobile-projects-btn { display: inline-flex; }
+  .mobile-back-btn {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    left: calc(env(safe-area-inset-left, 0px) + 14px);
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    color: #241f16;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .mobile-back-btn:active { background: rgba(255, 255, 255, 0.75); }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .mobile-back-btn { background: rgba(250, 246, 236, 0.94); }
+  }
+  /* Spazio in alto nella bento per la pillola Indietro */
+  .bento-track { padding-top: 72px; }
+  .bento.is-static .bento-set { padding-top: 72px; }
+
+  /* Testata mobile su due righe: Music/Library/Progetti,
+     poi Curriculum a sinistra e lingua a destra. */
+  .left-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'pills pills' 'resume lang';
+    row-gap: 10px;
+    column-gap: 12px;
+    align-items: center;
+  }
+  .head-pills-wrap { display: contents; }
+  .head-pills { grid-area: pills; justify-self: start; max-width: 100%; }
+  .head-pills--resume { grid-area: resume; justify-self: start; }
+  .lang-toggle { grid-area: lang; justify-self: end; }
+  .head-pill { padding: 7px 9px; }
+  .name { font-size: min(12.8cqw, 3.4rem); }
+  .home-view { min-height: 100%; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .left, .right { transition: none; }
 }
 
 /* ── Movimento ridotto ────────────────────── */

@@ -72,7 +72,7 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
     </script>
   </head>
   <body>
-    <div class="app" id="app" data-view={active ? 'project' : 'home'} data-active={activeSlug} data-base={base}>
+    <div class="app" id="app" data-view={active ? 'project' : 'home'} data-active={activeSlug} data-base={base} data-mobile-view={active ? 'projects' : 'home'}>
       <!-- ══════════ COLONNA SINISTRA ══════════ -->
       <aside class="left">
         <div class="left-scroll" id="left-scroll">
@@ -88,6 +88,10 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
                 <button type="button" class="pill head-pill" data-open-panel="reader" aria-pressed="false" aria-haspopup="dialog">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM6 4h5v8l-2.5-1.5L6 12V4Z"/></svg>
                   <span class="t-en">Library</span><span class="t-it">Libreria</span>
+                </button>
+                <button type="button" class="pill head-pill mobile-projects-btn" id="mobile-projects-btn" aria-controls="right-section" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg>
+                  <span class="t-en">Projects</span><span class="t-it">Progetti</span>
                 </button>
               </div>
               <div class="head-pills head-pills--resume">
@@ -148,7 +152,11 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
       </aside>
 
       <!-- ══════════ SEZIONE DESTRA: BENTO / GALLERIA ══════════ -->
-      <main class="right">
+      <main class="right" id="right-section">
+        <button type="button" class="mobile-back-btn" id="mobile-back-btn">
+          <span aria-hidden="true">←</span>
+          <span class="t-en">Back</span><span class="t-it">Indietro</span>
+        </button>
         <!-- Pillole filtro: barra glass matte fluttuante sopra la bento -->
         <div class="filter-bar" role="group" aria-label="Filter projects / Filtra i progetti">
           <button type="button" class="pill is-active" data-filter="all" aria-pressed="true">
@@ -339,6 +347,43 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
         b.addEventListener('click', () => setLang(b.dataset.setLang!)),
       );
 
+      /* ── Vista mobile a due schermate ─────────────
+         Solo <=860px: sinistra a tutto schermo, destra (bento)
+         richiamata dal bottone Progetti. Su desktop i bottoni
+         sono nascosti e queste funzioni non cambiano il layout. */
+      const mobileMq = window.matchMedia('(max-width: 860px)');
+      const leftSection = document.querySelector<HTMLElement>('.left')!;
+      const rightSection = document.getElementById('right-section')!;
+      const mobileProjectsBtn = document.getElementById('mobile-projects-btn')!;
+      const mobileBackBtn = document.getElementById('mobile-back-btn')!;
+      function syncMobileA11y() {
+        const mobile = mobileMq.matches;
+        const projects = app.dataset.mobileView === 'projects';
+        mobileProjectsBtn.setAttribute('aria-expanded', String(mobile && projects));
+        (leftSection as any).inert = mobile && projects && app.dataset.view !== 'project';
+        (rightSection as any).inert = mobile && !projects;
+      }
+      function setMobileView(view: 'home' | 'projects', push = false, focus = false) {
+        if (app.dataset.mobileView === view) { syncMobileA11y(); return; }
+        app.dataset.mobileView = view;
+        if (push && mobileMq.matches) {
+          history.pushState({ slug: '', mobile: view }, '', base);
+        }
+        syncMobileA11y();
+        if (view === 'projects') {
+          evaluateStatic();
+          requestAnimationFrame(measureLoop);
+          lastManual = performance.now() - RESUME_AFTER;
+          if (focus) mobileBackBtn.focus({ preventScroll: true });
+        } else if (focus) {
+          mobileProjectsBtn.focus({ preventScroll: true });
+        }
+      }
+      mobileProjectsBtn.addEventListener('click', () => setMobileView('projects', true, true));
+      mobileBackBtn.addEventListener('click', () => setMobileView('home', true, true));
+      mobileMq.addEventListener?.('change', () => { syncMobileA11y(); measureLoop(); });
+      syncMobileA11y();
+
 
       /* ── Transizione pixel-glitch ripple ───────────────────
          Dal punto esatto del click/tap un'onda di blocchi
@@ -438,6 +483,7 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
       /* ── Vista progetto / griglia ───────────── */
       function show(slug: string) {
         const isProject = !!slug;
+        if (isProject) app.dataset.mobileView = 'projects';
         app.dataset.view = isProject ? 'project' : 'home';
         app.dataset.active = slug;
         document.querySelectorAll<HTMLElement>('[data-casestudy]').forEach((el) => {
@@ -445,6 +491,7 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
           if (!el.hidden) el.scrollTop = 0;
         });
         setFloatClose(false);
+        syncMobileA11y();
         // Riavvia l'animazione di transizione
         app.classList.remove('is-switching');
         void app.offsetWidth;
@@ -454,14 +501,14 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
       function openProject(slug: string, push = true, point?: { x: number; y: number }) {
         const swap = () => {
           show(slug);
-          if (push) history.pushState({ slug }, '', `${base}projects/${slug}/`);
+          if (push) history.pushState({ slug, mobile: 'projects' }, '', `${base}projects/${slug}/`);
         };
         if (point) pixelTransition(point.x, point.y, swap); else swap();
       }
       function closeProject(push = true, point?: { x: number; y: number }) {
         const swap = () => {
           show('');
-          if (push) history.pushState({ slug: '' }, '', base);
+          if (push) history.pushState({ slug: '', mobile: app.dataset.mobileView || 'home' }, '', base);
         };
         if (point) pixelTransition(point.x, point.y, swap); else swap();
       }
@@ -526,14 +573,25 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && app.dataset.view === 'project' && !rippling) {
+        if (e.key !== 'Escape' || rippling) return;
+        if (app.dataset.view === 'project') {
           closeProject(true, { x: window.innerWidth / 2, y: window.innerHeight / 2 });
+        } else if (mobileMq.matches && app.dataset.mobileView === 'projects' && !modalOpen && !musicOpen) {
+          setMobileView('home', true, true);
         }
       });
-      window.addEventListener('popstate', () => {
+      history.replaceState(
+        { slug: app.dataset.active || '', mobile: app.dataset.mobileView || 'home' },
+        '',
+        location.href,
+      );
+      window.addEventListener('popstate', (e) => {
         cancelRipple(); // il back non deve mai restare coperto
         const m = location.pathname.match(/\/projects\/([^/]+)\/?$/);
-        show(m ? m[1] : '');
+        const slug = m ? m[1] : '';
+        app.dataset.mobileView = slug ? 'projects' : (e.state?.mobile === 'projects' ? 'projects' : 'home');
+        show(slug);
+        syncMobileA11y();
       });
       window.addEventListener('resize', () => { if (rippling) cancelRipple(); });
 
@@ -609,6 +667,7 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
       const isStatic = () => bento.classList.contains('is-static');
       const canAuto = () =>
         !isStatic() && !bento.hidden && app.dataset.view !== 'project' &&
+        (!mobileMq.matches || app.dataset.mobileView === 'projects') &&
         !reducedMotion.matches && loopHeight > 0;
       const canonical = (v: number) =>
         loopHeight > 0 ? ((v % loopHeight) + loopHeight) % loopHeight : v;
