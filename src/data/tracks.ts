@@ -6,4 +6,6 @@
  * (src è relativo alla base del sito, senza slash iniziale.)
  */
 export interface Track { id: string; title: string; artist: string; src: string }
-export const TRACKS: Track[] = [];
+export const TRACKS: Track[] = [
+  { id: 'village-dawn', title: 'Village Dawn', artist: 'Progetto Alinari', src: 'assets/audio/village-dawn.mp3' },
+];
