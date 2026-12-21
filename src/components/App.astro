@@ -487,6 +487,11 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
         if (isProject) app.dataset.mobileView = 'projects';
         app.dataset.view = isProject ? 'project' : 'home';
         app.dataset.active = slug;
+        /* La home a sinistra va riaccesa a ogni chiusura: se la
+           pagina è stata caricata direttamente su un URL progetto
+           (link condiviso o refresh dentro la case study), nasce
+           hidden e senza questo reset la colonna restava vuota. */
+        homeView.hidden = isProject;
         document.querySelectorAll<HTMLElement>('[data-casestudy]').forEach((el) => {
           el.hidden = el.dataset.casestudy !== slug;
           if (!el.hidden) el.scrollTop = 0;
