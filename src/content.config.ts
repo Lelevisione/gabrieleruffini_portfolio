@@ -78,6 +78,8 @@ const projects = defineCollection({
         subtagline: biText.optional(),
         meta: z.array(z.object({ label: biText, value: biText })).default([]),
         demoUrl: z.string().url().optional(),
+        // Etichetta bottone demo (default: Try it out! / Provala!).
+        demoLabel: biText.optional(),
         cover: z.string(), // path in public/, es. "/assets/img/projects/x.jpg"
         gallery: z.array(z.string()).default([]),
         video: z

@@ -1,0 +1,22 @@
+---
+// Tarot: Cosmic Insights è stato sostituito da Aura (21/12/2026):
+// la vecchia URL rimanda alla nuova pagina progetto.
+const target = `${import.meta.env.BASE_URL}projects/aura/`;
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Aura · Gabriele Ruffini</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={`https://lelevisione.github.io${target}`} />
+  </head>
+  <body>
+    <p><a href={target}>Aura</a></p>
+    <script define:vars={{ target }}>
+      window.location.replace(target);
+    </script>
+  </body>
+</html>

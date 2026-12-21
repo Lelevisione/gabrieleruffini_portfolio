@@ -1,0 +1,152 @@
+---
+// Corpo della case study Aura: sei sezioni numerate con testo fornito da
+// Gabriele (italiano esatto, inglese traduzione fedele) e i sei screenshot
+// mobile del prototipo WebAR abbinati. Testo e telefono si alternano;
+// su mobile si impilano in ordine di lettura.
+import Bi from './Bi.astro';
+
+interface Props {
+  base: string;
+}
+const { base } = Astro.props;
+const img = (name: string) => `${base}images/aura/${name}`;
+
+const sections = [
+  {
+    n: '01',
+    titleIt: 'Aura | Quando una carta comune diventa un arcano',
+    titleEn: 'Aura | When an ordinary card becomes an arcana',
+    textIt:
+      "Aura è un prototipo WebAR per smartphone che permette di fare una lettura dei tarocchi con carte che tarocchi non sono. Una carta da gioco, una cartolina o un’illustrazione possono diventare Il Matto: il legame lo decide chi usa l'app. Dalla home si entra nel rituale di associazione o si sceglie direttamente una delle sette stese.",
+    textEn:
+      'Aura is a WebAR prototype for smartphones that lets you do a tarot reading with cards that are not tarot cards. A playing card, a postcard or an illustration can become The Fool: the person using the app decides the bond. From the home screen you enter the association ritual or go straight to one of the seven spreads.',
+    image: '01-aura-home.webp',
+    alt: 'Aura home screen, Una carta, una soglia',
+    captionIt: 'La home di Aura: il mazzo da consacrare e le stese da scegliere.',
+    captionEn: 'The Aura home screen: the deck to consecrate and the spreads to choose from.',
+  },
+  {
+    n: '02',
+    titleIt: 'Consacrare il mazzo',
+    titleEn: 'Consecrating the deck',
+    textIt:
+      "Ho trasformato la registrazione delle immagini in un piccolo rituale. Aura guida un’associazione alla volta, a partire dal Matto: si sceglie un’immagine, la si inquadra o la si carica e un sigillo conferma il legame prima di passare all’arcano successivo. Nello screen, un’illustrazione botanica diventa Il Matto senza perdere la propria immagine.",
+    textEn:
+      'I turned image registration into a small ritual. Aura guides one association at a time, starting from The Fool: you choose an image, frame it or upload it, and a seal confirms the bond before moving on to the next arcana. In this screen, a botanical illustration becomes The Fool without losing its own image.',
+    image: '02-aura-consacrazione.webp',
+    alt: 'Aura consecration ritual, Il Matto',
+    captionIt: 'Il rituale di associazione. Immagine dimostrativa caricata nell’app.',
+    captionEn: 'The association ritual. Demo image uploaded into the app.',
+  },
+  {
+    n: '03',
+    titleIt: 'Dare al mazzo un’identità',
+    titleEn: 'Giving the deck an identity',
+    textIt:
+      'Ogni mazzo ha un nome e un simbolo scelti da chi lo crea. Nella griglia le foto associate convivono con gli arcani ancora liberi: si vede subito cosa è già stato collegato e si può tornare a completare il mazzo in un secondo momento. Le associazioni restano nel browser, sul dispositivo.',
+    textEn:
+      'Every deck has a name and a symbol chosen by the person who creates it. In the grid, the associated photos sit alongside the arcana that are still free: you can immediately see what has already been linked, and come back to complete the deck later. The associations stay in the browser, on the device.',
+    image: '03-aura-mazzo.webp',
+    alt: 'Aura deck grid, Erbario immaginario',
+    captionIt: 'Erbario immaginario: tre arcani associati su ventidue.',
+    captionEn: 'Erbario immaginario: three of twenty-two arcana associated.',
+  },
+  {
+    n: '04',
+    titleIt: 'Riconoscere la carta durante la stesa',
+    titleEn: 'Recognizing the card during the spread',
+    textIt:
+      "In Tre sguardi si scopre una carta per ciascuna posizione: situazione, ostacolo e risorsa. Quando Aura riconosce un’immagine del mazzo, sovrappone il sigillo dell’arcano alla carta. Qui è la seconda carta: il paesaggio è riconosciuto come Il Mago e letto nel ruolo di ostacolo.",
+    textEn:
+      'In Tre sguardi (Three glances) you reveal one card for each position: situation, obstacle and resource. When Aura recognizes an image from the deck, it overlays the arcana’s seal on the card. Here it is the second card: the landscape is recognized as The Magician and read in the role of obstacle.',
+    image: '04-aura-riconoscimento.webp',
+    alt: 'Aura card recognition, Il Mago as obstacle',
+    captionIt: 'Il sigillo dell’arcano sulla carta riconosciuta. Immagine dimostrativa caricata nell’app.',
+    captionEn: 'The arcana’s seal over the recognized card. Demo image uploaded into the app.',
+  },
+  {
+    n: '05',
+    titleIt: 'Passare dalle carte alla lettura d’insieme',
+    titleEn: 'From the cards to the overall reading',
+    textIt:
+      "Alla fine, le carte si ricompongono nella disposizione della stesa. La lettura d’insieme collega i ruoli delle carte, mentre la sezione successiva permette di rileggerle una alla volta. In questo esempio la risorsa offre un modo diverso di affrontare l’ostacolo. È uno spunto di riflessione, non una previsione.",
+    textEn:
+      'At the end, the cards come back together in the layout of the spread. The overall reading connects the roles of the cards, while the next section lets you read them again one at a time. In this example, the resource offers a different way of facing the obstacle. It is a prompt for reflection, not a prediction.',
+    image: '05-aura-lettura.webp',
+    alt: 'Aura overall reading, Tre sguardi',
+    captionIt: 'La lettura d’insieme: dall’ostacolo alla risorsa.',
+    captionEn: 'The overall reading: from obstacle to resource.',
+  },
+  {
+    n: '06',
+    titleIt: 'Consultare l’atlante degli arcani',
+    titleEn: 'Exploring the atlas of the arcana',
+    textIt:
+      "L’atlante è pensato per esplorare i 22 arcani maggiori anche senza avviare una stesa. La stessa carta cambia lettura in base all’orientamento e all’ambito scelto: amore, lavoro o riflessione personale. Qui, per esempio, La Luna è letta al dritto in chiave personale.",
+    textEn:
+      'The atlas is designed for exploring the 22 major arcana even without starting a spread. The same card changes its reading depending on its orientation and the chosen area: love, work or personal reflection. Here, for example, The Moon is read upright in a personal key.',
+    image: '06-aura-arcani.webp',
+    alt: 'Aura arcana atlas, La Luna',
+    captionIt: 'L’atlante simbolico: La Luna, dritto, ambito personale.',
+    captionEn: 'The symbolic atlas: The Moon, upright, personal area.',
+  },
+];
+---
+
+<div class="au">
+  <section class="au-meta-row" aria-label="Aura">
+    <span>WEBAR · SMARTPHONE</span>
+    <span class="au-meta-c"><Bi it="TAROCCHI IN AR" en="TAROT IN AR" /></span>
+    <span class="au-meta-r">22 <Bi it="ARCANI" en="ARCANA" /> · 2026</span>
+  </section>
+
+  {
+    sections.map((s, i) => (
+      <section class={`au-page ${i % 2 === 1 ? 'au-page--flip' : ''}`}>
+        <header class="au-folio">
+          <span>AURA · LELEVISIONE</span>
+          <span>
+            {s.n} · <Bi it={s.titleIt} en={s.titleEn} />
+          </span>
+          <span>{s.n} / 06</span>
+        </header>
+        <div class="au-split">
+          <div class="au-text">
+            <p class="cs-section-kicker">{s.n}</p>
+            <h2 class="cs-section-heading au-heading">
+              <Bi it={s.titleIt} en={s.titleEn} />
+            </h2>
+            <p class="au-para">
+              <Bi it={s.textIt} en={s.textEn} />
+            </p>
+          </div>
+          <figure class="au-phone">
+            <div class="au-phone-frame">
+              <img src={img(s.image)} alt={s.alt} loading="lazy" width="900" height="2077" />
+            </div>
+            <figcaption>
+              <Bi it={s.captionIt} en={s.captionEn} />
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="au-cta">
+    <p class="au-cta-line">
+      <Bi
+        it="Una carta, una soglia. Il prototipo si apre dal telefono."
+        en="One card, one threshold. The prototype opens on your phone."
+      />
+    </p>
+    <a
+      class="cs-demo-btn au-cta-btn"
+      href="https://lelevisione.github.io/aura-webar/?v=atlante1"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Bi it="Apri il prototipo" en="Open the prototype" />
+    </a>
+  </section>
+</div>
