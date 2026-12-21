@@ -13,7 +13,7 @@ order: 12
 size: "xl"
 cover: { from: "#f4efe3", to: "#c9b18c", motif: "columns", ink: "#171410" }
 coverImage: "/images/cronache-del-segno/cover.jpg"
-coverTile: "/images/cronache-del-segno/cover-tile.jpg"
+coverTile: "/images/cronache-del-segno/cover-tile-v2.jpg"
 gallery:
   - { src: "/images/cronache-del-segno/01-bauhaus.jpg", caption_en: "Bauhaus chapter", caption_it: "Capitolo Bauhaus" }
   - { src: "/images/cronache-del-segno/02-halftone.jpg", caption_en: "Halftone chapter", caption_it: "Capitolo mezzatinta" }

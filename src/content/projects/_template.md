@@ -27,7 +27,7 @@ order: 99          # posizione nella bento (1 = primo)
 cover: { from: "#f2c14e", to: "#e4572e", motif: "sun", ink: "#2a1503" }
 # Immagine vera (metti il file in public/images/<progetto>/):
 # coverImage: "/images/nome-progetto/cover.jpg"   # hero galleria
-# coverTile: "/images/nome-progetto/cover-tile.jpg" # card bento, 800x1000 (4/5), composta apposta
+# coverTile: "/images/nome-progetto/cover-tile-v2.jpg" # card bento, 800x1000 (4/5), composta apposta
 
 # Galleria della vista progetto. Ogni voce: immagine vera (src) oppure
 # arte generata (from/to/motif/ink), più didascalia bilingue.

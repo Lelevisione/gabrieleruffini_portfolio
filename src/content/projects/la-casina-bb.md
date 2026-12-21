@@ -12,7 +12,7 @@ order: 10
 size: "m"
 cover: { from: "#fefae0", to: "#dda15e", motif: "arch", ink: "#3f2a12" }
 coverImage: "/images/la-casina-bb/cover.jpg"
-coverTile: "/images/la-casina-bb/cover-tile.jpg"
+coverTile: "/images/la-casina-bb/cover-tile-v2.jpg"
 gallery:
   - { src: "/images/la-casina-bb/01.jpg", caption_en: "Logo versions — pictogram, negative and colour", caption_it: "Versioni del logo — pittogramma, negativo e colore" }
   - { src: "/images/la-casina-bb/02-palette.jpg", caption_en: "Colour palette", caption_it: "Palette colori" }

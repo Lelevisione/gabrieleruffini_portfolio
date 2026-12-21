@@ -12,7 +12,7 @@ order: 5
 size: "xl"
 cover: { from: "#12002e", to: "#3a0ca3", motif: "checker", ink: "#e0fbfc" }
 coverImage: "/images/the-monsters-archive/cover.jpg"
-coverTile: "/images/the-monsters-archive/cover-tile.jpg"
+coverTile: "/images/the-monsters-archive/cover-tile-v2.jpg"
 gallery:
   - { src: "/images/the-monsters-archive/01-reveal.jpg", caption_en: "Revealing the monsters", caption_it: "La rivelazione dei mostri" }
   - { src: "/images/the-monsters-archive/02-essay.jpg", caption_en: "Visual essay", caption_it: "Saggio visivo" }

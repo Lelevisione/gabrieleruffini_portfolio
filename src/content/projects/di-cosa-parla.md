@@ -12,7 +12,7 @@ order: 19
 size: "m"
 cover: { from: "#7209b7", to: "#ff2e9a", motif: "blocks", ink: "#fff0f8" }
 coverImage: "/images/di-cosa-parla/cover.jpg"
-coverTile: "/images/di-cosa-parla/cover-tile.jpg"
+coverTile: "/images/di-cosa-parla/cover-tile-v2.jpg"
 gallery:
   - { src: "/images/di-cosa-parla/01-wireframe.jpg", caption_en: "Wireframes", caption_it: "Wireframe" }
 description_en: "“What is it about?” — an interface concept for discovering stories and contents through questions, tags and serendipity."

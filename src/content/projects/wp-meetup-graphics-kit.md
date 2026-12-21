@@ -12,7 +12,7 @@ order: 2
 size: "l"
 cover: { from: "#21759b", to: "#00c2d1", motif: "grid", ink: "#ffffff" }
 coverImage: "/images/wp-meetup-graphics-kit/03-kit-profilo.jpg"
-coverTile: "/images/wp-meetup-graphics-kit/cover-tile.jpg"
+coverTile: "/images/wp-meetup-graphics-kit/cover-tile-v2.jpg"
 gallery:
   - { src: "/images/wp-meetup-graphics-kit/01-promemoria.jpg", caption_en: "Reminder templates, stories format", caption_it: "Template promemoria, formato stories" }
   - { src: "/images/wp-meetup-graphics-kit/02-carosello.jpg", caption_en: "Event recap carousel", caption_it: "Carosello recap dell'evento" }

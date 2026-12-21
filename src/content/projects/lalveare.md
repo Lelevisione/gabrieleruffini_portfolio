@@ -13,7 +13,7 @@ order: 14
 size: "s"
 cover: { from: "#ffb703", to: "#fb8500", motif: "checker", ink: "#3a2400" }
 coverImage: "/images/lalveare/cover.jpg"
-coverTile: "/images/lalveare/cover-tile.jpg"
+coverTile: "/images/lalveare/cover-tile-v2.jpg"
 gallery:
   - { src: "/images/lalveare/01-spread.jpg", caption_en: "Editorial spread", caption_it: "Doppia pagina editoriale" }
 description_en: "Brand identity for L’Alveare: a honeycomb-inspired system of hexagons, warm yellows and modular patterns."

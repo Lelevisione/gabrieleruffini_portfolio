@@ -12,7 +12,7 @@ order: 6
 size: "l"
 cover: { from: "#00c2d1", to: "#0077b6", motif: "diagonal", ink: "#eafcff" }
 coverImage: "/images/corti-brillanti/cover.jpg"
-coverTile: "/images/corti-brillanti/cover-tile.jpg"
+coverTile: "/images/corti-brillanti/cover-tile-v2.jpg"
 gallery:
   - { src: "/images/corti-brillanti/cover.jpg", caption_en: "Poster", caption_it: "Locandina" }
 link: "https://www.behance.net/gallery/257577123"
