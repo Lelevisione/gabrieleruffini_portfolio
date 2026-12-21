@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import CoverArt from './CoverArt.astro';
+import { EBOOKS } from '../data/ebooks';
+import { TRACKS } from '../data/tracks';
 import '../styles/global.css';
 import '@fontsource-variable/fraunces/full.css';
 import '@fontsource-variable/fraunces/full-italic.css';
@@ -68,6 +70,16 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
           <!-- Vista home -->
           <section class="home-view" id="home-view" hidden={!!active}>
             <header class="left-top">
+              <div class="head-pills">
+                <button type="button" class="head-pill" data-open-panel="music" aria-haspopup="dialog">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6Z"/></svg>
+                  <span class="t-en">Music</span><span class="t-it">Musica</span>
+                </button>
+                <button type="button" class="head-pill" data-open-panel="reader" aria-haspopup="dialog">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM6 4h5v8l-2.5-1.5L6 12V4Z"/></svg>
+                  <span class="t-en">Library</span><span class="t-it">Libreria</span>
+                </button>
+              </div>
               <div class="lang-toggle" role="group" aria-label="Language / Lingua">
                 <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
                 <span aria-hidden="true">/</span>
@@ -290,7 +302,68 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
       </main>
     </div>
 
+
+    <!-- Pannelli evocati dalle pillole in testata: music player + e-reader -->
+    <div class="panel-backdrop" id="panel-backdrop" hidden>
+      <section class="panel panel-music" id="panel-music" role="dialog" aria-modal="true" aria-label="Music player" hidden>
+        <header class="panel-head">
+          <h2><span class="t-en">Music</span><span class="t-it">Musica</span></h2>
+          <button type="button" class="panel-close" data-close-panel aria-label="Close / Chiudi">×</button>
+        </header>
+        {TRACKS.length === 0 ? (
+          <div class="panel-empty">
+            <p class="panel-empty-title"><span class="t-en">Tracks coming soon</span><span class="t-it">Tracce in arrivo</span></p>
+            <p><span class="t-en">The music from the Alinari project will live here.</span><span class="t-it">Qui vivrà la musica del progetto Alinari.</span></p>
+          </div>
+        ) : (
+          <div class="player">
+            <p class="player-title" id="player-title"></p>
+            <p class="player-artist" id="player-artist"></p>
+            <input type="range" id="player-seek" min="0" max="100" value="0" aria-label="Seek" />
+            <div class="player-controls">
+              <button type="button" id="player-prev" aria-label="Previous track">⏮</button>
+              <button type="button" id="player-toggle" aria-label="Play / Pause">▶</button>
+              <button type="button" id="player-next" aria-label="Next track">⏭</button>
+            </div>
+            <label class="player-volume"><span aria-hidden="true">🔊</span>
+              <input type="range" id="player-volume" min="0" max="100" value="60" aria-label="Volume" />
+            </label>
+            <ol class="player-list" id="player-list"></ol>
+          </div>
+        )}
+      </section>
+
+      <section class="panel panel-reader" id="panel-reader" role="dialog" aria-modal="true" aria-label="Library / Libreria" hidden>
+        <header class="panel-head">
+          <h2 id="reader-heading"><span class="t-en">Library</span><span class="t-it">Libreria</span></h2>
+          <button type="button" class="panel-close" data-close-panel aria-label="Close / Chiudi">×</button>
+        </header>
+        <div class="library" id="library">
+          {EBOOKS.map((b) => (
+            <button type="button" class="book-card" data-book={b.id}>
+              <img src={`${base}${b.cover}`} alt="" loading="lazy" />
+              <span class="book-title">{b.title}</span>
+              <span class="book-sub"><span class="t-en">{b.subtitle_en}</span><span class="t-it">{b.subtitle_it}</span></span>
+              <span class="book-pages">{b.pageCount} <span class="t-en">pages</span><span class="t-it">pagine</span></span>
+            </button>
+          ))}
+        </div>
+        <div class="reader" id="reader" hidden>
+          <div class="reader-bar">
+            <button type="button" id="reader-back">← <span class="t-en">Library</span><span class="t-it">Libreria</span></button>
+            <span class="reader-pos" id="reader-pos"></span>
+          </div>
+          <div class="reader-spread" id="reader-spread"></div>
+          <div class="reader-nav">
+            <button type="button" id="reader-prev" aria-label="Previous page">←</button>
+            <button type="button" id="reader-next" aria-label="Next page">→</button>
+          </div>
+        </div>
+      </section>
+    </div>
     <script>
+      import { EBOOKS } from '../data/ebooks';
+      import { TRACKS } from '../data/tracks';
       const app = document.getElementById('app')!;
       const base = app.dataset.base || '/';
       const bento = document.getElementById('bento')!;
@@ -717,6 +790,142 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
         const now = performance.now();
         if (now - lastTickAt > 150) { lastTickAt = now; tick(now); }
       }, 100);
+
+      /* ── Pannelli testata: music player + e-reader ── */
+      const backdrop = document.getElementById('panel-backdrop')!;
+      const panels: Record<string, HTMLElement> = {
+        music: document.getElementById('panel-music')!,
+        reader: document.getElementById('panel-reader')!,
+      };
+      function openPanel(name: string) {
+        Object.entries(panels).forEach(([k, el]) => { el.hidden = k !== name; });
+        backdrop.hidden = false;
+        panels[name].querySelector<HTMLElement>('.panel-close')?.focus();
+      }
+      function closePanels() {
+        backdrop.hidden = true;
+        Object.values(panels).forEach((el) => { el.hidden = true; });
+      }
+      document.querySelectorAll('[data-open-panel]').forEach((b) =>
+        b.addEventListener('click', () => openPanel((b as HTMLElement).dataset.openPanel!)));
+      document.querySelectorAll('[data-close-panel]').forEach((b) =>
+        b.addEventListener('click', closePanels));
+      backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closePanels(); });
+      document.addEventListener('keydown', (e) => {
+        if (backdrop.hidden) return;
+        if (e.key === 'Escape') closePanels();
+        if (!panels.reader.hidden && !readerEl.hidden) {
+          if (e.key === 'ArrowRight') readerGo(1);
+          if (e.key === 'ArrowLeft') readerGo(-1);
+        }
+      });
+
+      /* E-reader: libreria + lettura a doppia pagina (come l'originale) */
+      const libraryEl = document.getElementById('library')!;
+      const readerEl = document.getElementById('reader')!;
+      const spreadEl = document.getElementById('reader-spread')!;
+      const posEl = document.getElementById('reader-pos')!;
+      const headingEl = document.getElementById('reader-heading')!;
+      let curBook: (typeof EBOOKS)[number] | null = null;
+      let spreads: [number | null, number | null][] = [];
+      let spreadIdx = 0;
+      const pageUrl = (n: number) =>
+        `${base}${curBook!.basePath}/${curBook!.pagePattern.replace('{n}', String(n))}`;
+      function buildSpreads(book: (typeof EBOOKS)[number]): [number | null, number | null][] {
+        if (book.layout === 'single')
+          return Array.from({ length: book.pageCount }, (_, i) => [i + 1, null] as [number | null, number | null]);
+        const s: [number | null, number | null][] = [[null, 1]];
+        for (let n = 2; n <= book.pageCount; n += 2)
+          s.push([n, n + 1 <= book.pageCount ? n + 1 : null]);
+        return s;
+      }
+      function renderSpread() {
+        if (!curBook) return;
+        const [l, r] = spreads[spreadIdx];
+        const page = (n: number | null) => {
+          if (!n) return '<div class="reader-page reader-page-blank"></div>';
+          if (curBook!.kind === 'xhtml') {
+            const w = curBook!.pageWidth!, h = curBook!.pageHeight!;
+            return `<div class="reader-page reader-page-xhtml" style="aspect-ratio:${w}/${h}"><iframe src="${pageUrl(n)}" title="${curBook!.title}, ${n}" loading="lazy" style="width:${w}px;height:${h}px"></iframe></div>`;
+          }
+          return `<div class="reader-page"><img src="${pageUrl(n)}" alt="${curBook!.title}, ${n}" /></div>`;
+        };
+        spreadEl.innerHTML = curBook.layout === 'single' ? page(l) : page(l) + '<div class="reader-gutter"></div>' + page(r);
+        // Scala gli iframe XHTML alla larghezza reale della pagina
+        spreadEl.querySelectorAll<HTMLIFrameElement>('.reader-page-xhtml iframe').forEach((f) => {
+          const fit = () => {
+            const pw = f.parentElement!.clientWidth;
+            f.style.transform = `scale(${pw / curBook!.pageWidth!})`;
+          };
+          fit(); requestAnimationFrame(fit);
+        });
+        const nums = [l, r].filter(Boolean);
+        posEl.textContent = `${nums.join('–')} / ${curBook.pageCount}`;
+        (document.getElementById('reader-prev') as HTMLButtonElement).disabled = spreadIdx === 0;
+        (document.getElementById('reader-next') as HTMLButtonElement).disabled = spreadIdx === spreads.length - 1;
+      }
+      function readerGo(d: number) {
+        const t = spreadIdx + d;
+        if (t < 0 || t > spreads.length - 1) return;
+        spreadIdx = t; renderSpread();
+      }
+      document.querySelectorAll('[data-book]').forEach((b) =>
+        b.addEventListener('click', () => {
+          curBook = EBOOKS.find((x) => x.id === (b as HTMLElement).dataset.book)!;
+          spreads = buildSpreads(curBook); spreadIdx = 0;
+          headingEl.textContent = curBook.title;
+          libraryEl.hidden = true; readerEl.hidden = false;
+          renderSpread();
+        }));
+      document.getElementById('reader-back')!.addEventListener('click', () => {
+        readerEl.hidden = true; libraryEl.hidden = false;
+        headingEl.innerHTML = '<span class="t-en">Library</span><span class="t-it">Libreria</span>';
+      });
+      document.getElementById('reader-prev')!.addEventListener('click', () => readerGo(-1));
+      document.getElementById('reader-next')!.addEventListener('click', () => readerGo(1));
+      window.addEventListener('resize', () => { if (!readerEl.hidden) renderSpread(); });
+
+      /* Music player (tracce Alinari da src/data/tracks.ts) */
+      if (TRACKS.length > 0) {
+        const audio = new Audio();
+        let ti = 0;
+        const titleEl = document.getElementById('player-title')!;
+        const artistEl = document.getElementById('player-artist')!;
+        const seekEl = document.getElementById('player-seek') as HTMLInputElement;
+        const toggleEl = document.getElementById('player-toggle')!;
+        const listEl = document.getElementById('player-list')!;
+        const load = (i: number, play = false) => {
+          ti = (i + TRACKS.length) % TRACKS.length;
+          audio.src = `${base}${TRACKS[ti].src}`;
+          titleEl.textContent = TRACKS[ti].title;
+          artistEl.textContent = TRACKS[ti].artist;
+          listEl.querySelectorAll('li').forEach((li, j) => li.classList.toggle('is-current', j === ti));
+          if (play) audio.play();
+        };
+        TRACKS.forEach((t, i) => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.textContent = `${t.title} — ${t.artist}`;
+          btn.addEventListener('click', () => load(i, true));
+          li.appendChild(btn); listEl.appendChild(li);
+        });
+        toggleEl.addEventListener('click', () => { audio.paused ? audio.play() : audio.pause(); });
+        document.getElementById('player-next')!.addEventListener('click', () => load(ti + 1, true));
+        document.getElementById('player-prev')!.addEventListener('click', () => load(ti - 1, true));
+        audio.addEventListener('play', () => { toggleEl.textContent = '⏸'; });
+        audio.addEventListener('pause', () => { toggleEl.textContent = '▶'; });
+        audio.addEventListener('ended', () => load(ti + 1, true));
+        audio.addEventListener('timeupdate', () => {
+          if (audio.duration) seekEl.value = String((audio.currentTime / audio.duration) * 100);
+        });
+        seekEl.addEventListener('input', () => {
+          if (audio.duration) audio.currentTime = (Number(seekEl.value) / 100) * audio.duration;
+        });
+        const volEl = document.getElementById('player-volume') as HTMLInputElement;
+        audio.volume = 0.6;
+        volEl.addEventListener('input', () => { audio.volume = Number(volEl.value) / 100; });
+        load(0);
+      }
     </script>
   </body>
 </html>
