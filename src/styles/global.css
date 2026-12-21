@@ -622,24 +622,48 @@ html[data-lang='it'] .t-en { display: none; }
   .bento-track { padding-top: 72px; }
   .bento.is-static .bento-set { padding-top: 72px; }
 
-  /* Testata mobile compatta: Music/Library e EN/IT sulla stessa
-     riga; Curriculum sotto a sinistra, nota a destra. Progetti è
-     il bottone dedicato sotto l'about, centrato e prominente. */
+  /* Testata mobile in un'unica riga: Music, Library, Resume e
+     toggle EN/IT. Resume resta nella sua barra glass separata,
+     ma sulla stessa riga; la nota © lascia spazio ai bottoni.
+     Progetti è il bottone dedicato sotto l'about. */
   .left-top {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'pills lang' 'resume note';
-    row-gap: 8px;
-    column-gap: 10px;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas: 'pills resume lang';
+    column-gap: 6px;
     align-items: center;
+    min-width: 0;
   }
   .head-pills-wrap { display: contents; }
-  .head-pills { grid-area: pills; justify-self: start; max-width: 100%; padding: 5px; gap: 2px; }
-  .head-pills--resume { grid-area: resume; justify-self: start; }
-  .lang-toggle { grid-area: lang; justify-self: end; font-size: 0.78rem; gap: 4px; }
-  .head-note { display: block; grid-area: note; justify-self: end; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.03em; white-space: nowrap; }
-  .head-pill { padding: 7px 10px; gap: 6px; font-size: 0.82rem; }
-  .head-pill svg { width: 14px; height: 14px; }
+  .left-top .head-pills {
+    grid-area: pills;
+    justify-self: start;
+    max-width: 100%;
+    padding: 4px;
+    gap: 1px;
+  }
+  .left-top .head-pills--resume {
+    grid-area: resume;
+    justify-self: start;
+    padding: 4px;
+  }
+  .left-top .lang-toggle {
+    grid-area: lang;
+    justify-self: end;
+    font-size: 0.72rem;
+    gap: 2px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .left-top .lang-toggle button { padding: 4px 1px; }
+  .head-note { display: none; }
+  .left-top .head-pill {
+    padding: 6px 7px;
+    gap: 4px;
+    font-size: clamp(0.68rem, 3.35vw, 0.8rem);
+    line-height: 1;
+  }
+  .left-top .head-pill svg { width: 12px; height: 12px; }
 
   /* Schermata sinistra in una schermata sola: niente scroll,
      misure legate all'altezza viewport (dvh) con tetti sensati. */
@@ -650,18 +674,18 @@ html[data-lang='it'] .t-en { display: none; }
   .home-view { height: 100%; min-height: 0; }
   .name {
     font-size: min(12.4cqw, 7.2dvh, 3.4rem);
-    margin-top: clamp(8px, 1.6dvh, 16px);
-    padding-top: clamp(8px, 1.6dvh, 16px);
+    margin-top: clamp(14px, 2.4dvh, 24px);
+    padding-top: clamp(12px, 2.2dvh, 22px);
   }
   .wordmark-row {
-    margin-top: clamp(16px, 3.2dvh, 34px);
-    padding: clamp(6px, 1.2dvh, 12px) 0;
+    margin-top: clamp(22px, 4dvh, 42px);
+    padding: clamp(8px, 1.5dvh, 14px) 0;
     gap: 2px 14px;
   }
   .wordmark { font-size: clamp(0.98rem, 2.4dvh, 1.15rem); }
   .role { font-size: clamp(0.7rem, 1.8dvh, 0.86rem); margin-top: 0; }
-  .about-row { margin-top: clamp(8px, 1.6dvh, 18px); gap: 12px; flex: 1; min-height: 0; align-items: center; }
-  .about { font-size: clamp(0.8rem, 1.95dvh, 1rem); line-height: 1.42; }
+  .about-row { margin-top: clamp(12px, 2.2dvh, 24px); gap: 12px; flex: 1; min-height: 0; align-items: center; }
+  .about { font-size: clamp(0.82rem, 2.05dvh, 1.04rem); line-height: 1.46; }
   .about-drawing-wrap { padding-left: 12px; align-self: stretch; }
   .about-drawing { width: clamp(58px, 10dvh, 96px); }
   .socials { margin-top: clamp(10px, 1.8dvh, 18px); padding-top: clamp(10px, 1.6dvh, 16px); }
@@ -677,11 +701,13 @@ html[data-lang='it'] .t-en { display: none; }
     align-self: center;
     width: min(300px, 82%);
     min-height: clamp(48px, 6.4dvh, 56px);
-    margin-top: clamp(12px, 2dvh, 20px);
+    margin-top: clamp(16px, 2.6dvh, 26px);
     padding: 12px 28px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.55);
-    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
+    background-size: 240% 240%;
+    animation: projects-gradient 8s ease-in-out infinite alternate;
     box-shadow: 0 16px 34px rgba(230, 0, 126, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     color: #fff8ec;
     font-size: 1.02rem;
@@ -694,6 +720,10 @@ html[data-lang='it'] .t-en { display: none; }
   .mobile-projects-btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
   .mobile-projects-arrow { font-size: 1.1em; line-height: 1; }
   .mobile-projects-btn:active { transform: scale(0.97); box-shadow: 0 8px 20px rgba(230, 0, 126, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+  @keyframes projects-gradient {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+  }
 }
 @media (max-width: 860px) and (max-height: 720px) {
   /* Schermi bassi: si compatta ancora, mai scroll. */
@@ -706,6 +736,7 @@ html[data-lang='it'] .t-en { display: none; }
 }
 @media (max-width: 860px) and (prefers-reduced-motion: reduce) {
   .left, .right { transition: none; }
+  .mobile-projects-btn { animation: none; }
 }
 
 /* ── Movimento ridotto ────────────────────── */
