@@ -10,7 +10,7 @@ role_en: "Art direction & poster design"
 role_it: "Direzione artistica e manifesti"
 category: { id: "graphic", en: "Graphic Design", it: "Graphic Design" }
 tags: ["poster", "theatre", "print", "instagram stories"]
-order: 6
+order: 7
 size: "l"
 cover: { from: "#00c2d1", to: "#0077b6", motif: "diagonal", ink: "#eafcff" }
 coverImage: "/images/corti-brillanti/cover.jpg"

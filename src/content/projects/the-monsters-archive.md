@@ -10,7 +10,7 @@ role_en: "XR design & development"
 role_it: "Design e sviluppo XR"
 category: { id: "xr", en: "XR Design", it: "XR Design" }
 tags: ["gaussian splatting", "archive", "3D"]
-order: 5
+order: 6
 size: "xl"
 cover: { from: "#12002e", to: "#3a0ca3", motif: "checker", ink: "#e0fbfc" }
 coverImage: "/images/the-monsters-archive/cover.jpg"

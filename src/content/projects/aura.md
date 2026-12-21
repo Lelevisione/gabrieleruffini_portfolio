@@ -8,7 +8,7 @@ role_en: "XR design · WebAR prototype"
 role_it: "XR design · prototipo WebAR"
 category: { id: "xr", en: "XR Design", it: "XR Design" }
 tags: ["webar", "tarot", "smartphone", "prototype"]
-order: 8
+order: 4
 size: "m"
 cover: { from: "#12261c", to: "#35543f", motif: "star", ink: "#f2ead8" }
 coverImage: "/images/aura/cover.jpg"

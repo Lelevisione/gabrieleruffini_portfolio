@@ -4,12 +4,12 @@
 # Nota inventario: Brand per Camilla; anche su Behance.
 title_en: "Psychology Branding"
 title_it: "Branding per una psicologa"
-year: 2024
+year: 2025
 role_en: "Brand identity"
 role_it: "Identità visiva"
 category: { id: "branding", en: "Branding", it: "Branding" }
 tags: ["identity", "wellbeing", "print"]
-order: 7
+order: 8
 size: "m"
 cover: { from: "#f7d6e0", to: "#e5989b", motif: "arch", ink: "#4a1f2b" }
 coverImage: "/images/psicologa-branding/cover.jpg"
@@ -29,7 +29,7 @@ sample: false
 # l'impaginazione dell'unico modulo Behance (tavola 1400×4300).
 caseStudy:
   # Testi e immagini 1:1 dalla presentazione Behance (ottobre 2026,
-  # progetto 2024), impaginati nel linguaggio case study attuale.
+  # progetto 2025), impaginati nel linguaggio case study attuale.
   # Inglese esatto dalla presentazione, italiano traduzione fedele e
   # completa: segue il toggle EN/IT del sito.
   bilingual: true
@@ -45,7 +45,7 @@ caseStudy:
     it: "Identità e contenuti social per Camilla Ruffini, psicologa che lavora con persone in ogni fase della vita."
   meta:
   - label: { en: "Year", it: "Anno" }
-    value: "2024"
+    value: "2025"
   - label: { en: "Client", it: "Cliente" }
     value: { en: "Dr. Camilla Ruffini, psychologist", it: "Dott.ssa Camilla Ruffini, psicologa" }
   - label: { en: "Role", it: "Ruolo" }

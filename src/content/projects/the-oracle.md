@@ -8,7 +8,7 @@ role_en: "UI/UX design"
 role_it: "UI/UX design"
 category: { id: "uiux", en: "UI/UX Design", it: "UI/UX Design" }
 tags: ["webapp", "tarot", "interface"]
-order: 4
+order: 5
 size: "l"
 cover: { from: "#2a0a4a", to: "#7b2ff7", motif: "star", ink: "#f3e8ff" }
 coverImage: "/images/the-oracle/cover.jpg"
