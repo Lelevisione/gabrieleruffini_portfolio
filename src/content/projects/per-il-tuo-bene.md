@@ -13,6 +13,7 @@ order: 18
 size: "l"
 cover: { from: "#e5989b", to: "#b56576", motif: "sun", ink: "#fff5f7" }
 coverImage: "/images/per-il-tuo-bene/cover.jpg"
+coverTile: "/images/per-il-tuo-bene/cover-tile.jpg"
 gallery:
   - { src: "/images/per-il-tuo-bene/01-poster-square.jpg", caption_en: "Poster", caption_it: "Locandina" }
   - { src: "/images/per-il-tuo-bene/02-cast.jpg", caption_en: "The cast", caption_it: "Il cast" }

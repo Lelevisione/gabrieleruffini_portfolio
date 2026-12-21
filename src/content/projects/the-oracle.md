@@ -12,6 +12,7 @@ order: 4
 size: "l"
 cover: { from: "#2a0a4a", to: "#7b2ff7", motif: "star", ink: "#f3e8ff" }
 coverImage: "/images/the-oracle/cover.jpg"
+coverTile: "/images/the-oracle/cover-tile.jpg"
 gallery:
   - { src: "/images/the-oracle/01-question.jpg", caption_en: "Asking the oracle", caption_it: "La domanda all'oracolo" }
   - { src: "/images/the-oracle/02-answer.jpg", caption_en: "The answer", caption_it: "La risposta" }

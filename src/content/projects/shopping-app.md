@@ -13,6 +13,7 @@ order: 16
 size: "s"
 cover: { from: "#caf0f8", to: "#48cae4", motif: "grid", ink: "#023047" }
 coverImage: "/images/shopping-app/cover.jpg"
+coverTile: "/images/shopping-app/cover-tile.jpg"
 gallery:
   - { src: "/images/shopping-app/01-flow.jpg", caption_en: "Shopping flow", caption_it: "Flusso di acquisto" }
 description_en: "A mobile shopping app concept focused on speed: browse, compare and check out in as few taps as possible."

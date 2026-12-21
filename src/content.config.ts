@@ -37,6 +37,11 @@ const projects = defineCollection({
     // viene usata l'immagine vera al posto della cover generata.
     cover: art,
     coverImage: z.string().optional(),
+    // Crop dedicato alla tile bento (aspect verticale): se presente,
+    // la tile lo usa al posto di coverImage; la hero galleria resta coverImage.
+    coverTile: z.string().optional(),
+    // Punto focale object-position per la tile (es. "50% 20%").
+    coverPosition: z.string().optional(),
     gallery: z
       .array(
         z.object({

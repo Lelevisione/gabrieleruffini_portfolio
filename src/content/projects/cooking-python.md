@@ -13,6 +13,7 @@ order: 13
 size: "m"
 cover: { from: "#2d6a4f", to: "#95d5b2", motif: "blocks", ink: "#081c15" }
 coverImage: "/images/cooking-python/cover.jpg"
+coverTile: "/images/cooking-python/cover-tile.jpg"
 gallery:
   - { src: "/images/cooking-python/01-overview.jpg", caption_en: "App overview", caption_it: "Panoramica dell'app" }
   - { src: "/images/cooking-python/02-ux.jpg", caption_en: "User experience", caption_it: "Esperienza utente" }

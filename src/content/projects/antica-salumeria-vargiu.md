@@ -12,6 +12,7 @@ order: 17
 size: "m"
 cover: { from: "#7f1d1d", to: "#b91c1c", motif: "wave", ink: "#fff3e2" }
 coverImage: "/images/antica-salumeria-vargiu/cover.jpg"
+coverTile: "/images/antica-salumeria-vargiu/cover-tile.jpg"
 gallery:
   - { src: "/images/antica-salumeria-vargiu/01-salumi.jpg", caption_en: "Cured meats", caption_it: "Salumi" }
   - { src: "/images/antica-salumeria-vargiu/02-formaggi.jpg", caption_en: "Cheeses", caption_it: "Formaggi" }

@@ -13,6 +13,7 @@ order: 11
 size: "l"
 cover: { from: "#0f4c5c", to: "#00c2d1", motif: "columns", ink: "#eafcff" }
 coverImage: "/images/on-display/cover.jpg"
+coverTile: "/images/on-display/cover-tile.jpg"
 gallery:
   - { src: "/images/on-display/01-museum.jpg", caption_en: "The virtual museum", caption_it: "Il museo virtuale" }
   - { src: "/images/on-display/02-character-controller.jpg", caption_en: "Character controller", caption_it: "Character controller" }

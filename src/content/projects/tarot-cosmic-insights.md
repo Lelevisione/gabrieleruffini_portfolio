@@ -13,6 +13,7 @@ order: 8
 size: "m"
 cover: { from: "#1b0033", to: "#5a189a", motif: "rings", ink: "#ffe5f1" }
 coverImage: "/images/tarot-cosmic-insights/cover.jpg"
+coverTile: "/images/tarot-cosmic-insights/cover-tile.jpg"
 gallery:
   - { src: "/images/tarot-cosmic-insights/01-mobile.jpg", caption_en: "Mobile interface", caption_it: "Interfaccia mobile" }
   - { src: "/images/tarot-cosmic-insights/02-reading.jpg", caption_en: "Tarot reading", caption_it: "Lettura dei tarocchi" }

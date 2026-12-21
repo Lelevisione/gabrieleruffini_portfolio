@@ -12,6 +12,7 @@ order: 20
 size: "m"
 cover: { from: "#023047", to: "#0077b6", motif: "grid", ink: "#eafcff" }
 coverImage: "/images/cli-language-center/cover.jpg"
+coverTile: "/images/cli-language-center/cover-tile.jpg"
 gallery:
   - { src: "/images/cli-language-center/01-variants.jpg", caption_en: "Logo variants", caption_it: "Varianti del logo" }
   - { src: "/images/cli-language-center/02-guidelines.jpg", caption_en: "Brand guidelines", caption_it: "Linee guida del brand" }

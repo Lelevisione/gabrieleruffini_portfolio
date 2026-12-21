@@ -12,6 +12,7 @@ order: 22
 size: "l"
 cover: { from: "#6c5849", to: "#a98467", motif: "arch", ink: "#f8f3ec" }
 coverImage: "/images/dialogues-in-stone/cover.jpg"
+coverTile: "/images/dialogues-in-stone/cover-tile.jpg"
 gallery:
   - { src: "/images/dialogues-in-stone/01-artist1.jpg", caption_en: "Artist profile", caption_it: "Profilo artista" }
   - { src: "/images/dialogues-in-stone/02-artist2.jpg", caption_en: "Artist profile", caption_it: "Profilo artista" }

@@ -13,6 +13,7 @@ order: 7
 size: "m"
 cover: { from: "#f7d6e0", to: "#e5989b", motif: "arch", ink: "#4a1f2b" }
 coverImage: "/images/psicologa-branding/cover.jpg"
+coverTile: "/images/psicologa-branding/cover-tile.jpg"
 gallery:
   - { src: "/images/psicologa-branding/01-logo-dark.jpg", caption_en: "Logo, dark version", caption_it: "Logo, versione scura" }
   - { src: "/images/psicologa-branding/02-card-flat.jpg", caption_en: "Business cards", caption_it: "Biglietti da visita" }

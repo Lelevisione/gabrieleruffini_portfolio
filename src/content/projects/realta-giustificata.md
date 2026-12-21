@@ -13,6 +13,7 @@ order: 1
 size: "xl"
 cover: { from: "#FFEA00", to: "#FF0000", motif: "star", ink: "#141313" }
 coverImage: "/images/realta-giustificata/cover.jpg"
+coverTile: "/images/realta-giustificata/cover-tile.jpg"
 gallery:
   - { src: "/images/realta-giustificata/01-logotipo.jpg", caption_en: "The wordmark and the justification bar", caption_it: "Il logotipo e la barra di giustificazione" }
   - { src: "/images/realta-giustificata/02-segno.jpg", caption_en: "The mark: a star of yellow-red noise", caption_it: "Il segno: una stella di rumore giallo e rosso" }

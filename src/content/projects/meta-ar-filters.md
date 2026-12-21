@@ -14,6 +14,7 @@ order: 15
 size: "m"
 cover: { from: "#ff2e9a", to: "#00c2d1", motif: "rings", ink: "#ffffff" }
 coverImage: "/images/meta-ar-filters/cover.jpg"
+coverTile: "/images/meta-ar-filters/cover-tile.jpg"
 gallery:
   - { src: "/images/meta-ar-filters/01-grid.jpg", caption_en: "Filter grid", caption_it: "Griglia dei filtri" }
   - { src: "/images/meta-ar-filters/02-analytics.jpg", caption_en: "Analytics", caption_it: "Statistiche" }

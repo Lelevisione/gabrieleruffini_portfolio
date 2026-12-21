@@ -13,6 +13,7 @@ order: 21
 size: "s"
 cover: { from: "#ff8fa3", to: "#ff2e63", motif: "star", ink: "#fff5f7" }
 coverImage: "/images/valentine-app/cover.jpg"
+coverTile: "/images/valentine-app/cover-tile.jpg"
 gallery:
   - { src: "/images/valentine-app/01-form.jpg", caption_en: "The form", caption_it: "Il form" }
   - { src: "/images/valentine-app/02-share.jpg", caption_en: "Sharing the result", caption_it: "Condivisione del risultato" }

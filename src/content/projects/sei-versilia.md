@@ -13,6 +13,7 @@ order: 9
 size: "s"
 cover: { from: "#ffd60a", to: "#ff8500", motif: "wave", ink: "#3a2400" }
 coverImage: "/images/sei-versilia/cover.jpg"
+coverTile: "/images/sei-versilia/cover-tile.jpg"
 gallery:
   - { src: "/images/sei-versilia/01-instagram.jpg", caption_en: "Instagram content", caption_it: "Contenuti Instagram" }
   - { src: "/images/sei-versilia/02-instore.jpg", caption_en: "In-store materials", caption_it: "Materiali in store" }

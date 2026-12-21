@@ -224,8 +224,8 @@ const title = active ? `${active.data.title_en} — Gabriele Ruffini` : 'Gabriel
                   draggable="false"
                 >
                   <span class="tile-cover">
-                    {p.data.coverImage ? (
-                      <img src={`${base}${p.data.coverImage.replace(/^\//, '')}`} alt="" loading="lazy" draggable="false" />
+                    {p.data.coverTile || p.data.coverImage ? (
+                      <img src={`${base}${(p.data.coverTile || p.data.coverImage)!.replace(/^\//, '')}`} alt="" loading="lazy" draggable="false" style={p.data.coverPosition ? `object-position: ${p.data.coverPosition}` : undefined} />
                     ) : (
                       <CoverArt
                         {...p.data.cover}
