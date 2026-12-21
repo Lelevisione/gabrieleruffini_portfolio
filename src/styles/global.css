@@ -1031,7 +1031,7 @@ button.win-sq-btn { cursor: pointer; }
 .tt-hero-text { flex: 1 1 auto; min-width: 0; }
 .tt-photo {
   flex: 0 1 204px; width: min(204px, 42vw); min-width: 0;
-  margin: 2px 12px 12px 0; padding: 0; position: relative;
+  margin: 2px 12px 12px 0; padding: 0; position: relative; z-index: 2;
   border: 5px solid #0ff; background: #000;
 }
 .tt-photo::before { /* riquadro giallo sfalsato dietro, come il titolo */
@@ -1039,8 +1039,7 @@ button.win-sq-btn { cursor: pointer; }
   border: 5px solid #ff0; transform: translate(9px, 9px);
 }
 .tt-photo img {
-  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3;
-  object-fit: cover; background: #000;
+  display: block; width: 100%; height: auto; background: #000; filter: none;
 }
 .tt-download {
   flex: none; width: 100%; max-width: 100%; overflow-wrap: anywhere; border: 0; cursor: pointer;
