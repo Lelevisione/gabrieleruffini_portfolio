@@ -13,7 +13,7 @@ order: 3
 size: "xl"
 cover: { from: "#ff2e9a", to: "#7b2ff7", motif: "sun", ink: "#fff0f8" }
 coverImage: "/images/croccantissimo-podcast/cover.jpg"
-coverTile: "/images/croccantissimo-podcast/cover-tile-v2.jpg"
+coverTile: "/images/croccantissimo-podcast/cover-tile-v4.jpg"
 gallery:
   - { src: "/images/croccantissimo-podcast/poster-idea.jpg", caption_en: "Brand identity board", caption_it: "Tavola di identità visiva" }
   - { src: "/images/croccantissimo-podcast/logo-main.webp", caption_en: "Logo and visual system", caption_it: "Logo e sistema visivo" }

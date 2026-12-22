@@ -8,7 +8,7 @@ role_en: "Social media design"
 role_it: "Social media design"
 category: { id: "social", en: "Social Media", it: "Social Media" }
 tags: ["social", "food", "content"]
-order: 17
+order: 22
 size: "m"
 cover: { from: "#7f1d1d", to: "#b91c1c", motif: "wave", ink: "#fff3e2" }
 coverImage: "/images/antica-salumeria-vargiu/cover.jpg"

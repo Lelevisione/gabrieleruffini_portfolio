@@ -1,0 +1,131 @@
+---
+// Corpo a moduli guidato dai dati, per le case study senza un *Body.astro
+// dedicato. Stessa griglia di Croccantissimo (.ck-*) e Camera Chiara (.cc-*),
+// con le aggiunte .mb-* in src/styles/modular.css.
+// I contenuti stanno in src/data/case-studies/<slug>.ts.
+import Bi from './Bi.astro';
+import type { ModularStudy } from '../data/case-studies/types';
+
+interface Props {
+  base: string;
+  slug: string;
+  study: ModularStudy;
+}
+const { base, slug, study } = Astro.props;
+const src = (file: string) => `${base}images/${slug}/${file}`;
+const total = study.pages.length + 2;
+const pad = (n: number) => String(n).padStart(2, '0');
+const folio = (n: number) => `${pad(n)} / ${pad(total)}`;
+const { closing } = study;
+---
+
+<div class="ck cc mb">
+  <section class="ck-page ck-p1">
+    <div class="ck-p1-meta">
+      <span><Bi it={study.meta[0][0]} en={study.meta[0][1]} /></span>
+      <span class="ck-p1-meta-c"><Bi it={study.meta[1][0]} en={study.meta[1][1]} /></span>
+      <span class="ck-p1-meta-r"><Bi it={study.meta[2][0]} en={study.meta[2][1]} /></span>
+    </div>
+    <div class="ck-p1-bottom">
+      <p class="ck-closing-line"><Bi it={study.lead[0]} en={study.lead[1]} /></p>
+    </div>
+  </section>
+
+  {study.pages.map((page, i) => {
+    const heading = (
+      <>
+        <p class="cs-section-kicker">{pad(i + 1)} · <Bi it={page.k[0]} en={page.k[1]} /></p>
+        <h2 class="cs-section-heading"><Bi it={page.t[0]} en={page.t[1]} /></h2>
+      </>
+    );
+    return (
+      <section class="ck-page">
+        <header class="ck-folio">
+          <span>{study.running}</span>
+          <span>{pad(i + 1)} · <Bi it={page.k[0]} en={page.k[1]} /></span>
+          <span>{folio(i + 2)}</span>
+        </header>
+
+        {page.side ? (
+          <div class:list={['ck-split', page.flip && 'mb-flip', page.narrow && 'mb-narrow']}>
+            <div class="ck-split-text">
+              {heading}
+              {page.p?.map((t) => <p class="ck-para"><Bi it={t[0]} en={t[1]} /></p>)}
+            </div>
+            <figure class="ck-fig ck-fig-frame">
+              <img src={src(page.side.src)} alt={page.side.alt} loading="lazy" />
+              {page.side.cap && <figcaption><span class="ck-cap-label"><Bi it={page.side.cap[0]} en={page.side.cap[1]} /></span></figcaption>}
+            </figure>
+          </div>
+        ) : page.note ? (
+          <div class="ck-head-row">
+            <div>{heading}</div>
+            <p class="ck-para ck-head-note"><Bi it={page.note[0]} en={page.note[1]} /></p>
+          </div>
+        ) : (
+          <>
+            {heading}
+            {page.p?.map((t) => <p class="ck-para ck-para-wide"><Bi it={t[0]} en={t[1]} /></p>)}
+          </>
+        )}
+
+        {page.blocks?.map((b) => (
+          <>
+            {b.figs && (
+              <div class:list={['mb-figs', `mb-figs-${b.cols ?? b.figs.length}`]}>
+                {b.figs.map((f) => (
+                  <figure class="ck-fig">
+                    <img src={src(f.src)} alt={f.alt} loading="lazy" style={b.ratio ? `aspect-ratio: ${b.ratio}; object-fit: ${b.fit ?? 'cover'}` : undefined} />
+                    {f.cap && <figcaption><span class="ck-cap-label"><Bi it={f.cap[0]} en={f.cap[1]} /></span></figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )}
+            {b.cards && (
+              <ol class:list={['mb-cards', `mb-cards-${b.cols ?? 3}`, b.cream && 'mb-cream']}>
+                {b.cards.map((c, n) => (
+                  <li>
+                    <span class="mb-card-num" aria-hidden="true">{c.tag ?? pad(n + 1)}</span>
+                    <h3 class="ck-subhead"><Bi it={c.t[0]} en={c.t[1]} /></h3>
+                    <p class="ck-para"><Bi it={c.p[0]} en={c.p[1]} /></p>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {b.stats && (
+              <div class="cc-stats">
+                {b.stats.map((st) => <div><strong>{st.v}</strong><span><Bi it={st.l[0]} en={st.l[1]} /></span></div>)}
+              </div>
+            )}
+            {b.palette && (
+              <div class="mb-palette">
+                {b.palette.map((c) => (
+                  <div class="mb-swatch" style={`background: ${c.hex}; color: ${c.ink}`}>
+                    <p class="ck-swatch-name"><Bi it={c.name[0]} en={c.name[1]} /></p>
+                    <p class="ck-swatch-hex">{c.hex}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {b.video && (
+              <video class="mb-phone-video" controls playsinline muted preload="none" poster={src(b.video.poster)} width={b.video.w} height={b.video.h} aria-label={b.video.label} src={src(b.video.src)}></video>
+            )}
+            {b.p && <p class="ck-para ck-para-wide"><Bi it={b.p[0]} en={b.p[1]} /></p>}
+          </>
+        ))}
+      </section>
+    );
+  })}
+
+  <section class="ck-page">
+    <header class="ck-folio"><span>{study.running}</span><span><Bi it="CHIUSURA" en="CLOSING" /></span><span>{folio(total)}</span></header>
+    <div class="ck-closing">
+      <figure class="ck-closing-logo mb-closing-fig"><img src={src(closing.src)} alt={closing.alt} loading="lazy" /></figure>
+      <div class="ck-closing-text">
+        <h2 class="cs-section-heading"><Bi it={closing.t[0]} en={closing.t[1]} /></h2>
+        {closing.p.map((t) => <p class="ck-para"><Bi it={t[0]} en={t[1]} /></p>)}
+        <p class="ck-closing-meta"><Bi it={closing.meta[0]} en={closing.meta[1]} /></p>
+      </div>
+    </div>
+  </section>
+</div>

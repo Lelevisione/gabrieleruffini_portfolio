@@ -8,7 +8,7 @@ role_en: "Social media design"
 role_it: "Social media design"
 category: { id: "social", en: "Social Media", it: "Social Media" }
 tags: ["social", "heritage", "content"]
-order: 22
+order: 27
 size: "l"
 cover: { from: "#6c5849", to: "#a98467", motif: "arch", ink: "#f8f3ec" }
 coverImage: "/images/dialogues-in-stone/cover.jpg"

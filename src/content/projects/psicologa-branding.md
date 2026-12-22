@@ -9,11 +9,11 @@ role_en: "Brand identity"
 role_it: "Identità visiva"
 category: { id: "branding", en: "Branding", it: "Branding" }
 tags: ["identity", "wellbeing", "print"]
-order: 8
+order: 11
 size: "m"
 cover: { from: "#f7d6e0", to: "#e5989b", motif: "arch", ink: "#4a1f2b" }
 coverImage: "/images/psicologa-branding/cover.jpg"
-coverTile: "/images/psicologa-branding/cover-tile-v2.jpg"
+coverTile: "/images/psicologa-branding/cover-tile-v4.jpg"
 gallery:
   - { src: "/images/psicologa-branding/logo-white.webp", caption_en: "Logo, white version", caption_it: "Logo, versione bianca" }
   - { src: "/images/psicologa-branding/business-cards.webp", caption_en: "Business cards", caption_it: "Biglietti da visita" }

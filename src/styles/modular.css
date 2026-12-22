@@ -1,0 +1,81 @@
+/* Corpo a moduli guidato dai dati (ModularBody.astro). Riusa .ck-* e .cc-*;
+   qui solo le griglie e i dettagli in più. */
+
+.mb .mb-flip > :first-child { order: 2; }
+.mb .mb-flip { grid-template-columns: 1fr 1.25fr; }
+.mb .mb-narrow { grid-template-columns: 1.7fr 1fr; }
+.mb .mb-narrow.mb-flip { grid-template-columns: 1fr 1.7fr; }
+.mb .ck-split .ck-fig { align-self: center; }
+
+.mb-figs {
+  display: grid;
+  gap: clamp(1rem, 2.6vw, 1.8rem);
+  margin-top: 2.8rem;
+  align-items: start;
+}
+.mb-figs-2 { grid-template-columns: repeat(2, 1fr); }
+.mb-figs-3 { grid-template-columns: repeat(3, 1fr); }
+.mb-figs-4 { grid-template-columns: repeat(4, 1fr); }
+.mb-figs-6 { grid-template-columns: repeat(6, 1fr); }
+.mb-figs .ck-cap-label { line-height: 1.5; }
+
+.mb-cards {
+  list-style: none;
+  margin: 2.8rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(1.2rem, 3vw, 2.2rem);
+}
+.mb-cards-2 { grid-template-columns: repeat(2, 1fr); }
+.mb-cards-3 { grid-template-columns: repeat(3, 1fr); }
+.mb-cards-4 { grid-template-columns: repeat(4, 1fr); }
+.mb-cards li { padding-top: 1.2rem; border-top: 2px solid var(--cs-a); }
+.mb-card-num {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--cs-b);
+}
+.mb-cream li { padding: 1.5rem 1.5rem 1.7rem; border: 0; border-radius: 18px; background: #fbf5e8; }
+.mb-cream .ck-subhead { color: #1e1a16; }
+.mb-cream .ck-para { color: #4b433b; }
+.mb-cream .mb-card-num { color: #1e1a16; }
+
+.mb-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.8rem;
+  margin-top: 2.8rem;
+}
+.mb-swatch {
+  min-height: 210px;
+  padding: 1.1rem;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, #f2ecff 22%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.mb-phone-video {
+  display: block;
+  width: min(330px, 100%);
+  height: auto;
+  margin: 2.8rem auto 0;
+  border-radius: 34px;
+  background: #000;
+}
+.mb-closing-fig img { max-height: 620px; width: auto; max-width: 100%; margin: 0 auto; border-radius: 14px; }
+
+@media (max-width: 860px) {
+  .mb .ck-split.mb-flip, .mb .ck-split.mb-narrow { grid-template-columns: 1fr; }
+  .mb .mb-flip > :first-child { order: 0; }
+  .mb-figs-3, .mb-figs-4, .mb-figs-6 { grid-template-columns: 1fr 1fr; }
+  .mb-cards-3, .mb-cards-4, .mb-cards-2 { grid-template-columns: 1fr; }
+  .mb-swatch { min-height: 150px; }
+}
+@media (max-width: 520px) {
+  .mb-figs-2 { grid-template-columns: 1fr; }
+}

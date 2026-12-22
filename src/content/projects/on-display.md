@@ -9,7 +9,7 @@ role_en: "XR design & development"
 role_it: "Design e sviluppo XR"
 category: { id: "xr", en: "XR Design", it: "XR Design" }
 tags: ["exhibition", "immersive", "interaction"]
-order: 11
+order: 15
 size: "l"
 cover: { from: "#0f4c5c", to: "#00c2d1", motif: "columns", ink: "#eafcff" }
 coverImage: "/images/on-display/cover.jpg"

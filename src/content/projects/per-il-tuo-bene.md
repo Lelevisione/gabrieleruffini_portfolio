@@ -9,7 +9,7 @@ role_en: "Graphic design"
 role_it: "Graphic design"
 category: { id: "graphic", en: "Graphic Design", it: "Graphic Design" }
 tags: ["campaign", "poster", "print"]
-order: 18
+order: 23
 size: "l"
 cover: { from: "#e5989b", to: "#b56576", motif: "sun", ink: "#fff5f7" }
 coverImage: "/images/per-il-tuo-bene/cover.jpg"

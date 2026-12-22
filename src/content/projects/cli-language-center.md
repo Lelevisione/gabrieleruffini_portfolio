@@ -4,15 +4,16 @@
 # Link esterno: slug del case study attuale da verificare (non inventato).
 title_en: "CLI: Language Center"
 title_it: "CLI: Language Center"
+year: 2025
 role_en: "Brand identity"
 role_it: "Identità visiva"
 category: { id: "branding", en: "Branding", it: "Branding" }
 tags: ["education", "identity", "logo"]
-order: 20
+order: 25
 size: "m"
 cover: { from: "#023047", to: "#0077b6", motif: "grid", ink: "#eafcff" }
-coverImage: "/images/cli-language-center/cover.jpg"
-coverTile: "/images/cli-language-center/cover-tile-v2.jpg"
+coverImage: "/images/cli-language-center/cover-hero.jpg"
+coverTile: "/images/cli-language-center/cover-tile-v4.jpg"
 gallery:
   - { src: "/images/cli-language-center/01-variants.jpg", caption_en: "Logo variants", caption_it: "Varianti del logo" }
   - { src: "/images/cli-language-center/02-guidelines.jpg", caption_en: "Brand guidelines", caption_it: "Linee guida del brand" }
@@ -20,49 +21,28 @@ gallery:
 description_en: "Brand identity for a language center: a clear, typographic system that makes learning feel open and approachable."
 description_it: "Identità visiva per un centro linguistico: un sistema tipografico chiaro, che rende l’apprendimento aperto e accessibile."
 sample: false
-# Case study riciclata 1:1 dal portfolio attuale (testi EN originali).
+# Hero come le altre; corpo a moduli in src/data/case-studies/cli-language-center.ts
+# (rese da src/components/ModularBody.astro).
 caseStudy:
+  bilingual: true
   accent:
-    primary: '#8ace00'
-    secondary: '#c6ff5c'
-  title: 'CLI: Language Center'
-  eyebrow: BRANDING · LOGO DESIGN · VISUAL IDENTITY
-  tagline: A logo for the University of Pisa's Language Center, built around two speech bubbles meeting
-    mid-conversation.
-  subtagline: Dialogue as a meeting space.
+    primary: '#2f7fc4'
+    secondary: '#9fd0f5'
+  title: "CLI: Language Center"
+  eyebrow: { en: "BRANDING · LOGO DESIGN", it: "BRANDING · LOGO DESIGN" }
+  tagline: { en: "Two speech bubbles meet halfway.", it: "Due fumetti si incontrano a metà strada." }
   meta:
-  - label: Year
-    value: '2023'
-  - label: Role
-    value: Logo & Brand Identity
-  cover: /assets/img/projects/cli-centro-linguistico.jpg
-  gallery:
-  - /assets/img/projects/cli-centro-linguistico-variants.jpg
-  - /assets/img/projects/cli-centro-linguistico-guidelines.jpg
-  - /assets/img/projects/cli-centro-linguistico-totebag.jpg
-  sections:
-  - heading: One Mark, Three Readings
-    intro: Two intersecting bubbles, read three ways at once.
-    items:
-    - icon: message
-      title: Dialogue
-      text: A universal symbol of communication, forming a new shared space where it overlaps.
-    - icon: text-cursor
-      title: Quotation Marks
-      text: A graphic sign that introduces and holds the word, tying written and spoken language together.
-    - icon: star
-      title: A Stuck-Out Tongue
-      text: A playful detail hidden in the intersection, a direct metaphor for the act of speaking.
-  - heading: Typography & Palette
-    paragraphs:
-    - 'The typeface, Swift Regular SC, is the University of Pisa''s own official logo font, tying the
-      mark visually back to its institution. The palette stays institutional: blue, white and black, built
-      for consistency across every touchpoint.'
-  quote:
-    text: Where every word becomes a bridge, every dialogue transforms into meeting, and every language
-      finds its space.
-    attribution: Design note
+  - label: { en: "Year", it: "Anno" }
+    value: "2025"
+  - label: { en: "Role", it: "Ruolo" }
+    value: { en: "Logo and visual identity", it: "Logo e identità visiva" }
+  - label: { en: "Type", it: "Tipo" }
+    value: { en: "Proposal for the University of Pisa Language Center", it: "Proposta per il Centro Linguistico dell’Università di Pisa" }
+  cover: /images/cli-language-center/cover-hero.jpg
+  gallery: []
+  sections: []
   tools:
-  - Illustrator
-  - Typography
+  - "Illustrator"
+  - "Logo design"
+  - "Typography"
 ---

@@ -10,11 +10,11 @@ role_en: "Brand identity"
 role_it: "Identità visiva"
 category: { id: "branding", en: "Branding", it: "Branding" }
 tags: ["hospitality", "logo", "identity"]
-order: 10
+order: 14
 size: "m"
 cover: { from: "#fefae0", to: "#dda15e", motif: "arch", ink: "#3f2a12" }
 coverImage: "/images/la-casina-bb/cover.jpg"
-coverTile: "/images/la-casina-bb/cover-tile-v2.jpg"
+coverTile: "/images/la-casina-bb/cover-tile-v4.jpg"
 gallery:
   - { src: "/images/la-casina-bb/logo-colour.webp", caption_en: "Logo, full colour version", caption_it: "Logo, versione a colori" }
   - { src: "/images/la-casina-bb/welcome-poster.jpg", caption_en: "Welcome poster", caption_it: "Poster di benvenuto" }

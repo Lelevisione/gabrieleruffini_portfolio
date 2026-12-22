@@ -10,7 +10,7 @@ role_en: "XR design & development"
 role_it: "Design e sviluppo XR"
 category: { id: "xr", en: "XR Design", it: "XR Design" }
 tags: ["AR", "filters", "social"]
-order: 15
+order: 20
 size: "m"
 cover: { from: "#ff2e9a", to: "#00c2d1", motif: "rings", ink: "#ffffff" }
 coverImage: "/images/meta-ar-filters/cover.jpg"
