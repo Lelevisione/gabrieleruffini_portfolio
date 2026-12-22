@@ -82,6 +82,42 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
     </script>
   </head>
   <body>
+    {!active && (
+      <>
+        <div class="station-ident" id="station-ident" aria-hidden="true">
+          <div class="ident-static"></div>
+          <div class="ident-card">
+            <div class="ident-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <p class="ident-wordmark"><span class="ident-mark"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></svg></span> lelevisione</p>
+            <p class="ident-sub">XR DEVELOPER &amp; GRAPHIC DESIGNER</p>
+            <div class="ident-bars ident-bars--bottom"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="ident-scanlines"></div>
+        </div>
+        <script is:inline>
+          (function () {
+            var el = document.getElementById('station-ident');
+            if (!el) return;
+            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var seen = false;
+            try { seen = sessionStorage.getItem('lelevisione-ident') === '1'; } catch (e) {}
+            if (reduced || seen) { el.remove(); return; }
+            try { sessionStorage.setItem('lelevisione-ident', '1'); } catch (e) {}
+            var done = false;
+            function finish() {
+              if (done) return; done = true;
+              el.classList.add('is-done');
+              setTimeout(function () { el.remove(); }, 260);
+              window.removeEventListener('pointerdown', finish);
+              window.removeEventListener('keydown', finish);
+            }
+            window.addEventListener('pointerdown', finish);
+            window.addEventListener('keydown', finish);
+            setTimeout(finish, 1650);
+          })();
+        </script>
+      </>
+    )}
     <div class="app" id="app" data-view={active ? 'project' : 'home'} data-active={activeSlug} data-base={base} data-mobile-view={active ? 'projects' : 'home'}>
       <!-- ══════════ COLONNA SINISTRA ══════════ -->
       <aside class="left">

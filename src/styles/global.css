@@ -1388,3 +1388,97 @@ button.win-sq-btn { cursor: pointer; }
   .tt-fx { font-size: .78rem; letter-spacing: .04em; }
   .head-pills-wrap { gap: 10px; }
 }
+
+/* ═══ Concept TV: ident di stazione e barre colore divisori ═══ */
+:root {
+  --color-bars: linear-gradient(90deg,
+    #d8d2c4 0 12.5%, #f2c230 12.5% 25%, #00a8bd 25% 37.5%, #3fae5a 37.5% 50%,
+    #ff2e9a 50% 62.5%, #e23b2e 62.5% 75%, #2456c8 75% 87.5%, #171410 87.5% 100%);
+}
+/* Barre colore in due punti chiave: sopra il nome e sopra i social.
+   Sul nome 4.55px perché lo scaleY(1.32) le porta a ~6px visivi. */
+.name {
+  border-top: none;
+  background-image: var(--color-bars);
+  background-size: 100% 4.55px;
+  background-repeat: no-repeat;
+  background-position: top left;
+}
+.socials {
+  border-top: none;
+  background-image: var(--color-bars);
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
+  background-position: top left;
+}
+
+/* Ident di stazione: statico che si stabilizza, ~1,65s, saltabile. */
+.station-ident {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center;
+  background: #111;
+  transition: opacity 0.26s ease;
+}
+.station-ident.is-done { opacity: 0; pointer-events: none; }
+.ident-static {
+  position: absolute; inset: -40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.85;
+  animation: ident-static-life 1.65s steps(1) forwards, ident-jitter 0.12s steps(2) infinite;
+}
+@keyframes ident-static-life {
+  0% { opacity: 0.95; } 25% { opacity: 0.55; } 40% { opacity: 0.22; }
+  55% { opacity: 0.08; } 70%, 100% { opacity: 0; }
+}
+@keyframes ident-jitter {
+  0% { transform: translate(0, 0); } 50% { transform: translate(-14px, 8px); }
+  100% { transform: translate(10px, -12px); }
+}
+.ident-card {
+  position: relative;
+  width: min(680px, 86vw);
+  padding: clamp(28px, 6vh, 54px) clamp(24px, 6vw, 64px);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.55);
+  animation: ident-card-in 1.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes ident-card-in {
+  0% { opacity: 0; transform: scaleY(0.02) scaleX(0.7); filter: brightness(2.4); }
+  13% { opacity: 1; transform: scaleY(1.04) scaleX(1); filter: brightness(1.5); }
+  23% { transform: scaleY(0.99); filter: brightness(1.1); }
+  32%, 100% { opacity: 1; transform: none; filter: none; }
+}
+.ident-bars { display: flex; height: 10px; }
+.ident-bars span { flex: 1; }
+.ident-bars span:nth-child(1) { background: #d8d2c4; } .ident-bars span:nth-child(2) { background: #f2c230; }
+.ident-bars span:nth-child(3) { background: #00a8bd; } .ident-bars span:nth-child(4) { background: #3fae5a; }
+.ident-bars span:nth-child(5) { background: #ff2e9a; } .ident-bars span:nth-child(6) { background: #e23b2e; }
+.ident-bars span:nth-child(7) { background: #2456c8; } .ident-bars span:nth-child(8) { background: #171410; }
+.ident-bars--bottom { margin-top: clamp(20px, 4vh, 34px); }
+.ident-wordmark {
+  margin-top: clamp(20px, 4vh, 34px);
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(2.6rem, 9vw, 5.2rem); line-height: 1; letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.ident-mark { color: var(--accent-2); display: inline-flex; width: 0.72em; height: 0.72em; vertical-align: -0.05em; }
+.ident-mark svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.ident-sub { margin-top: 14px; font-size: clamp(0.68rem, 2vw, 0.85rem); font-weight: 700; letter-spacing: 0.28em; white-space: nowrap; }
+.ident-scanlines {
+  position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0,0,0,0.16) 0 1px, transparent 1px 3px);
+  animation: ident-static-life 1.65s steps(1) forwards;
+}
+/* Mobile: riquadro semplicemente rimpicciolito, tutto su una riga. */
+@media (max-width: 860px) {
+  .ident-card { width: min(420px, 88vw); padding: 26px 18px; }
+  .ident-bars { height: 8px; }
+  .ident-bars--bottom { margin-top: 18px; }
+  .ident-wordmark { margin-top: 18px; font-size: clamp(1.9rem, 9.5vw, 2.6rem); }
+  .ident-sub { margin-top: 10px; font-size: clamp(0.56rem, 2.55vw, 0.68rem); letter-spacing: 0.2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .station-ident { display: none; }
+}
