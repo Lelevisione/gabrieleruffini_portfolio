@@ -912,6 +912,32 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
         }
       });
 
+      /* Statico da cambio canale: trigger JS esplicito (il solo :hover
+         CSS era troppo debole/invisibile). Delegato sul bento, quindi
+         funziona anche sulle card clonate dell'auto-scroll; pointerdown
+         copre il tocco mobile senza bloccare il click. */
+      const burstStatic = (tile: Element | null) => {
+        if (!tile || reducedMotion.matches) return;
+        tile.classList.remove('is-static-burst');
+        void (tile as HTMLElement).offsetWidth; // riavvia l'animazione
+        tile.classList.add('is-static-burst');
+        window.setTimeout(() => tile.classList.remove('is-static-burst'), 420);
+      };
+      bento.addEventListener('pointerover', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const tile = (e.target as Element).closest('.tile');
+        const from = (e.relatedTarget as Element | null)?.closest?.('.tile');
+        if (tile && tile !== from) burstStatic(tile);
+      });
+      bento.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+          burstStatic((e.target as Element).closest('.tile'));
+        }
+      }, { passive: true });
+      bento.addEventListener('focusin', (e) => {
+        burstStatic((e.target as Element).closest('.tile'));
+      });
+
       bento.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
       bento.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') hovering = true; });
       bento.addEventListener('pointerleave', () => { hovering = false; });
