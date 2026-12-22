@@ -470,6 +470,103 @@ html[data-lang='it'] .t-en { display: none; }
   opacity: 0.85;
 }
 
+/* ── Tile come canale televisivo, senza bordo + bombato ──
+   Forma invariata (4/5, stessa griglia): niente bezel, immagine a
+   tutto schermo. Pallino CH ridotto (4px). Bombato CRT = illusione
+   ottica, niente warp: luce radiale al centro, caduta di luce ai
+   quattro bordi e ombre interne; un filtro SVG displacement sulle card animate costerebbe troppo e deformerebbe il lettering. */
+.tile { background: #241f18; box-shadow: none; }
+.tile-cover {
+  inset: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.tile-cover img {
+  animation: tile-zoom 14s ease-in-out infinite alternate;
+  animation-delay: var(--zoom-delay, 0s);
+}
+@keyframes tile-zoom {
+  from { transform: scale(1.001); }
+  to   { transform: scale(1.07); }
+}
+.tile-screen {
+  position: absolute; inset: 0;
+  border-radius: var(--radius);
+  pointer-events: none;
+  background:
+    /* luce del tubo: centro più luminoso, bordi che cadono */
+    radial-gradient(115% 92% at 50% 44%, rgba(255,255,255,0.10) 0%, transparent 52%, rgba(0,0,0,0.20) 88%, rgba(0,0,0,0.34) 100%),
+    linear-gradient(90deg, rgba(0,0,0,0.26) 0%, transparent 7%, transparent 93%, rgba(0,0,0,0.26) 100%),
+    linear-gradient(0deg, rgba(0,0,0,0.24) 0%, transparent 6%, transparent 94%, rgba(0,0,0,0.20) 100%),
+    linear-gradient(115deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.025) 28%, transparent 45%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.035) 0 1px, transparent 1px 3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.10),
+    inset 1px 0 0 rgba(255,255,255,0.08),
+    inset 0 14px 26px rgba(255,255,255,0.05),
+    inset 0 -18px 30px rgba(0,0,0,0.24),
+    inset 16px 0 28px rgba(0,0,0,0.18),
+    inset -16px 0 28px rgba(0,0,0,0.18);
+}
+.tile-shine {
+  position: absolute; inset: 0;
+  border-radius: var(--radius);
+  pointer-events: none; overflow: hidden;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,0.10) 50%, transparent 58%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  animation: tile-shine 9s ease-in-out infinite;
+}
+@keyframes tile-shine {
+  0%, 55% { background-position: 130% 0; }
+  85%, 100% { background-position: -60% 0; }
+}
+.tile-static {
+  position: absolute; inset: 0;
+  border-radius: var(--radius);
+  pointer-events: none; opacity: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.5) 0 1px, rgba(0,0,0,0.5) 1px 2px),
+    repeating-linear-gradient(90deg, rgba(0,168,189,0.35) 0 2px, rgba(255,46,154,0.35) 2px 4px);
+  mix-blend-mode: overlay;
+}
+.tile:hover .tile-static { animation: tile-static 0.28s steps(3) 1; }
+@keyframes tile-static {
+  0% { opacity: 0.55; transform: translateY(-2px); }
+  60% { opacity: 0.3; transform: translateY(1px); }
+  100% { opacity: 0; transform: none; }
+}
+.tile-channel {
+  position: absolute; top: 12px; left: 12px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 8px 2px;
+  border-radius: 4px;
+  background: rgba(8, 6, 4, 0.62);
+  color: #fff8ec;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+  text-shadow: 1px 0 rgba(255,46,154,0.75), -1px 0 rgba(0,168,189,0.75);
+  pointer-events: none;
+}
+.tile-channel-dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 4px var(--accent-2);
+  animation: tile-dot 2.6s ease-in-out infinite;
+}
+@keyframes tile-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.tile-meta {
+  left: 0; right: 0; bottom: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  border-top: 1px solid rgba(0, 168, 189, 0.35);
+  background: linear-gradient(transparent, rgba(6, 10, 12, 0.45) 55%, rgba(6, 10, 12, 0.85));
+}
+.tile-cat { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+@media (prefers-reduced-motion: reduce) {
+  .tile-cover img, .tile-shine, .tile-channel-dot,
+  .tile:hover .tile-static { animation: none; }
+}
+
 /* ── Galleria progetto ────────────────────── */
 .gallery {
   position: absolute;
