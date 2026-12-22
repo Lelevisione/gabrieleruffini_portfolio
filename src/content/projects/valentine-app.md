@@ -4,7 +4,7 @@
 # Link esterno: slug del case study attuale da verificare (non inventato).
 title_en: "Valentine App"
 title_it: "Valentine App"
-year: 2024
+year: 2026
 role_en: "UI/UX design"
 role_it: "UI/UX design"
 category: { id: "uiux", en: "UI/UX Design", it: "UI/UX Design" }
@@ -31,6 +31,8 @@ caseStudy:
   eyebrow: { en: "UI/UX DESIGN · WEB APP", it: "UI/UX DESIGN · WEBAPP" }
   tagline: { en: "A small question with a very stubborn button.", it: "Una piccola domanda con un bottone molto testardo." }
   meta:
+  - label: { en: "Year", it: "Anno" }
+    value: "2026"
   - label: { en: "Role", it: "Ruolo" }
     value: { en: "UI/UX design", it: "UI/UX design" }
   - label: { en: "Type", it: "Tipo" }

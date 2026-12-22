@@ -14,83 +14,33 @@ size: "l"
 cover: { from: "#0f4c5c", to: "#00c2d1", motif: "columns", ink: "#eafcff" }
 coverImage: "/images/on-display/cover.jpg"
 coverTile: "/images/on-display/cover-tile-v2.jpg"
-gallery:
-  - { src: "/images/on-display/01-museum.jpg", caption_en: "The virtual museum", caption_it: "Il museo virtuale" }
-  - { src: "/images/on-display/02-character-controller.jpg", caption_en: "Character controller", caption_it: "Character controller" }
-description_en: "An immersive exhibition experience: artworks and objects are staged in virtual space, to be explored up close and at your own pace."
-description_it: "Un’esperienza espositiva immersiva: opere e oggetti sono messi in scena nello spazio virtuale, da esplorare da vicino e al proprio ritmo."
+description_en: "A 3D game made with Elisa Puddu: start with an empty museum, learn to tell real works from fakes and fill it one win at a time."
+description_it: "Un gioco in 3D fatto con Elisa Puddu: parti da un museo vuoto, impari a distinguere le opere vere dai falsi e lo riempi una vittoria alla volta."
 sample: false
-# Case study riciclata 1:1 dal portfolio attuale (testi EN originali).
+# Hero come le altre; corpo a moduli in src/data/case-studies/on-display.ts
+# (rese da src/components/ModularBody.astro). Battute in public/audio/on-display/.
 caseStudy:
+  bilingual: true
   accent:
     primary: '#a5d8f0'
     secondary: '#c3bce9'
-  title: 'On Display: A Curator''s Choice'
-  eyebrow: XR · UNITY 3D · INTERACTIVE MUSEUM EXPERIENCE
-  tagline: An interactive virtual museum where you become the curator of your own collection.
-  subtagline: Built in Unity 6 on the Universal Render Pipeline.
+  title: "On Display: A Curator's Choice"
+  eyebrow: { en: "3D GAME · UNITY · ART HISTORY", it: "GIOCO IN 3D · UNITY · STORIA DELL'ARTE" }
+  tagline: { en: "An empty museum, a few fakes and a curator in training: you.", it: "Un museo vuoto, qualche falso e un curatore alle prime armi: tu." }
   meta:
-  - label: Year
-    value: '2026'
-  - label: Role
-    value: XR Design & Development
-  cover: /assets/img/projects/on-display.jpg
-  gallery:
-  - /assets/img/projects/on-display-museum.jpg
-  - /assets/img/projects/on-display-character-controller.jpg
-  sections:
-  - heading: The Concept
-    intro: 'The objective was to merge 3D exploration with edutainment: explore, interact, learn through
-      a mini-game, then move to the next piece.'
-    stats:
-    - value: 100%
-      label: Real-time 3D
-    - value: 60 FPS
-      label: Optimization
-    - value: Full
-      label: Interactivity
-  - heading: Three Mini-Games
-    intro: Art-history learning, turned into play.
-    items:
-    - icon: check-double
-      title: True or False
-      text: Critical analysis to tell originals from copies.
-    - icon: map-pin
-      title: Art Geography
-      text: Spatial placement of artworks onto a map.
-    - icon: calendar-range
-      title: Timeline
-      text: Chronological ordering of masterpieces.
-  - heading: Technical Architecture
-    intro: Six pillars of Unity development, from scene construction to problem solving.
-    items:
-    - icon: blocks
-      title: Level Design & Rendering
-      text: Modular prefab architecture with occlusion culling and custom LOD generation.
-    - icon: grid-3x3
-      title: Software Architecture
-      text: 'SOLID principles: observer-pattern events, interfaces, a finite state machine, a singleton
-        GameManager.'
-    - icon: zap
-      title: Real-time Optimization
-      text: Mixed lighting, baked GI with light probes, reflection probes and PBR materials.
-    - icon: audio-waveform
-      title: NPC & Audio Systems
-      text: NavMesh-driven characters with 3D spatialised sound and dynamic subtitles.
-  - heading: Problem Solving
-    intro: A recurring conflict between the Character Controller and manual scene transitions needed a
-      careful fix.
-    paragraphs:
-    - 'During scene changes, the Character Controller''s internal physics kept overriding direct Transform
-      changes, silently undoing the intended repositioning. The fix: a coroutine that disables the Character
-      Controller, applies the Transform change, waits one frame, then re-enables the controller, giving
-      Unity''s registry time to register the new position before physics takes back over.'
-  quote:
-    text: On Display demonstrates advanced real-time 3D development combining software architecture, interactive
-      design, and performance optimization to create an engaging educational experience.
-    attribution: Project takeaway
+  - label: { en: "Year", it: "Anno" }
+    value: "2026"
+  - label: { en: "Role", it: "Ruolo" }
+    value: { en: "Design, code and environments, with Elisa Puddu", it: "Progetto, codice e ambienti, con Elisa Puddu" }
+  - label: { en: "Context", it: "Contesto" }
+    value: { en: "Virtual Environments exam, University of Pisa", it: "Esame di Ambienti Virtuali, Università di Pisa" }
+  cover: /images/on-display/cover.jpg
+  gallery: []
+  sections: []
   tools:
-  - Unity 3D
-  - C#
-  - Blender
+  - "Unity 6"
+  - "C#"
+  - "Cinemachine"
+  - "Blender"
+  - "Mixamo"
 ---

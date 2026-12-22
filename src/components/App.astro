@@ -508,7 +508,7 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
           el.hidden = el.dataset.casestudy !== slug;
           if (!el.hidden) el.scrollTop = 0;
           // Un video lasciato acceso non deve suonare a pagina chiusa.
-          else el.querySelectorAll('video').forEach((v) => v.pause());
+          else el.querySelectorAll<HTMLMediaElement>('video, audio').forEach((v) => v.pause());
         });
         setFloatClose(false);
         syncMobileA11y();
@@ -1337,8 +1337,13 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
           audio.volume = Number(volEl.value) / 100;
           volumeIcon.classList.toggle('is-muted', audio.volume === 0);
         });
-        // Il video di una case study mette in pausa la musica.
-        document.querySelectorAll('video').forEach((v) => v.addEventListener('play', () => audio.pause()));
+        // Video e battute audio di una case study mettono in pausa la musica
+        // e si fermano a vicenda.
+        const media = document.querySelectorAll<HTMLMediaElement>('video, .mb-voice audio');
+        media.forEach((m) => m.addEventListener('play', () => {
+          audio.pause();
+          media.forEach((o) => { if (o !== m) o.pause(); });
+        }));
         load(0);
       }
     </script>

@@ -5,6 +5,7 @@ import cronache from './cronache-del-segno';
 import dicosa from './di-cosa-parla';
 import shopping from './shopping-app';
 import valentine from './valentine-app';
+import display from './on-display';
 import sei from './sei-versilia';
 import alveare from './lalveare';
 import enrico from './enrico-iv';
@@ -21,6 +22,7 @@ export const MODULAR: Record<string, ModularStudy> = {
   'di-cosa-parla': dicosa,
   'shopping-app': shopping,
   'valentine-app': valentine,
+  'on-display': display,
   'sei-versilia': sei,
   lalveare: alveare,
   'enrico-iv': enrico,

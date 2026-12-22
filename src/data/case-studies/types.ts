@@ -12,6 +12,7 @@ export interface Block {
   stats?: { v: string; l: T }[];
   palette?: { hex: string; ink: string; name: T }[];
   video?: { src: string; poster: string; w: number; h: number; label: string };
+  audio?: { src: string; who: string; by: string; q: T }[]; // battute doppiate, file in public/audio/<slug>/
   p?: T;
 }
 export interface Page {

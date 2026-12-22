@@ -2,7 +2,7 @@ import type { ModularStudy } from './types';
 
 const study: ModularStudy = {
   running: 'VALENTINE APP',
-  meta: [['WEBAPP', 'WEB APP'], ['PROGETTO PERSONALE', 'PERSONAL PROJECT'], ['160K+ VIEW SU TIKTOK', '160K+ TIKTOK VIEWS']],
+  meta: [['WEBAPP', 'WEB APP'], ['SAN VALENTINO 2026', 'VALENTINE’S DAY 2026'], ['160K+ VIEW SU TIKTOK', '160K+ TIKTOK VIEWS']],
   lead: ['“Vuoi essere il mio valentino?” Prova a rispondere di no.', '“Will you be my Valentine?” Go on, try saying no.'],
   pages: [
     {
@@ -54,7 +54,7 @@ const study: ModularStudy = {
     src: 'form.jpg', alt: 'The Valentine form',
     t: ['Ha detto sì', 'They said yes'],
     p: [['Mi ha insegnato quanto può fare un’idea piccola, se si capisce in due secondi e fa venire voglia di girarla a qualcuno. L’app è ancora online: il bottone è in cima alla pagina.', 'It taught me how far a small idea can go when you get it in two seconds and want to pass it on. The app is still online: the button is at the top of the page.']],
-    meta: ['VALENTINE APP · PROGETTO PERSONALE', 'VALENTINE APP · PERSONAL PROJECT'],
+    meta: ['VALENTINE APP · SAN VALENTINO 2026', 'VALENTINE APP · VALENTINE’S DAY 2026'],
   },
 };
 export default study;

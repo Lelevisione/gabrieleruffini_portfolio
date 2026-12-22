@@ -110,6 +110,17 @@ const { closing } = study;
             {b.video && (
               <video class="mb-phone-video" controls playsinline muted preload="none" poster={src(b.video.poster)} width={b.video.w} height={b.video.h} aria-label={b.video.label} src={src(b.video.src)}></video>
             )}
+            {b.audio && (
+              <div class="mb-voices">
+                {b.audio.map((a) => (
+                  <figure class="mb-voice">
+                    <figcaption><strong>{a.who}</strong><span><Bi it={`voce di ${a.by}`} en={`voiced by ${a.by}`} /></span></figcaption>
+                    <blockquote><Bi it={`«${a.q[0]}»`} en={`“${a.q[1]}”`} /></blockquote>
+                    <audio controls preload="none" src={`${base}audio/${slug}/${a.src}`} aria-label={`${a.who}, ${a.by}`}></audio>
+                  </figure>
+                ))}
+              </div>
+            )}
             {b.p && <p class="ck-para ck-para-wide"><Bi it={b.p[0]} en={b.p[1]} /></p>}
           </>
         ))}
