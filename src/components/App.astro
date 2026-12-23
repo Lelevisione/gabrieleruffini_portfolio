@@ -181,16 +181,17 @@ const ogImage = `${siteOrigin}${base}og-ident.jpg`;
             <div class="about-row">
             <p class="about">
               <span class="t-en">
-                Graphic designer and XR developer based in Tuscany, between Carrara and Pisa. With a
-                background in art history and a master’s in Digital Humanities, I design brand
-                identities, social media and interfaces, and build immersive AR/VR experiences
-                where images, archives and stories become places to step into.
+                Graphic designer and XR developer in Tuscany, between Carrara and Pisa. Trained in
+                art history and Digital Humanities, I move between brand identities, interfaces and
+                social content, and build AR/VR experiences that turn images, archives and stories
+                into places to step into. Have a project or collaboration in mind? Write to me.
               </span>
               <span class="t-it">
-                Graphic designer e XR developer in Toscana, tra Carrara e Pisa. Con una formazione
-                in storia dell’arte e una magistrale in Informatica Umanistica, progetto identità
-                visive, social media e interfacce, e costruisco esperienze immersive AR/VR in cui
-                immagini, archivi e storie diventano luoghi da attraversare.
+                Graphic designer e XR developer in Toscana, tra Carrara e Pisa. Formato in storia
+                dell’arte e Informatica Umanistica, mi muovo tra identità visive, interfacce e
+                contenuti social e costruisco esperienze AR/VR che trasformano immagini, archivi e
+                storie in luoghi da attraversare. Hai un progetto o una collaborazione in mente?
+                Scrivimi.
               </span>
             </p>
             <div class="about-drawing-wrap"><img class="about-drawing" src={`${base}images/lelevisione-tv.png`} alt="" aria-hidden="true" /></div>
@@ -1166,64 +1167,37 @@ const ogImage = `${siteOrigin}${base}og-ident.jpg`;
         ttClockTimer = window.setInterval(() => updateTtClock(), 1000);
       }
 
-      /* Download PDF della pagina LELEVIDEO così com'è (lingua corrente,
-         data/ora aggiornate al momento del click): cattura client-side
-         del nodo espanso a tutta altezza, PDF a pagina unica proporzionata. */
+      /* Download PDF LELEVIDEO con testo vero (ATS friendly), stessa
+         impaginazione teletext, lingua corrente, data/ora del click.
+         Generazione in src/scripts/resume-pdf.ts, caricata on demand. */
       const ttDownloadBtn = document.getElementById('tt-download') as HTMLButtonElement | null;
       ttDownloadBtn?.addEventListener('click', async () => {
-        const screen = panels.resume.querySelector<HTMLElement>('.tt-screen');
-        if (!screen || ttDownloadBtn.disabled) return;
+        if (ttDownloadBtn.disabled) return;
         const lang = document.documentElement.dataset.lang === 'it' ? 'it' : 'en';
         const original = ttDownloadBtn.innerHTML;
         ttDownloadBtn.disabled = true;
         ttDownloadBtn.textContent = lang === 'it' ? '▼ GENERAZIONE PDF… ▼' : '▼ GENERATING PDF… ▼';
-        let holder: HTMLDivElement | null = null;
         try {
           updateTtClock(); /* ora/giorno del momento del download */
-          const [{ toPng }, { jsPDF }] = await Promise.all([
-            import('html-to-image'),
+          const [{ jsPDF }, { buildResumePdf }] = await Promise.all([
             import('jspdf'),
+            import('../scripts/resume-pdf'),
           ]);
-          const clone = screen.cloneNode(true) as HTMLElement;
-          clone.querySelectorAll('[data-tt-noprint], .tt-close').forEach((n) => n.remove());
-          const cloneClock = clone.querySelector<HTMLElement>('#tt-clock');
-          if (cloneClock) cloneClock.style.display = 'inline'; /* visibile anche da mobile */
-          updateTtClock(clone);
-          const scroll = clone.querySelector<HTMLElement>('.tt-scroll');
-          if (scroll) { scroll.style.overflowY = 'visible'; scroll.style.overflowX = 'hidden'; scroll.style.height = 'auto'; }
-          clone.style.maxHeight = 'none';
-          clone.style.height = 'auto';
-          const width = Math.min(780, Math.max(screen.offsetWidth, 720));
-          holder = document.createElement('div');
-          holder.style.cssText = `position:fixed;left:-10000px;top:0;width:${width}px;pointer-events:none;`;
-          clone.style.width = `${width}px`;
-          holder.appendChild(clone);
-          document.body.appendChild(holder);
-          await document.fonts.ready;
-          await Promise.all(
-            [...clone.querySelectorAll('img')].map((img) =>
-              img.complete ? Promise.resolve() : new Promise((res) => { img.onload = img.onerror = res; })),
-          );
-          const w = clone.offsetWidth;
-          const h = clone.offsetHeight;
-          const dataUrl = await toPng(clone, { pixelRatio: 2, backgroundColor: '#000000' });
-          const pageW = 210; /* mm, larghezza A4 */
-          const pageH = (pageW * h) / w;
-          const pdf = new jsPDF({ unit: 'mm', format: [pageW, pageH], orientation: 'portrait' });
-          pdf.addImage(dataUrl, 'PNG', 0, 0, pageW, pageH);
-          /* Link cliccabili nel PDF sopra fastext ed email */
-          const baseRect = clone.getBoundingClientRect();
-          clone.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((a) => {
-            const r = a.getBoundingClientRect();
-            if (!r.width || !r.height) return;
-            pdf.link(
-              ((r.left - baseRect.left) / w) * pageW,
-              ((r.top - baseRect.top) / h) * pageH,
-              (r.width / w) * pageW,
-              (r.height / h) * pageH,
-              { url: a.href },
-            );
-          });
+          /* Foto come data URL; se fallisce, PDF senza foto */
+          let photo: string | null = null;
+          try {
+            const img = panels.resume.querySelector<HTMLImageElement>('.tt-photo img');
+            if (img?.src) {
+              const blob = await (await fetch(img.src)).blob();
+              photo = await new Promise<string>((res, rej) => {
+                const r = new FileReader();
+                r.onload = () => res(String(r.result));
+                r.onerror = rej;
+                r.readAsDataURL(blob);
+              });
+            }
+          } catch { photo = null; }
+          const pdf = buildResumePdf(jsPDF, lang, photo, new Date());
           pdf.save('Gabriele-Ruffini-CV.pdf');
           ttDownloadBtn.innerHTML = original;
           ttDownloadBtn.disabled = false;
@@ -1234,8 +1208,6 @@ const ogImage = `${siteOrigin}${base}og-ident.jpg`;
             ttDownloadBtn.innerHTML = original;
             ttDownloadBtn.disabled = false;
           }, 2600);
-        } finally {
-          holder?.remove();
         }
       });
 
