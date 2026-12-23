@@ -33,7 +33,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 
 // Pillole filtro generate dalle categorie presenti nei file progetto,
 // nell'ordine deciso da Gabriele; eventuali categorie nuove vanno in coda.
-const CATEGORY_ORDER = ['branding', 'graphic', 'uiux', 'xr', 'social'];
+const CATEGORY_ORDER = ['branding', 'graphic', 'uiux', 'xr'];
 const categories = [...new Map(projects.map((p) => [p.data.category.id, p.data.category])).values()].sort(
   (a, b) =>
     (CATEGORY_ORDER.indexOf(a.id) === -1 ? 99 : CATEGORY_ORDER.indexOf(a.id)) -

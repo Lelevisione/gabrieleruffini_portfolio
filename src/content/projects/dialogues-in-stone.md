@@ -6,7 +6,7 @@ title_en: "Dialogues in Stone"
 title_it: "Dialogues in Stone"
 role_en: "Social media design"
 role_it: "Social media design"
-category: { id: "social", en: "Social Media", it: "Social Media" }
+category: { id: "graphic", en: "Graphic Design", it: "Graphic Design" }
 tags: ["social", "heritage", "content"]
 order: 27
 size: "l"
@@ -23,10 +23,10 @@ sample: false
 # Case study riciclata 1:1 dal portfolio attuale (testi EN originali).
 caseStudy:
   accent:
-    primary: '#ff2ea6'
-    secondary: '#ffb3e0'
+    primary: '#a98467'
+    secondary: '#e8dcc8'
   title: 'Dialogues in Stone: mudaC'
-  eyebrow: SOCIAL MEDIA · VIDEOMAKING · MUSEUM CAMPAIGN
+  eyebrow: GRAPHIC DESIGN · VIDEOMAKING · MUSEUM CAMPAIGN
   tagline: A short film for mudaC, where the mountain becomes sculpture and history crystallizes in absolute
     white.
   subtagline: Shot for mudaC's "Lo visito" campaign, Museum of Arts in Carrara.

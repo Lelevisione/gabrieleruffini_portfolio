@@ -7,7 +7,7 @@ title_it: "SEI Versilia"
 year: 2022
 role_en: "Social media design"
 role_it: "Social media design"
-category: { id: "social", en: "Social Media", it: "Social Media" }
+category: { id: "graphic", en: "Graphic Design", it: "Graphic Design" }
 tags: ["social", "content", "campaign"]
 order: 12
 size: "s"
@@ -25,10 +25,10 @@ sample: false
 caseStudy:
   bilingual: true
   accent:
-    primary: '#ff2ea6'
-    secondary: '#ffb3e0'
+    primary: '#ff8500'
+    secondary: '#ffd60a'
   title: "SEI Versilia"
-  eyebrow: { en: "SOCIAL MEDIA · CONTENT STRATEGY", it: "SOCIAL MEDIA · STRATEGIA DEI CONTENUTI" }
+  eyebrow: { en: "GRAPHIC DESIGN · CONTENT STRATEGY", it: "GRAPHIC DESIGN · STRATEGIA DEI CONTENUTI" }
   tagline: { en: "When a place goes viral.", it: "Quando il territorio va virale." }
   meta:
   - label: { en: "Year", it: "Anno" }
