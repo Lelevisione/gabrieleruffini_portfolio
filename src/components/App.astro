@@ -270,7 +270,7 @@ const ogImage = `${siteOrigin}${base}og-ident.jpg`;
                   <span class="tile-shine" aria-hidden="true" style={`animation-delay: ${-(i * 1.7) % 9}s`}></span>
                   <span class="tile-static" aria-hidden="true"></span>
                   <span class="tile-channel" aria-hidden="true">
-                    <span class="tile-channel-dot"></span>CH {String(i + 1).padStart(2, '0')}
+                    <span class="tile-channel-dot"></span><span class="tile-channel-number">CH {String(i + 1).padStart(2, '0')}</span>
                   </span>
                   <span class="tile-meta">
                     <span class="tile-title">
@@ -706,6 +706,22 @@ const ogImage = `${siteOrigin}${base}og-ident.jpg`;
         bento.classList.toggle('is-static', useStatic);
         if (useStatic !== wasStatic) resetScroll();
       }
+      /* Numerazione canali dinamica: segue sempre l'ordine visibile
+         corrente. Ogni set (originale e clone per l'auto-scroll)
+         viene rinumerato da CH 01 contando solo le card non nascoste,
+         così filtro attivo, ritorno a Tutti e nuovi progetti non
+         producono salti né numeri hardcoded. */
+      function renumberChannels() {
+        document.querySelectorAll<HTMLElement>('.bento-set').forEach((set) => {
+          let channel = 0;
+          set.querySelectorAll<HTMLElement>('[data-tile]').forEach((tile) => {
+            const number = tile.querySelector<HTMLElement>('.tile-channel-number');
+            if (!number || tile.classList.contains('tile-hidden')) return;
+            channel += 1;
+            number.textContent = `CH ${String(channel).padStart(2, '0')}`;
+          });
+        });
+      }
       function applyFilter(cat: string) {
         currentFilter = cat;
         document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => {
@@ -718,12 +734,14 @@ const ogImage = `${siteOrigin}${base}og-ident.jpg`;
           document.querySelectorAll<HTMLElement>('[data-tile]').forEach((t) => {
             t.classList.toggle('tile-hidden', cat !== 'all' && t.dataset.category !== cat);
           });
+          renumberChannels();
           evaluateStatic();
           resetScroll();
           measureLoop();
           bento.classList.remove('is-filtering');
         }, 180);
       }
+      renumberChannels();
       document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) =>
         b.addEventListener('click', () => {
           if (app.dataset.view === 'project') closeProject();
