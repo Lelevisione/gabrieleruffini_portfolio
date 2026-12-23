@@ -13,6 +13,10 @@ import sesso from './sesso-e-bugie';
 import edipo from './edipo-re';
 import troiane from './troiane';
 import spazio from './spazio';
+import oracle from './the-oracle';
+import filters from './meta-ar-filters';
+import bene from './per-il-tuo-bene';
+import stone from './dialogues-in-stone';
 
 // Slug del progetto -> corpo a moduli (ModularBody.astro).
 export const MODULAR: Record<string, ModularStudy> = {
@@ -30,4 +34,8 @@ export const MODULAR: Record<string, ModularStudy> = {
   'edipo-re': edipo,
   troiane,
   spazio,
+  'the-oracle': oracle,
+  'meta-ar-filters': filters,
+  'per-il-tuo-bene': bene,
+  'dialogues-in-stone': stone,
 };
