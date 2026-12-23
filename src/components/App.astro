@@ -52,6 +52,10 @@ const socials = [
 
 const active = projects.find((p) => p.id === activeSlug);
 const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele Ruffini · XR Developer & Graphic Designer';
+const description = 'Portfolio of Gabriele Ruffini, XR developer and graphic designer working where art history meets digital technology.';
+const siteOrigin = 'https://lelevisione.github.io';
+const canonicalUrl = `${siteOrigin}${Astro.url.pathname}`;
+const ogImage = `${siteOrigin}${base}og-ident.jpg`;
 ---
 
 <!doctype html>
@@ -60,11 +64,24 @@ const title = active ? `${active.data.title_en} · Gabriele Ruffini` : 'Gabriele
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta
-      name="description"
-      content="Portfolio of Gabriele Ruffini, XR developer and graphic designer working where art history meets digital technology."
-    />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="lelevisione · Gabriele Ruffini" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="lelevisione · XR Developer & Graphic Designer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}favicon-32.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}apple-touch-icon.png`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
