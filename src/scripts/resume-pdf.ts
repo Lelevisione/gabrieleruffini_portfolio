@@ -148,9 +148,9 @@ export function buildResumePdf(jsPDF: any, lang: Lang, photoDataUrl?: string | n
     pdf.setDrawColor(...CYAN);
     pdf.rect(px, heroTop, pw, ph, 'S');
     /* Profilo sotto la cornice sfalsata della foto, senza sfiorarla. */
-    y = Math.max(y, heroTop + ph + 0.4);
+    y = Math.max(y, heroTop + ph + 2.6);
   }
-  y += 2.2;
+  y += 3.6;
   wrap(t(R.profile), M, CW, 9.5, 'normal', BODY, 3.8);
 
   section(L.experience, YELLOW);
