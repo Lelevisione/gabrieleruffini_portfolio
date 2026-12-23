@@ -67,7 +67,7 @@ export function buildResumePdf(jsPDF: any, lang: Lang, photoDataUrl?: string | n
   };
   /* Testo a capo nella colonna; ritorna la nuova y. */
   const wrap = (text: string, x: number, width: number, size: number,
-    style: 'normal' | 'bold', color: RGB, leading = 3.62) => {
+    style: 'normal' | 'bold', color: RGB, leading = 3.68) => {
     font(size, style, color);
     const lines: string[] = pdf.splitTextToSize(text, width);
     for (const line of lines) { y += leading; pdf.text(line, x, y); }
@@ -82,29 +82,31 @@ export function buildResumePdf(jsPDF: any, lang: Lang, photoDataUrl?: string | n
     }
   };
   const section = (label: string, bgColor: RGB, fg: RGB = BLACK) => {
-    y += 5.7;
+    /* Respiro uniforme: 2,4mm sopra l'etichetta, ~2,6mm sotto. */
+    y += 6.0;
     font(11, 'bold', fg);
     const w = pdf.getTextWidth(label) + 6;
     pdf.setFillColor(...bgColor);
     pdf.rect(M, y - 4.1, w, 5.6, 'F');
     pdf.text(label, M + 3, y);
-    y += 2.2;
+    y += 2.5;
   };
   const entry = (period: string, title: string, place: string, note?: string) => {
-    y += 1.0;
+    y += 0.4;
     const px = M;
-    const tx = M + 30;
-    const tw = CW - 30;
+    /* Colonna periodo larga anche per "2024 · IN CORSO" in italiano. */
+    const tx = M + 33;
+    const tw = CW - 33;
     font(9.5, 'bold', YELLOW);
-    pdf.text(period, px, y + 3.62);
+    pdf.text(period, px, y + 3.68);
     wrap(title, tx, tw, 9.5, 'bold', WHITE);
     wrap(place, tx, tw, 9.5, 'normal', CYAN);
     if (note) wrap(note, tx, tw, 9.5, 'normal', BODY);
   };
   const bullet = (text: string, color: RGB) => {
-    y += 0.7;
+    y += 0.3;
     font(9.5, 'bold', color);
-    pdf.text('>', M, y + 3.62);
+    pdf.text('>', M, y + 3.68);
     wrap(text, M + 6, CW - 6, 9.5, 'normal', BODY);
   };
 
@@ -126,17 +128,17 @@ export function buildResumePdf(jsPDF: any, lang: Lang, photoDataUrl?: string | n
   const textW = photoDataUrl ? CW - 42 : CW;
   font(23, 'bold', YELLOW);
   pdf.text(R.name, M, y + 6);
-  y += 11;
-  wrap(t(R.role), M, textW, 11, 'bold', CYAN, 4.4);
-  y += 1.5;
+  y += 9.8;
+  wrap(t(R.role), M, textW, 11, 'bold', CYAN, 4.25);
+  y += 0.9;
   wrap(t(R.location), M, textW, 9.5, 'normal', CYAN);
   font(9.5, 'normal', YELLOW);
-  y += 3.62;
+  y += 3.68;
   pdf.textWithLink(R.email, M, y, { url: `mailto:${R.email}` });
   font(9.5, 'normal', DIM);
   pdf.text(' · lelevisione', M + pdf.getTextWidth(R.email), y);
   if (photoDataUrl) {
-    const pw = 36;
+    const pw = 34;
     const ph = (pw * 332) / 392;
     const px = W - M - pw;
     pdf.setDrawColor(...YELLOW);
@@ -145,10 +147,11 @@ export function buildResumePdf(jsPDF: any, lang: Lang, photoDataUrl?: string | n
     pdf.addImage(photoDataUrl, 'JPEG', px, heroTop, pw, ph);
     pdf.setDrawColor(...CYAN);
     pdf.rect(px, heroTop, pw, ph, 'S');
-    y = Math.max(y, heroTop + ph - 2);
+    /* Profilo sotto la cornice sfalsata della foto, senza sfiorarla. */
+    y = Math.max(y, heroTop + ph + 0.4);
   }
-  y += 3;
-  wrap(t(R.profile), M, CW, 9.5, 'normal', BODY, 3.85);
+  y += 2.2;
+  wrap(t(R.profile), M, CW, 9.5, 'normal', BODY, 3.8);
 
   section(L.experience, YELLOW);
   for (const e of R.experience) entry(t(e.period), t(e.title), t(e.place), e.note ? t(e.note) : undefined);
@@ -160,21 +163,22 @@ export function buildResumePdf(jsPDF: any, lang: Lang, photoDataUrl?: string | n
   /* Chip blu come nella modale, testo vero in ordine di lettura */
   font(9, 'bold', WHITE);
   let sx = M;
-  y += 1.8;
+  /* Prima riga chip sotto l'etichetta, senza sovrapposizione. */
+  y += 4.1;
   for (const s of R.skills) {
     const w = pdf.getTextWidth(s) + 5;
-    if (sx + w > M + CW) { sx = M; y += 5.9; }
+    if (sx + w > M + CW) { sx = M; y += 6.2; }
     pdf.setFillColor(...BLUE);
     pdf.rect(sx, y - 3.6, w, 5.2, 'F');
     font(9, 'bold', WHITE);
     pdf.text(s, sx + 2.5, y);
     sx += w + 2.4;
   }
-  y += 2.4;
+  y += 1.6;
 
   section(L.languages, MAGENTA, WHITE);
   for (const l of R.languages) {
-    y += 1.2;
+    y += 0.7;
     wrap(`${t(l.name)} ........ ${t(l.level)}`, M, CW, 9.5, 'normal', BODY);
   }
 
@@ -185,15 +189,15 @@ export function buildResumePdf(jsPDF: any, lang: Lang, photoDataUrl?: string | n
   for (const c of R.certifications) bullet(t(c), MAGENTA);
 
   /* Link in chiaro (ATS) + fastext cliccabile */
-  y += 4.2;
+  y += 4.0;
   font(8.5, 'normal', DIM);
   const linksLine = 'linkedin.com/in/gabrieleruffini · behance.net/gabrieleruffini · github.com/lelevisione';
   pdf.text(linksLine, W / 2, y, { align: 'center' });
-  mosaic(y + 2.4);
-  y += 10;
+  mosaic(y + 2.8);
+  y += 9.4;
   font(10, 'bold', YELLOW);
   pdf.text(L.end, W / 2, y, { align: 'center' });
-  y += 3.4;
+  y += 2.4;
   const fxW = CW / LINKS.length;
   LINKS.forEach((f, i) => {
     const x = M + i * fxW;
